@@ -99,7 +99,18 @@ Crypto-native companies hold stablecoin treasuries but still run accounts payabl
 
 ## Open decisions
 
-- Confirm API hostname (`api.vawch.endyos.xyz` or another subdomain).
+- Confirm API hostname (`api.vawch.endyos.xyz` or another subdomain). **Resolved:** `https://vawch-api.endyos.xyz`.
 - Show an autopilot tier in the demo, or copilot-only? **Decided: show autopilot.**
-- LLM provider and deterministic fallback strategy.
-- Real inbound email vs upload + adapter for the demo.
+- LLM provider and deterministic fallback strategy. **Default:** OpenAI with deterministic fallback.
+- Real inbound email vs upload + adapter for the demo. **Demo:** upload/paste + documented adapter.
+
+## Current status (9 December 2026)
+
+- Monorepo, Neon schema, contracts, invoice pipeline, policy, payment intents, reconciliation, Proof of Close, agent orchestrator, SSE, autopilot worker: built.
+- Verification: 28 API/shared tests, 21 Foundry tests, typecheck and build green.
+- Repo: https://github.com/Devendurance/tryvawch
+- Live API: https://vawch-api.endyos.xyz
+- **Blocker:** Aevum faucet funding for deployer `0x63Ba2757bBe1849C7042912A2b1A038E5C064F32`.
+  - Discord: join the QDay Discord, verify, run `/faucet 0x63Ba2757bBe1849C7042912A2b1A038E5C064F32` (1 tQDAY + 5 tUSD8).
+  - Web: `https://faucet.qday.info/en` (connect a wallet with mainnet funds; 5 tQDAY + 5 tUSD8).
+- **Next:** deploy `VawchVault`, `VawchCloseRegistry`, `VawchVendorRegistry`; configure policy/approvers/agent/payee; run a real tUSD8 payment; index, reconcile, anchor a close; send the backend completion report; then plan the frontend.
