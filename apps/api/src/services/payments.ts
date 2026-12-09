@@ -1,6 +1,7 @@
 import { parseAbi, recoverTypedDataAddress, type Address, type Hex } from "viem";
 import { prisma } from "@vawch/db";
 import { ErrorCodes, VawchError, type PaymentIntentTypedData } from "@vawch/shared";
+import { env } from "../env.js";
 import { agentAccount, aevum, publicClient, relayerAccount, walletFor } from "./chain.js";
 import { vaultAddress } from "./intents.js";
 
@@ -103,12 +104,26 @@ export async function executeIntent(intentId: string) {
   const typedData = intent.typedData as unknown as PaymentIntentTypedData;
   const contractIntent = toContractIntent(typedData);
   const vault = vaultAddress();
+  if (!env.RELAYER_PRIVATE_KEY) {
+    throw new VawchError(
+      ErrorCodes.PAYMENT_FAILED,
+      "Relayer is not configured. No payment was sent.",
+      503,
+    );
+  }
   const relayer = relayerAccount();
   const wallet = walletFor(relayer);
 
   let hash: Hex;
   try {
     if (intent.executionMode === "AUTOPILOT") {
+      if (!env.AGENT_PRIVATE_KEY) {
+        throw new VawchError(
+          ErrorCodes.PAYMENT_FAILED,
+          "Agent key is not configured. No autopilot payment was sent.",
+          503,
+        );
+      }
       const agent = agentAccount();
       const agentSignature = await agent.signTypedData({
         domain: typedData.domain,
@@ -171,28 +186,40 @@ export async function executeIntent(intentId: string) {
   const receipt = await publicClient.waitForTransactionReceipt({ hash });
   const payment = await prisma.payment.findUnique({ where: { txHash: hash } });
 
-  await prisma.$transaction([
-    prisma.paymentIntent.update({
+  try {
+    await prisma.$transaction([
+      prisma.paymentIntent.update({
+        where: { id: intent.id },
+        data: { status: "CONFIRMED" },
+      }),
+      ...(payment
+        ? [
+            prisma.payment.update({
+              where: { id: payment.id },
+              data: {
+                status: receipt.status === "success" ? "CONFIRMED" : "FAILED",
+                blockNumber: Number(receipt.blockNumber),
+                confirmedAt: new Date(),
+              },
+            }),
+          ]
+        : []),
+      prisma.invoice.update({
+        where: { id: intent.invoiceId },
+        data: { status: receipt.status === "success" ? "PAID" : "FAILED" },
+      }),
+    ]);
+  } catch (error) {
+    await prisma.paymentIntent.update({
       where: { id: intent.id },
-      data: { status: "CONFIRMED" },
-    }),
-    ...(payment
-      ? [
-          prisma.payment.update({
-            where: { id: payment.id },
-            data: {
-              status: receipt.status === "success" ? "CONFIRMED" : "FAILED",
-              blockNumber: Number(receipt.blockNumber),
-              confirmedAt: new Date(),
-            },
-          }),
-        ]
-      : []),
-    prisma.invoice.update({
-      where: { id: intent.invoiceId },
-      data: { status: receipt.status === "success" ? "PAID" : "FAILED" },
-    }),
-  ]);
+      data: { status: "FAILED" },
+    });
+    throw new VawchError(
+      ErrorCodes.PAYMENT_FAILED,
+      error instanceof Error ? error.message : "Could not record the payment.",
+      500,
+    );
+  }
 
   return {
     txHash: hash,

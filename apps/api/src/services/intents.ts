@@ -164,7 +164,9 @@ export async function createPaymentIntent(input: {
       status,
       intentHash,
       typedData: typedData as unknown as object,
-      requiredApprovals: Math.max(input.policy.requiredApprovals, 1),
+      requiredApprovals: input.policy.autopilotEligible
+        ? 0
+        : Math.max(input.policy.requiredApprovals, 1),
       executionMode: input.policy.autopilotEligible ? "AUTOPILOT" : "MANUAL",
       policyDecision: input.policy as unknown as object,
     },

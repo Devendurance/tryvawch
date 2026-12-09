@@ -4,6 +4,7 @@ import { AddressSchema, ErrorCodes, VawchError } from "@vawch/shared";
 import { authenticate } from "../auth.js";
 import { evaluatePolicy } from "../services/policy.js";
 import { createPaymentIntent } from "../services/intents.js";
+import { enqueueJob } from "../services/jobs.js";
 import { approveIntent, executeIntent, getIntent, rejectIntent } from "../services/payments.js";
 
 const SignatureSchema = /^0x[a-fA-F0-9]{130}$/;
@@ -41,7 +42,17 @@ export async function paymentRoutes(app: FastifyInstance): Promise<void> {
       idempotencyKey: body.idempotencyKey,
     });
 
-    return reply.status(201).send({ intent, typedData, policy });
+    let queuedForAutopilot = false;
+    if (intent.executionMode === "AUTOPILOT" && intent.status === "APPROVED") {
+      await enqueueJob({
+        workspaceId: workspace.id,
+        type: "AUTOPILOT_EXECUTE",
+        payload: { intentId: intent.id },
+      });
+      queuedForAutopilot = true;
+    }
+
+    return reply.status(201).send({ intent, typedData, policy, queuedForAutopilot });
   });
 
   app.get("/payment-intents", async (request) => {
