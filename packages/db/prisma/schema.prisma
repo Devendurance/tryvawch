@@ -273,6 +273,9 @@ model PaymentIntent {
   typedData      Json
   signatures     Json?
   txHash         String?
+  requiredApprovals Int       @default(1)
+  executionMode  String       @default("MANUAL")
+  policyDecision Json?
   createdAt      DateTime     @default(now())
   updatedAt      DateTime     @updatedAt
 

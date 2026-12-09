@@ -82,9 +82,9 @@ async function main() {
       data: {
         workspaceId: workspace.id,
         name: "Default policy",
-        perTxCap: "100000000",
-        dailyCap: "500000000",
-        monthlyBudget: "2000000000",
+        perTxCap: "1000000000",
+        dailyCap: "5000000000",
+        monthlyBudget: "20000000000",
         autopilotCap: "100000000",
         approvalThreshold1: "100000000",
         approvalThreshold2: "500000000",

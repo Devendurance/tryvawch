@@ -1,0 +1,27 @@
+import "dotenv/config";
+import { z } from "zod";
+
+const EnvSchema = z.object({
+  NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
+  API_PORT: z.coerce.number().int().positive().default(8801),
+  API_KEY: z.string().min(1).default("demo-key"),
+  DATABASE_URL: z.string().min(1),
+  DATABASE_URL_UNPOOLED: z.string().optional(),
+  CHAIN_ID: z.coerce.number().int().positive().default(44005),
+  RPC_URL: z.string().url().default("https://rpc-test.qday.info"),
+  TUSD8_ADDRESS: z
+    .string()
+    .regex(/^0x[a-fA-F0-9]{40}$/)
+    .default("0x456569838f1d43009A91ebA4263147Afd7233483"),
+  VAULT_ADDRESS: z.string().regex(/^0x[a-fA-F0-9]{40}$/).optional(),
+  CLOSE_REGISTRY_ADDRESS: z.string().regex(/^0x[a-fA-F0-9]{40}$/).optional(),
+  VENDOR_REGISTRY_ADDRESS: z.string().regex(/^0x[a-fA-F0-9]{40}$/).optional(),
+  OPENAI_API_KEY: z.string().optional(),
+  OPENAI_MODEL: z.string().default("gpt-4o-mini"),
+  UPLOAD_DIR: z.string().default("var/uploads"),
+  APP_URL: z.string().default("http://localhost:3000"),
+  RELAYER_PRIVATE_KEY: z.string().optional(),
+  AGENT_PRIVATE_KEY: z.string().optional(),
+});
+
+export const env = EnvSchema.parse(process.env);
