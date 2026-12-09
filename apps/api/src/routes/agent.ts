@@ -1,10 +1,9 @@
 import type { FastifyInstance } from "fastify";
-import { generateText } from "ai";
-import { openai } from "@ai-sdk/openai";
 import { prisma } from "@vawch/db";
 import { ErrorCodes, VawchError, type AgentEvent } from "@vawch/shared";
 import { authenticate } from "../auth.js";
 import { env } from "../env.js";
+import { hasLlm, llmText } from "../services/llm.js";
 import { createRun, runTask } from "../agents/orchestrator.js";
 import { subscribe } from "../agents/events.js";
 import { listInvoices } from "../agents/tools.js";
@@ -187,7 +186,7 @@ export async function agentRoutes(app: FastifyInstance): Promise<void> {
       };
     }
 
-    if (env.OPENAI_API_KEY) {
+    if (hasLlm()) {
       try {
         const invoices = await listInvoices(workspace.id);
         const context = invoices
@@ -197,14 +196,10 @@ export async function agentRoutes(app: FastifyInstance): Promise<void> {
               `${invoice.invoiceNumber} | ${invoice.vendor?.name ?? "unknown vendor"} | ${invoice.total} | ${invoice.status} | ${invoice.id}`,
           )
           .join("\n");
-        const { text } = await generateText({
-          model: openai(env.OPENAI_MODEL),
-          temperature: 0.2,
-          prompt: `You are Vawch, an accounts-payable assistant. Be concise and concrete. Never claim a payment was sent unless the context says it was.
-Recent invoices:
-${context}
-
-User: ${message}`,
+        const text = await llmText({
+          system:
+            "You are Vawch, an accounts-payable assistant. Be concise and concrete. Never claim a payment was sent unless the context says it was.",
+          user: `Recent invoices:\n${context}\n\nUser: ${message}`,
         });
         return { reply: text };
       } catch {

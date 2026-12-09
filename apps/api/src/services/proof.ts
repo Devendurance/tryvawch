@@ -241,11 +241,46 @@ export async function getProof(recordId: string) {
   return leaf;
 }
 
+async function recomputeLeafHash(leaf: {
+  leafType: string;
+  recordId: string;
+}): Promise<Hex | null> {
+  if (leaf.leafType !== "invoice") return null;
+  const invoice = await prisma.invoice.findUnique({ where: { id: leaf.recordId } });
+  if (!invoice) return null;
+  return hashLeaf({
+    type: "invoice",
+    id: invoice.id,
+    payload: {
+      id: invoice.id,
+      invoiceNumber: invoice.invoiceNumber,
+      total: invoice.total,
+      documentHash: invoice.documentHash,
+      status: invoice.status,
+    },
+  });
+}
+
 export async function verifyRecord(recordId: string) {
   const leaf = await getProof(recordId);
   const proof = (leaf.proof as unknown as Hex[]) ?? [];
   const root = leaf.closePeriod.root as Hex | null;
   if (!root) return { valid: false, reason: "Close period has no root." };
+
+  const expectedLeaf = await recomputeLeafHash(leaf);
+  if (expectedLeaf && expectedLeaf.toLowerCase() !== leaf.leafHash.toLowerCase()) {
+    return {
+      valid: false,
+      local: false,
+      onChain: null,
+      reason: "Record changed after the close was anchored.",
+      root,
+      anchorTx: leaf.closePeriod.anchorTx,
+      leafHash: leaf.leafHash,
+      expectedLeaf,
+      proof,
+    };
+  }
 
   const valid = verifyProof(leaf.leafHash as Hex, proof, root);
   let onChain: boolean | null = null;

@@ -5,10 +5,71 @@
   "explorer": "https://explorer-test.qday.info",
   "tusd8": "0x456569838f1d43009A91ebA4263147Afd7233483",
   "deployer": "0x63Ba2757bBe1849C7042912A2b1A038E5C064F32",
-  "vault": null,
-  "closeRegistry": null,
-  "vendorRegistry": null,
-  "deployBlock": null,
-  "status": "pending faucet funding",
-  "notes": "Deploy with PRIVATE_KEY and TUSD8_ADDRESS. Do not commit the private key."
+  "vault": "0xCE3E9A05aD5344a961198e9878E2EfBaD17ec4AC",
+  "closeRegistry": "0xA53b470903BCf230eb0a944f06D3ef505056e2d9",
+  "closeRegistryV1": "0x544E9CCD3268F83B68a635f389a455a9a0153d52",
+  "vendorRegistry": "0xBd6b4784541efe8c4fd7149D271b8a15aD426fBF",
+  "deployBlock": 5307201,
+  "status": "live",
+  "policyHash": "0x7d0edf8a8d26935451537b70eb6ba91a9a21414b0bbbd0ecb36f52ecf1dee6c6",
+  "vendorId": "0xe29dae06ef4c3e336b7538b6d4f52ca1ecec009b1df6fb501320e11b223aeeaf",
+  "approvers": [
+    "0xcAa520DD2485A124DE4BC6204EB0Ba6fc559b3fE",
+    "0x1Ea0a7Ede88249c6A26cDa94cB62C20e68BE27c6"
+  ],
+  "agent": "0x3A54aD56984EBF8240d00D9AB72D8F2ae78E407B",
+  "relayer": "0x9Dc2405EEeeF9C0d7dF44C44171F7F5571bAB7e5",
+  "transactions": [
+    {
+      "contract": "VawchVault",
+      "address": "0xCE3E9A05aD5344a961198e9878E2EfBaD17ec4AC",
+      "txHash": "0x963a9c3ebd8573a305195ad4d056db5b73f6dcc40912853a3208ac27f8f8cc72"
+    },
+    {
+      "contract": "VawchCloseRegistry (v1)",
+      "address": "0x544E9CCD3268F83B68a635f389a455a9a0153d52",
+      "txHash": "0x17e0ebc7669193752b1de4cea214bb729082669d80fef5bc1d05fefaafaeca98"
+    },
+    {
+      "contract": "VawchVendorRegistry",
+      "address": "0xBd6b4784541efe8c4fd7149D271b8a15aD426fBF",
+      "txHash": "0x9a54a3b6b29b1e2ecb4a2e46fe9f9cc78be9061f933aedf6b81e16c847ad54ab"
+    },
+    {
+      "contract": "VawchCloseRegistry (final)",
+      "address": "0xA53b470903BCf230eb0a944f06D3ef505056e2d9",
+      "txHash": "0x5ffa29f6d2479d2deeed88198a63f6485682eaaffcd2cf3446d870b9aec299de"
+    }
+  ],
+  "demo": {
+    "autopilot": {
+      "invoiceId": "cmxgjmfnj0006eafjww0h4vlx",
+      "intentId": "cmxgjmg9p000beafjqzltqi3r",
+      "txHash": "0x06bb2272d9e8f60dce143a798153b91dc9e4fe72afe7c70ffeec26f1c0cb945a",
+      "blockNumber": 5307650,
+      "amount": "1000000",
+      "explorer": "https://explorer-test.qday.info/tx/0x06bb2272d9e8f60dce143a798153b91dc9e4fe72afe7c70ffeec26f1c0cb945a"
+    },
+    "fourEyes": {
+      "invoiceId": "cmxgjpc22000ueaazm6uhmvsn",
+      "intentId": "cmxgjpcyn000zeaazr2ehvlpu",
+      "txHash": "0x4a0bf29b73cf1d41f3fb34040b7bce4cebd9c642076fd9a79ef93bb2f8c5ab03",
+      "blockNumber": 5307795,
+      "amount": "1000000",
+      "approvers": [
+        "0xcAa520DD2485A124DE4BC6204EB0Ba6fc559b3fE",
+        "0x1Ea0a7Ede88249c6A26cDa94cB62C20e68BE27c6"
+      ],
+      "explorer": "https://explorer-test.qday.info/tx/0x4a0bf29b73cf1d41f3fb34040b7bce4cebd9c642076fd9a79ef93bb2f8c5ab03"
+    },
+    "close": {
+      "periodId": "2026-12",
+      "root": "0x87a8c218d175cb9495188e2d96749438a8f3b2868a4bc8f21dd4cf14e4406755",
+      "leafCount": 33,
+      "anchorTx": "0xd065bf410724dfb56ebe9613d478b034ca5886ea15c2cdd87b8bc13e39aa7a67",
+      "explorer": "https://explorer-test.qday.info/tx/0xd065bf410724dfb56ebe9613d478b034ca5886ea15c2cdd87b8bc13e39aa7a67",
+      "verify": "https://vawch-api.endyos.xyz/verify/cmxgjmfnj0006eafjww0h4vlx"
+    }
+  },
+  "notes": "Testnet only. Keys live outside the repo. Rotate the relayer, agent, approver, and deployer keys after the hackathon."
 }

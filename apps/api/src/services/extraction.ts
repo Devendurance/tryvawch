@@ -1,6 +1,4 @@
 import { createHash } from "node:crypto";
-import { generateText, Output } from "ai";
-import { openai } from "@ai-sdk/openai";
 import {
   InvoiceExtractionSchema,
   parseUsd8,
@@ -8,6 +6,7 @@ import {
   type InvoiceLine,
 } from "@vawch/shared";
 import { env } from "../env.js";
+import { llmJson } from "./llm.js";
 
 const PROMPT_VERSION = "invoice-extraction-v1";
 
@@ -37,14 +36,19 @@ export async function extractInvoice(input: {
 
   if (!input.preferFallback && env.OPENAI_API_KEY) {
     try {
-      const { output } = await generateText({
-        model: openai(env.OPENAI_MODEL),
-        output: Output.object({ schema: InvoiceExtractionSchema }),
-        temperature: 0,
-        prompt: `${INSTRUCTIONS}\n\nFILE: ${input.filename}\n\nDOCUMENT:\n${text.slice(0, 20000)}`,
+      const raw = await llmJson({
+        system: `${INSTRUCTIONS}
+Return a JSON object with exactly these fields:
+vendorName, vendorLegalName, invoiceNumber, issueDate, dueDate, currency ("tUSD8"),
+lines: [{description, quantity, unitPrice, amount, tax}],
+subtotal, tax, total, payoutAddress, poReference, confidence.
+All amounts are integer strings in 6-decimal base units. Dates are YYYY-MM-DD.
+Use null only for vendorLegalName, dueDate, poReference, and payoutAddress when truly absent.
+Set confidence >= 0.95 only when vendor, invoice number, dates, total, and payout address are present and the line totals reconcile.`,
+        user: `FILE: ${input.filename}\n\nDOCUMENT:\n${text.slice(0, 20000)}`,
       });
 
-      const extraction = InvoiceExtractionSchema.parse(output);
+      const extraction = InvoiceExtractionSchema.parse(normalizeLlmExtraction(raw));
       assertTotals(extraction);
       return {
         extraction,
@@ -255,8 +259,82 @@ function toBaseUnits(value: string): string {
   return parseUsd8(cleaned).toString();
 }
 
-export function assertTotals(extraction: InvoiceExtraction): void {
-  const lineSum = extraction.lines.reduce((sum, line) => sum + BigInt(line.amount), 0n);
+function normalizeLlmExtraction(raw: unknown): unknown {
+  if (!raw || typeof raw !== "object") return raw;
+  const record = raw as Record<string, unknown>;
+
+  const amount = (value: unknown): unknown => {
+    if (typeof value === "number") {
+      if (Number.isInteger(value) && value >= 1000) return String(value);
+      return parseUsd8(value.toFixed(6)).toString();
+    }
+    if (typeof value === "string" && /^\d+\.\d{1,6}$/.test(value.trim())) {
+      try {
+        return parseUsd8(value.trim()).toString();
+      } catch {
+        return value;
+      }
+    }
+    return value;
+  };
+
+  const normalized: Record<string, unknown> = { ...record };
+  for (const key of ["subtotal", "tax", "total"]) {
+    normalized[key] = amount(record[key]);
+  }
+  if (Array.isArray(record.lines)) {
+    normalized.lines = record.lines.map((line) => {
+      if (!line || typeof line !== "object") {
+        return { description: "Invoice line", quantity: "1", unitPrice: "0", amount: "0", tax: "0" };
+      }
+      const item = line as Record<string, unknown>;
+      const amount = amountValue(item.amount);
+      return {
+        description:
+          typeof item.description === "string" && item.description.trim()
+            ? item.description
+            : "Invoice line",
+        quantity:
+          typeof item.quantity === "string" || typeof item.quantity === "number"
+            ? String(item.quantity)
+            : "1",
+        unitPrice: item.unitPrice === null || item.unitPrice === undefined
+          ? amount
+          : amountValue(item.unitPrice),
+        amount,
+        tax: item.tax === null || item.tax === undefined ? "0" : amountValue(item.tax),
+      };
+    });
+  }
+  for (const key of ["vendorLegalName", "dueDate", "poReference", "payoutAddress"]) {
+    if (normalized[key] === undefined) normalized[key] = null;
+  }
+  if (typeof normalized.confidence !== "number") normalized.confidence = 0.7;
+  if (typeof normalized.confidence === "number" && normalized.confidence > 1) {
+    normalized.confidence = normalized.confidence / 100;
+  }
+  if (normalized.currency && normalized.currency !== "tUSD8") {
+    normalized.currency = "tUSD8";
+  }
+  return normalized;
+}
+
+function amountValue(value: unknown): string {
+  if (typeof value === "number") {
+    if (Number.isInteger(value) && value >= 1000) return String(value);
+    return parseUsd8(value.toFixed(6)).toString();
+  }
+  if (typeof value === "string" && /^\d+\.\d{1,6}$/.test(value.trim())) {
+    try {
+      return parseUsd8(value.trim()).toString();
+    } catch {
+      return value;
+    }
+  }
+  return typeof value === "string" ? value : "0";
+}
+
+export function assertTotals(extraction: InvoiceExtraction): void {  const lineSum = extraction.lines.reduce((sum, line) => sum + BigInt(line.amount), 0n);
   const taxSum = extraction.lines.reduce((sum, line) => sum + BigInt(line.tax), 0n);
   const subtotal = BigInt(extraction.subtotal);
   const tax = BigInt(extraction.tax);

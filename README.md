@@ -4,7 +4,16 @@
 
 Vawch reads invoices, finds what doesn't match, gets human approval, pays in tUSD8 on QDay Aevum, reconciles the payment to the books, and anchors a tamper-evident close proof on-chain.
 
-> Status: backend core is built and running at **https://vawch-api.endyos.xyz**. Contract deployment is pending testnet faucet funding; the frontend is planned after the backend definition of done.
+> Status: **backend complete and live on Aevum testnet**. Both autopilot and 2-of-2 4-eyes payments are confirmed, reconciliation is `MATCHED`, and the Proof of Close is anchored and verifiable on-chain. The frontend is next.
+
+## Live proof
+
+- API: https://vawch-api.endyos.xyz/health
+- Autopilot payment: [`0x06bb…945a`](https://explorer-test.qday.info/tx/0x06bb2272d9e8f60dce143a798153b91dc9e4fe72afe7c70ffeec26f1c0cb945a) (block 5,307,650)
+- 2-of-2 payment: [`0x4a0b…ab03`](https://explorer-test.qday.info/tx/0x4a0bf29b73cf1d41f3fb34040b7bce4cebd9c642076fd9a79ef93bb2f8c5ab03) (block 5,307,795)
+- Close anchor: [`0xd065…7a67`](https://explorer-test.qday.info/tx/0xd065bf410724dfb56ebe9613d478b034ca5886ea15c2cdd87b8bc13e39aa7a67) — 33 leaves, root `0x87a8…6755`
+- Verify: https://vawch-api.endyos.xyz/verify/cmxgjmfnj0006eafjww0h4vlx
+- Full evidence: [Backend completion report](docs/COMPLETION_REPORT.md)
 
 ## Why
 
@@ -16,7 +25,7 @@ An invoice is a claim, not proof. Vawch makes it proof: document → extraction 
 - Fastify API + worker
 - Postgres (Neon) + Prisma
 - Foundry contracts on QDay Aevum testnet (chain 44005)
-- AI SDK + OpenAI for extraction and agent tools
+- OpenAI-compatible LLM (DeepSeek by default) for extraction and chat
 - SSE for live agent orchestration
 
 ## Documentation

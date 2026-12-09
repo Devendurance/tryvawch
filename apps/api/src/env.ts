@@ -18,6 +18,7 @@ const EnvSchema = z.object({
   CLOSE_REGISTRY_ADDRESS: z.string().regex(/^0x[a-fA-F0-9]{40}$/).optional(),
   VENDOR_REGISTRY_ADDRESS: z.string().regex(/^0x[a-fA-F0-9]{40}$/).optional(),
   OPENAI_API_KEY: z.string().optional(),
+  OPENAI_BASE_URL: z.string().url().optional(),
   OPENAI_MODEL: z.string().default("gpt-4o-mini"),
   UPLOAD_DIR: z.string().default("var/uploads"),
   APP_URL: z.string().default("http://localhost:3000"),

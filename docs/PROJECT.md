@@ -106,11 +106,12 @@ Crypto-native companies hold stablecoin treasuries but still run accounts payabl
 
 ## Current status (9 December 2026)
 
-- Monorepo, Neon schema, contracts, invoice pipeline, policy, payment intents, reconciliation, Proof of Close, agent orchestrator, SSE, autopilot worker: built.
-- Verification: 28 API/shared tests, 21 Foundry tests, typecheck and build green.
+- **Backend complete and live on Aevum testnet.**
 - Repo: https://github.com/Devendurance/tryvawch
-- Live API: https://vawch-api.endyos.xyz
-- **Blocker:** Aevum faucet funding for deployer `0x63Ba2757bBe1849C7042912A2b1A038E5C064F32`.
-  - Discord: join the QDay Discord, verify, run `/faucet 0x63Ba2757bBe1849C7042912A2b1A038E5C064F32` (1 tQDAY + 5 tUSD8).
-  - Web: `https://faucet.qday.info/en` (connect a wallet with mainnet funds; 5 tQDAY + 5 tUSD8).
-- **Next:** deploy `VawchVault`, `VawchCloseRegistry`, `VawchVendorRegistry`; configure policy/approvers/agent/payee; run a real tUSD8 payment; index, reconcile, anchor a close; send the backend completion report; then plan the frontend.
+- API: https://vawch-api.endyos.xyz
+- Contracts: Vault `0xCE3E9A05aD5344a961198e9878E2EfBaD17ec4AC`; CloseRegistry `0xA53b470903BCf230eb0a944f06D3ef505056e2d9`; VendorRegistry `0xBd6b4784541efe8c4fd7149D271b8a15aD426fBF`.
+- Autopilot payment: tx `0x06bb2272d9e8f60dce143a798153b91dc9e4fe72afe7c70ffeec26f1c0cb945a`.
+- 2-of-2 payment: tx `0x4a0bf29b73cf1d41f3fb34040b7bce4cebd9c642076fd9a79ef93bb2f8c5ab03`.
+- Proof of Close: root `0x87a8c218d175cb9495188e2d96749438a8f3b2868a4bc8f21dd4cf14e4406755`, anchor tx `0xd065bf410724dfb56ebe9613d478b034ca5886ea15c2cdd87b8bc13e39aa7a67`, 33 leaves.
+- Tests: 28 API/shared, 21 Foundry, typecheck and build green.
+- Next: frontend planning against the live API and SSE contract.
