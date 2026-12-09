@@ -38,6 +38,8 @@ An invoice is a claim, not proof. Vawch makes it proof: document → extraction 
 - [Reconciliation and Proof of Close](docs/reconciliation.md)
 - [Backend demo runbook](docs/demo-backend.md)
 - [Limitation closure status](docs/limitations.md)
+- [Frontend plan](docs/FRONTEND_PLAN.md)
+- [Design system](DESIGN.md)
 - [Key rotation](docs/key-rotation.md)
 - [Mainnet readiness](docs/mainnet-readiness.md)
 - [Competitive briefing](docs/research/aevum-brief.md)
