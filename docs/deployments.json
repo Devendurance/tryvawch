@@ -1,0 +1,14 @@
+{
+  "network": "QDay Aevum Testnet",
+  "chainId": 44005,
+  "rpc": "https://rpc-test.qday.info",
+  "explorer": "https://explorer-test.qday.info",
+  "tusd8": "0x456569838f1d43009A91ebA4263147Afd7233483",
+  "deployer": "0x63Ba2757bBe1849C7042912A2b1A038E5C064F32",
+  "vault": null,
+  "closeRegistry": null,
+  "vendorRegistry": null,
+  "deployBlock": null,
+  "status": "pending faucet funding",
+  "notes": "Deploy with PRIVATE_KEY and TUSD8_ADDRESS. Do not commit the private key."
+}

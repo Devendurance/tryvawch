@@ -1,0 +1,254 @@
+openapi: 3.0.3
+info:
+  title: Vawch API
+  version: 0.1.0
+  description: Audit-grade accounts payable for stablecoin-native businesses.
+servers:
+  - url: https://vawch-api.endyos.xyz
+  - url: http://127.0.0.1:8801
+security:
+  - bearerAuth: []
+paths:
+  /health:
+    get:
+      security: []
+      summary: Health check
+      responses:
+        "200":
+          description: OK
+  /me:
+    get:
+      summary: Current workspace
+      responses:
+        "200":
+          description: Workspace
+  /invoices:
+    get:
+      summary: List invoices
+      responses:
+        "200":
+          description: Invoices
+    post:
+      summary: Upload or paste an invoice
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                text:
+                  type: string
+                filename:
+                  type: string
+      responses:
+        "201":
+          description: Invoice created
+  /invoices/{id}:
+    get:
+      summary: Get an invoice
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Invoice
+  /invoices/{id}/extract:
+    post:
+      summary: Re-run extraction
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Updated invoice
+  /vendors:
+    get:
+      summary: List vendors
+      responses:
+        "200":
+          description: Vendors
+    post:
+      summary: Create a vendor
+      responses:
+        "201":
+          description: Vendor
+  /vendors/{id}/verify:
+    post:
+      summary: Verify a vendor
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Vendor
+  /vendors/{id}/address-change:
+    post:
+      summary: Request a payout address change (48h cool-off)
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        "201":
+          description: Address change
+  /payment-intents:
+    get:
+      summary: List payment intents
+      responses:
+        "200":
+          description: Intents
+    post:
+      summary: Stage a payment intent
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [invoiceId]
+              properties:
+                invoiceId:
+                  type: string
+                idempotencyKey:
+                  type: string
+      responses:
+        "201":
+          description: Intent and EIP-712 typed data
+  /payment-intents/{id}/approve:
+    post:
+      summary: Add an approver signature
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Approval result
+  /payment-intents/{id}/execute:
+    post:
+      summary: Execute an approved intent
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Transaction hash
+  /index:
+    post:
+      summary: Index vault payment events in 1,000-block chunks
+      responses:
+        "200":
+          description: Index result
+  /reconcile:
+    post:
+      summary: Reconcile confirmed payments
+      responses:
+        "200":
+          description: Reconciliation result
+  /close:
+    post:
+      summary: Build and anchor a Proof of Close
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [periodId]
+              properties:
+                periodId:
+                  type: string
+                  example: "2026-12"
+      responses:
+        "200":
+          description: Merkle root and anchor transaction
+  /verify/{recordId}:
+    get:
+      summary: Verify a record against the anchored close
+      parameters:
+        - in: path
+          name: recordId
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Verification result
+  /agent-runs:
+    post:
+      summary: Start an agent run
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [task]
+              properties:
+                task:
+                  type: string
+                  enum: [ingest_invoice, explain_invoice, reconcile, prepare_close]
+                invoiceId:
+                  type: string
+                periodId:
+                  type: string
+      responses:
+        "202":
+          description: Run ID
+  /agent-runs/{id}:
+    get:
+      summary: Get an agent run with steps
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Run
+  /agent-runs/{id}/events:
+    get:
+      summary: SSE stream of agent events
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: text/event-stream
+  /chat:
+    post:
+      summary: Conversational control plane
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [message]
+              properties:
+                message:
+                  type: string
+      responses:
+        "200":
+          description: Reply
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer

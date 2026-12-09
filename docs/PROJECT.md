@@ -95,7 +95,7 @@ Crypto-native companies hold stablecoin treasuries but still run accounts payabl
 | Secrets | `~/.config/vawch/neon.env` (600, outside the repo) — pooled `DATABASE_URL`, unpooled `DATABASE_URL_UNPOOLED` |
 | API hosting | VPS via PM2/systemd, exposed through a named Cloudflare Tunnel |
 | Web hosting | Vercel `tryvawch.vercel.app` |
-| Suggested API hostname | `api.vawch.endyos.xyz` — to confirm |
+| API URL | `https://vawch-api.endyos.xyz` (third-level `api.vawch.endyos.xyz` lacks a Universal SSL cert) |
 
 ## Open decisions
 
