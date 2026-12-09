@@ -14,6 +14,7 @@ const EnvSchema = z.object({
     .regex(/^0x[a-fA-F0-9]{40}$/)
     .default("0x456569838f1d43009A91ebA4263147Afd7233483"),
   VAULT_ADDRESS: z.string().regex(/^0x[a-fA-F0-9]{40}$/).optional(),
+  VAULT_DEPLOY_BLOCK: z.coerce.number().int().nonnegative().default(0),
   CLOSE_REGISTRY_ADDRESS: z.string().regex(/^0x[a-fA-F0-9]{40}$/).optional(),
   VENDOR_REGISTRY_ADDRESS: z.string().regex(/^0x[a-fA-F0-9]{40}$/).optional(),
   OPENAI_API_KEY: z.string().optional(),

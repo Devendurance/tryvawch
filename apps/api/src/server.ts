@@ -6,6 +6,9 @@ import { healthRoutes } from "./routes/health.js";
 import { invoiceRoutes } from "./routes/invoices.js";
 import { vendorRoutes } from "./routes/vendors.js";
 import { paymentRoutes } from "./routes/payments.js";
+import { reconciliationRoutes } from "./routes/reconciliation.js";
+import { closeRoutes } from "./routes/close.js";
+import { agentRoutes } from "./routes/agent.js";
 
 export async function buildServer(): Promise<FastifyInstance> {
   const app = Fastify({
@@ -25,6 +28,9 @@ export async function buildServer(): Promise<FastifyInstance> {
   await app.register(invoiceRoutes);
   await app.register(vendorRoutes);
   await app.register(paymentRoutes);
+  await app.register(reconciliationRoutes);
+  await app.register(closeRoutes);
+  await app.register(agentRoutes);
 
   return app;
 }
