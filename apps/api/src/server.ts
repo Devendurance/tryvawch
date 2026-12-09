@@ -1,4 +1,4 @@
-import Fastify, { type FastifyInstance } from "fastify";
+import Fastify, { type FastifyInstance, type FastifyRequest } from "fastify";
 import cors from "@fastify/cors";
 import multipart from "@fastify/multipart";
 import { registerErrorHandler } from "./errors.js";
@@ -10,6 +10,8 @@ import { reconciliationRoutes } from "./routes/reconciliation.js";
 import { closeRoutes } from "./routes/close.js";
 import { agentRoutes } from "./routes/agent.js";
 import { exportRoutes } from "./routes/exports.js";
+import { webhookRoutes } from "./routes/webhooks.js";
+import { notificationRoutes } from "./routes/notifications.js";
 
 export async function buildServer(): Promise<FastifyInstance> {
   const app = Fastify({
@@ -18,6 +20,20 @@ export async function buildServer(): Promise<FastifyInstance> {
     },
     bodyLimit: 10 * 1024 * 1024,
   });
+
+  app.addContentTypeParser(
+    "application/json",
+    { parseAs: "string" },
+    (request, body, done) => {
+      const raw = typeof body === "string" ? body : body.toString("utf8");
+      (request as FastifyRequest & { rawBody?: string }).rawBody = raw;
+      try {
+        done(null, JSON.parse(raw));
+      } catch (error) {
+        done(error as Error, undefined);
+      }
+    },
+  );
 
   await app.register(cors, { origin: true });
   await app.register(multipart, {
@@ -33,6 +49,8 @@ export async function buildServer(): Promise<FastifyInstance> {
   await app.register(closeRoutes);
   await app.register(agentRoutes);
   await app.register(exportRoutes);
+  await app.register(webhookRoutes);
+  await app.register(notificationRoutes);
 
   return app;
 }

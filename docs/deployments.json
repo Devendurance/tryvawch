@@ -79,6 +79,15 @@
       "anchorTx": "0x2e4bdc165163c8efcffac5e04e89b56f3175f6393c27a79bdebe5729c3766561",
       "explorer": "https://explorer-test.qday.info/tx/0x2e4bdc165163c8efcffac5e04e89b56f3175f6393c27a79bdebe5729c3766561",
       "verify": "https://vawch-api.endyos.xyz/verify/cmxgjmfnj0006eafjww0h4vlx"
+    },
+    "email": {
+      "domain": "vawch.endyos.xyz",
+      "inbound": "ap@vawch.endyos.xyz",
+      "webhook": "https://vawch-api.endyos.xyz/webhooks/resend",
+      "invoiceNumber": "INV-EMAIL-002",
+      "invoiceId": "cmxgp6d5j0001eap2zyahjfap",
+      "status": "READY",
+      "confidence": 0.97
     }
   },
   "notes": "Testnet only. Keys live outside the repo. Rotate the relayer, agent, approver, and deployer keys after the hackathon.",

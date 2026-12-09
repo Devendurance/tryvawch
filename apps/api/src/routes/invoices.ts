@@ -1,12 +1,12 @@
 import { readFile } from "node:fs/promises";
 import type { FastifyInstance } from "fastify";
-import { Prisma } from "@prisma/client";
 import { prisma } from "@vawch/db";
 import { ErrorCodes, VawchError } from "@vawch/shared";
 import { authenticate } from "../auth.js";
-import { documentText, storeDocument } from "../services/storage.js";
+import { documentText } from "../services/storage.js";
 import { extractInvoice } from "../services/extraction.js";
 import { buildExtractionReceipt } from "../services/receipts.js";
+import { ingestInvoice } from "../services/invoice-ingest.js";
 
 function parseDate(value: string, field: string): Date {
   const date = new Date(value);
@@ -23,6 +23,7 @@ export async function invoiceRoutes(app: FastifyInstance): Promise<void> {
     let data: Buffer;
     let filename = "invoice.txt";
     let mimeType = "text/plain";
+    let text: string | undefined;
 
     if (request.isMultipart()) {
       const file = await request.file();
@@ -38,99 +39,18 @@ export async function invoiceRoutes(app: FastifyInstance): Promise<void> {
         throw new VawchError(ErrorCodes.INVALID_INPUT, "Provide a file or invoice text", 400);
       }
       filename = body.filename ?? "invoice.txt";
+      text = body.text;
       data = Buffer.from(body.text, "utf8");
     }
 
-    const text = await documentText(data, mimeType);
-    const stored = await storeDocument({
+    const result = await ingestInvoice({
       workspaceId: workspace.id,
       filename,
       mimeType,
       data,
+      text,
     });
-
-    const existing = await prisma.invoice.findUnique({
-      where: {
-        workspaceId_documentHash: {
-          workspaceId: workspace.id,
-          documentHash: stored.sha256,
-        },
-      },
-    });
-    if (existing) {
-      throw new VawchError(
-        ErrorCodes.DUPLICATE_INVOICE,
-        "This invoice document has already been received.",
-        409,
-        { invoiceId: existing.id },
-      );
-    }
-
-    const result = await extractInvoice({ text, filename });
-    const extraction = result.extraction;
-
-    const vendor = await prisma.vendor.findFirst({
-      where: {
-        workspaceId: workspace.id,
-        name: { equals: extraction.vendorName, mode: "insensitive" },
-      },
-    });
-
-    try {
-      const invoice = await prisma.invoice.create({
-        data: {
-          workspaceId: workspace.id,
-          vendorId: vendor?.id ?? null,
-          documentHash: stored.sha256,
-          invoiceNumber: extraction.invoiceNumber,
-          issueDate: parseDate(extraction.issueDate, "issueDate"),
-          dueDate: extraction.dueDate ? parseDate(extraction.dueDate, "dueDate") : null,
-          currency: extraction.currency,
-          subtotal: extraction.subtotal,
-          tax: extraction.tax,
-          total: extraction.total,
-          status: vendor && extraction.confidence >= 0.8 ? "READY" : "NEEDS_REVIEW",
-          poReference: extraction.poReference,
-          confidence: extraction.confidence,
-          lines: { create: extraction.lines },
-          documents: {
-            create: {
-              filename: stored.filename,
-              mimeType: stored.mimeType,
-              size: stored.size,
-              sha256: stored.sha256,
-              storagePath: stored.storagePath,
-            },
-          },
-          extractionReceipts: {
-            create: buildExtractionReceipt({
-              documentHash: stored.sha256,
-              model: result.model,
-              promptVersion: result.promptVersion,
-              rawResponseHash: result.rawResponseHash,
-              extraction,
-            }),
-          },
-        },
-        include: {
-          lines: true,
-          vendor: true,
-          documents: true,
-          extractionReceipts: true,
-        },
-      });
-
-      return reply.status(201).send({ invoice, extraction: result });
-    } catch (error) {
-      if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
-        throw new VawchError(
-          ErrorCodes.DUPLICATE_INVOICE,
-          "This invoice document has already been received.",
-          409,
-        );
-      }
-      throw error;
-    }
+    return reply.status(201).send(result);
   });
 
   app.get("/invoices", async (request) => {

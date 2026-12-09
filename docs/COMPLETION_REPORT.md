@@ -100,14 +100,22 @@ Restoring the amount returns `valid: true` again.
 - Autopilot job worker.
 - Docs: architecture, security/threat model, reconciliation, demo runbook, OpenAPI.
 
+## Email and exports
+
+- Inbound address: `ap@vawch.endyos.xyz` (Resend domain verified for sending + receiving).
+- Webhook: `https://vawch-api.endyos.xyz/webhooks/resend`, `email.received`, Svix-verified.
+- Real test: `INV-EMAIL-002` was ingested from email as `READY`, confidence 0.97, Acme Cloud, 1 tUSD8.
+- Outbound approval notifications: `POST /notifications/approval/:intentId`.
+- `GET /exports/ledger.csv` and `GET /exports/audit.json`.
+
 ## Known limitations / frontend handoff
 
-- Demo auth is a workspace API key; production adds user auth and roles.
-- No live Xero/QuickBooks tenant; CSV export + adapter interface.
-- Inbound email is upload/paste in the demo; Resend/Postmark adapter documented.
-- Full ERC-4337 bundler is not wired; the vault enforces scoped policy and 4-eyes directly.
+- Demo auth is a workspace API key; the frontend will use a server-side proxy + demo session cookie, with Auth.js/passkey documented for production.
+- Live Xero/QuickBooks tenant requires an OAuth app and tenant authorization; CSV/audit exports and the adapter path are in place.
+- Full ERC-4337 bundler is not wired; the vault enforces scoped agent policy, caps, expiry, and 4-eyes directly.
 - Testnet only.
 - Frontend is not started; it can now be planned against the live API and SSE contract.
+- Key rotation: `scripts/rotate-keys.mjs` + `docs/key-rotation.md`; mainnet checklist: `docs/mainnet-readiness.md`.
 
 ## Post-hackathon key hygiene
 
