@@ -20,7 +20,7 @@ Auth for the demo workspace: `Authorization: Bearer demo-key`.
 | Contract | Address | Deploy tx |
 |---|---|---|
 | VawchVault | `0xCE3E9A05aD5344a961198e9878E2EfBaD17ec4AC` | `0x963a9c3ebd8573a305195ad4d056db5b73f6dcc40912853a3208ac27f8f8cc72` |
-| VawchCloseRegistry (final) | `0xA53b470903BCf230eb0a944f06D3ef505056e2d9` | `0x5ffa29f6d2479d2deeed88198a63f6485682eaaffcd2cf3446d870b9aec299de` |
+| VawchCloseRegistry (final) | `0x6e7B14707804f5EACf25050ED9beF5feE171c222` | `0x2e2806620d009fbed3e50092459d57317111daa012749bdba1ce2dc79c3916f5` |
 | VawchVendorRegistry | `0xBd6b4784541efe8c4fd7149D271b8a15aD426fBF` | `0x9a54a3b6b29b1e2ecb4a2e46fe9f9cc78be9061f933aedf6b81e16c847ad54ab` |
 | tUSD8 | `0x456569838f1d43009A91ebA4263147Afd7233483` | — |
 
@@ -58,10 +58,10 @@ Configuration:
 ## Proof of Close
 
 - Period: `2026-12`
-- Root: `0x87a8c218d175cb9495188e2d96749438a8f3b2868a4bc8f21dd4cf14e4406755`
-- Leaves: `33`
-- Anchor tx: `0xd065bf410724dfb56ebe9613d478b034ca5886ea15c2cdd87b8bc13e39aa7a67`
-- Explorer: https://explorer-test.qday.info/tx/0xd065bf410724dfb56ebe9613d478b034ca5886ea15c2cdd87b8bc13e39aa7a67
+- Root: `0x56ef20e802bf47cd5666906cc34050ff4028aebfe481650a809f2137f2509f47`
+- Leaves: `35`
+- Anchor tx: `0x2e4bdc165163c8efcffac5e04e89b56f3175f6393c27a79bdebe5729c3766561`
+- Explorer: https://explorer-test.qday.info/tx/0x2e4bdc165163c8efcffac5e04e89b56f3175f6393c27a79bdebe5729c3766561
 - Verify: https://vawch-api.endyos.xyz/verify/cmxgjmfnj0006eafjww0h4vlx
 
 Both invoices return `valid: true`, `local: true`, `onChain: true`. Changing an invoice total returns:

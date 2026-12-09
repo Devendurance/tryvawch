@@ -9,6 +9,7 @@ import { paymentRoutes } from "./routes/payments.js";
 import { reconciliationRoutes } from "./routes/reconciliation.js";
 import { closeRoutes } from "./routes/close.js";
 import { agentRoutes } from "./routes/agent.js";
+import { exportRoutes } from "./routes/exports.js";
 
 export async function buildServer(): Promise<FastifyInstance> {
   const app = Fastify({
@@ -31,6 +32,7 @@ export async function buildServer(): Promise<FastifyInstance> {
   await app.register(reconciliationRoutes);
   await app.register(closeRoutes);
   await app.register(agentRoutes);
+  await app.register(exportRoutes);
 
   return app;
 }

@@ -6,7 +6,7 @@
   "tusd8": "0x456569838f1d43009A91ebA4263147Afd7233483",
   "deployer": "0x63Ba2757bBe1849C7042912A2b1A038E5C064F32",
   "vault": "0xCE3E9A05aD5344a961198e9878E2EfBaD17ec4AC",
-  "closeRegistry": "0xA53b470903BCf230eb0a944f06D3ef505056e2d9",
+  "closeRegistry": "0x6e7B14707804f5EACf25050ED9beF5feE171c222",
   "closeRegistryV1": "0x544E9CCD3268F83B68a635f389a455a9a0153d52",
   "vendorRegistry": "0xBd6b4784541efe8c4fd7149D271b8a15aD426fBF",
   "deployBlock": 5307201,
@@ -39,6 +39,16 @@
       "contract": "VawchCloseRegistry (final)",
       "address": "0xA53b470903BCf230eb0a944f06D3ef505056e2d9",
       "txHash": "0x5ffa29f6d2479d2deeed88198a63f6485682eaaffcd2cf3446d870b9aec299de"
+    },
+    {
+      "contract": "VawchCloseRegistry (final v3)",
+      "address": "0x6e7B14707804f5EACf25050ED9beF5feE171c222",
+      "txHash": "0x2e2806620d009fbed3e50092459d57317111daa012749bdba1ce2dc79c3916f5"
+    },
+    {
+      "contract": "VawchCloseRegistry (v3) setAnchorer",
+      "address": "0x6e7B14707804f5EACf25050ED9beF5feE171c222",
+      "txHash": "0x2b8a50302504adc2868be147da810e9e5ef7f9afc40ffb524fc49c23f5a9fa71"
     }
   ],
   "demo": {
@@ -64,12 +74,13 @@
     },
     "close": {
       "periodId": "2026-12",
-      "root": "0x87a8c218d175cb9495188e2d96749438a8f3b2868a4bc8f21dd4cf14e4406755",
-      "leafCount": 33,
-      "anchorTx": "0xd065bf410724dfb56ebe9613d478b034ca5886ea15c2cdd87b8bc13e39aa7a67",
-      "explorer": "https://explorer-test.qday.info/tx/0xd065bf410724dfb56ebe9613d478b034ca5886ea15c2cdd87b8bc13e39aa7a67",
+      "root": "0x56ef20e802bf47cd5666906cc34050ff4028aebfe481650a809f2137f2509f47",
+      "leafCount": 35,
+      "anchorTx": "0x2e4bdc165163c8efcffac5e04e89b56f3175f6393c27a79bdebe5729c3766561",
+      "explorer": "https://explorer-test.qday.info/tx/0x2e4bdc165163c8efcffac5e04e89b56f3175f6393c27a79bdebe5729c3766561",
       "verify": "https://vawch-api.endyos.xyz/verify/cmxgjmfnj0006eafjww0h4vlx"
     }
   },
-  "notes": "Testnet only. Keys live outside the repo. Rotate the relayer, agent, approver, and deployer keys after the hackathon."
+  "notes": "Testnet only. Keys live outside the repo. Rotate the relayer, agent, approver, and deployer keys after the hackathon.",
+  "closeRegistryV2": "0xA53b470903BCf230eb0a944f06D3ef505056e2d9"
 }

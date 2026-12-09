@@ -112,6 +112,6 @@ Crypto-native companies hold stablecoin treasuries but still run accounts payabl
 - Contracts: Vault `0xCE3E9A05aD5344a961198e9878E2EfBaD17ec4AC`; CloseRegistry `0xA53b470903BCf230eb0a944f06D3ef505056e2d9`; VendorRegistry `0xBd6b4784541efe8c4fd7149D271b8a15aD426fBF`.
 - Autopilot payment: tx `0x06bb2272d9e8f60dce143a798153b91dc9e4fe72afe7c70ffeec26f1c0cb945a`.
 - 2-of-2 payment: tx `0x4a0bf29b73cf1d41f3fb34040b7bce4cebd9c642076fd9a79ef93bb2f8c5ab03`.
-- Proof of Close: root `0x87a8c218d175cb9495188e2d96749438a8f3b2868a4bc8f21dd4cf14e4406755`, anchor tx `0xd065bf410724dfb56ebe9613d478b034ca5886ea15c2cdd87b8bc13e39aa7a67`, 33 leaves.
+- Proof of Close: root `0x56ef20e802bf47cd5666906cc34050ff4028aebfe481650a809f2137f2509f47`, anchor tx `0x2e4bdc165163c8efcffac5e04e89b56f3175f6393c27a79bdebe5729c3766561`, 35 leaves.
 - Tests: 28 API/shared, 21 Foundry, typecheck and build green.
 - Next: frontend planning against the live API and SSE contract.
