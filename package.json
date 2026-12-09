@@ -17,7 +17,9 @@
     "db:generate": "pnpm --filter @vawch/db generate",
     "db:migrate": "pnpm --filter @vawch/db migrate",
     "db:seed": "pnpm --filter @vawch/db seed",
-    "contracts:test": "cd packages/contracts && forge test"
+    "contracts:test": "cd packages/contracts && forge test",
+    "dev:web": "pnpm --filter @vawch/web dev",
+    "build:web": "pnpm --filter @vawch/web build"
   },
   "devDependencies": {
     "@prisma/client": "6.19.3",
