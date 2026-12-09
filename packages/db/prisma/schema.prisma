@@ -1,0 +1,526 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DATABASE_URL_UNPOOLED")
+}
+
+enum WorkspaceRole {
+  OWNER
+  ADMIN
+  CONTROLLER
+  APPROVER
+  VIEWER
+}
+
+enum VendorStatus {
+  PENDING
+  VERIFIED
+  FROZEN
+}
+
+enum InvoiceStatus {
+  RECEIVED
+  EXTRACTING
+  NEEDS_REVIEW
+  READY
+  BLOCKED
+  SCHEDULED
+  PAID
+  RECONCILED
+  FAILED
+}
+
+enum IntentStatus {
+  DRAFT
+  PENDING_APPROVAL
+  APPROVED
+  SUBMITTED
+  CONFIRMED
+  RECONCILED
+  FAILED
+  CANCELLED
+}
+
+enum ReconciliationStatus {
+  MATCHED
+  AMOUNT_MISMATCH
+  UNMATCHED_PAYMENT
+  UNMATCHED_INVOICE
+  DUPLICATE_PAYMENT
+  VENDOR_MISMATCH
+  PENDING
+}
+
+enum AgentRunStatus {
+  QUEUED
+  RUNNING
+  WAITING_FOR_APPROVAL
+  COMPLETED
+  FAILED
+  CANCELLED
+}
+
+model Workspace {
+  id               String   @id @default(cuid())
+  name             String
+  slug             String   @unique
+  apiKeyHash       String
+  autopilotEnabled Boolean  @default(false)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  memberships     Membership[]
+  vendors         Vendor[]
+  invoices        Invoice[]
+  purchaseOrders  PurchaseOrder[]
+  goodsReceipts   GoodsReceipt[]
+  paymentIntents  PaymentIntent[]
+  policies        ApprovalPolicy[]
+  ledgerEntries   LedgerEntry[]
+  reconciliations Reconciliation[]
+  agentRuns       AgentRun[]
+  closePeriods    ClosePeriod[]
+  auditEvents     AuditEvent[]
+  idempotencyKeys IdempotencyKey[]
+  jobs            Job[]
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String
+  createdAt DateTime @default(now())
+
+  memberships Membership[]
+}
+
+model Membership {
+  id          String        @id @default(cuid())
+  workspaceId String
+  userId      String
+  role        WorkspaceRole
+  createdAt   DateTime      @default(now())
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([workspaceId, userId])
+}
+
+model Vendor {
+  id            String       @id @default(cuid())
+  workspaceId   String
+  name          String
+  legalName     String?
+  taxId         String?
+  payoutAddress String
+  identityHash  String?
+  status        VendorStatus @default(PENDING)
+  verifiedAt    DateTime?
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+
+  workspace      Workspace              @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  addressHistory VendorAddressHistory[]
+  invoices       Invoice[]
+  purchaseOrders PurchaseOrder[]
+  paymentIntents PaymentIntent[]
+
+  @@unique([workspaceId, name])
+  @@index([workspaceId, status])
+}
+
+model VendorAddressHistory {
+  id            String    @id @default(cuid())
+  vendorId      String
+  oldAddress    String?
+  newAddress    String
+  requestedAt   DateTime  @default(now())
+  activateAfter DateTime
+  activatedAt   DateTime?
+  requestedBy   String
+
+  vendor Vendor @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+
+  @@index([vendorId, requestedAt])
+}
+
+model Invoice {
+  id            String        @id @default(cuid())
+  workspaceId   String
+  vendorId      String?
+  documentHash  String
+  invoiceNumber String
+  issueDate     DateTime
+  dueDate       DateTime?
+  currency      String        @default("tUSD8")
+  subtotal      String
+  tax           String
+  total         String
+  status        InvoiceStatus @default(RECEIVED)
+  poReference   String?
+  confidence    Float?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  workspace          Workspace           @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  vendor             Vendor?             @relation(fields: [vendorId], references: [id])
+  lines              InvoiceLine[]
+  documents          InvoiceDocument[]
+  extractionReceipts ExtractionReceipt[]
+  paymentIntents     PaymentIntent[]
+  ledgerEntries      LedgerEntry[]
+  reconciliations    Reconciliation[]
+
+  @@unique([workspaceId, documentHash])
+  @@index([workspaceId, status])
+  @@index([workspaceId, vendorId, invoiceNumber])
+}
+
+model InvoiceLine {
+  id          String @id @default(cuid())
+  invoiceId   String
+  description String
+  quantity    String
+  unitPrice   String
+  amount      String
+  tax         String
+
+  invoice Invoice @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+}
+
+model InvoiceDocument {
+  id          String   @id @default(cuid())
+  invoiceId   String
+  filename    String
+  mimeType    String
+  size        Int
+  sha256      String
+  storagePath String
+  createdAt   DateTime @default(now())
+
+  invoice Invoice @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+
+  @@unique([invoiceId, sha256])
+}
+
+model ExtractionReceipt {
+  id              String   @id @default(cuid())
+  invoiceId       String
+  documentHash    String
+  model           String
+  promptVersion   String
+  rawResponseHash String
+  fields          Json
+  confidence      Float
+  corrections     Json?
+  createdAt       DateTime @default(now())
+
+  invoice Invoice @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+
+  @@index([invoiceId])
+}
+
+model PurchaseOrder {
+  id          String   @id @default(cuid())
+  workspaceId String
+  vendorId    String
+  poNumber    String
+  amount      String
+  currency    String   @default("tUSD8")
+  status      String   @default("OPEN")
+  createdAt   DateTime @default(now())
+
+  workspace     Workspace      @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  vendor        Vendor         @relation(fields: [vendorId], references: [id])
+  goodsReceipts GoodsReceipt[]
+
+  @@unique([workspaceId, poNumber])
+}
+
+model GoodsReceipt {
+  id              String   @id @default(cuid())
+  workspaceId     String
+  purchaseOrderId String
+  receivedAt      DateTime
+  amount          String
+  evidenceHash    String?
+  createdAt       DateTime @default(now())
+
+  workspace     Workspace     @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  purchaseOrder PurchaseOrder @relation(fields: [purchaseOrderId], references: [id], onDelete: Cascade)
+}
+
+model PaymentIntent {
+  id             String       @id @default(cuid())
+  workspaceId    String
+  invoiceId      String
+  vendorId       String
+  payee          String
+  amount         String
+  token          String
+  chainId        Int
+  policyVersion  String
+  idempotencyKey String
+  nonce          String
+  expiresAt      DateTime
+  status         IntentStatus @default(DRAFT)
+  intentHash     String       @unique
+  typedData      Json
+  signatures     Json?
+  txHash         String?
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  workspace       Workspace        @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  invoice         Invoice          @relation(fields: [invoiceId], references: [id])
+  vendor          Vendor           @relation(fields: [vendorId], references: [id])
+  payment         Payment?
+  approvals       Approval[]
+  paymentEvents   PaymentEvent[]
+  ledgerEntries   LedgerEntry[]
+  reconciliations Reconciliation[]
+
+  @@unique([workspaceId, idempotencyKey])
+  @@index([workspaceId, status])
+}
+
+model Payment {
+  id          String    @id @default(cuid())
+  intentId    String    @unique
+  txHash      String    @unique
+  fromAddress String
+  toAddress   String
+  amount      String
+  status      String
+  blockNumber Int?
+  confirmedAt DateTime?
+  error       String?
+  createdAt   DateTime  @default(now())
+
+  intent          PaymentIntent    @relation(fields: [intentId], references: [id])
+  events          PaymentEvent[]
+  ledgerEntries   LedgerEntry[]
+  reconciliations Reconciliation[]
+}
+
+model PaymentEvent {
+  id          String   @id @default(cuid())
+  intentId    String?
+  paymentId   String?
+  txHash      String
+  logIndex    Int
+  eventName   String
+  payload     Json
+  blockNumber Int
+  createdAt   DateTime @default(now())
+
+  intent  PaymentIntent? @relation(fields: [intentId], references: [id])
+  payment Payment?       @relation(fields: [paymentId], references: [id])
+
+  @@unique([txHash, logIndex])
+}
+
+model Approval {
+  id              String        @id @default(cuid())
+  intentId        String
+  approverAddress String
+  role            WorkspaceRole
+  decision        String
+  signature       String?
+  signedAt        DateTime
+  createdAt       DateTime      @default(now())
+
+  intent PaymentIntent @relation(fields: [intentId], references: [id], onDelete: Cascade)
+
+  @@unique([intentId, approverAddress])
+}
+
+model ApprovalPolicy {
+  id                 String   @id @default(cuid())
+  workspaceId        String
+  name               String
+  perTxCap           String
+  dailyCap           String
+  monthlyBudget      String
+  autopilotCap       String
+  approvalThreshold1 String
+  approvalThreshold2 String
+  requiredApprovals  Int      @default(1)
+  autopilotEnabled   Boolean  @default(false)
+  versionHash        String
+  active             Boolean  @default(true)
+  createdAt          DateTime @default(now())
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId, active])
+}
+
+model LedgerEntry {
+  id          String   @id @default(cuid())
+  workspaceId String
+  invoiceId   String?
+  paymentId   String?
+  intentId    String?
+  account     String
+  debit       String
+  credit      String
+  currency    String   @default("tUSD8")
+  memo        String?
+  createdAt   DateTime @default(now())
+
+  workspace Workspace      @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  invoice   Invoice?       @relation(fields: [invoiceId], references: [id])
+  payment   Payment?       @relation(fields: [paymentId], references: [id])
+  intent    PaymentIntent? @relation(fields: [intentId], references: [id])
+}
+
+model Reconciliation {
+  id          String               @id @default(cuid())
+  workspaceId String
+  paymentId   String?
+  invoiceId   String?
+  intentId    String?
+  status      ReconciliationStatus
+  reason      String?
+  createdAt   DateTime             @default(now())
+
+  workspace Workspace      @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  payment   Payment?       @relation(fields: [paymentId], references: [id])
+  invoice   Invoice?       @relation(fields: [invoiceId], references: [id])
+  intent    PaymentIntent? @relation(fields: [intentId], references: [id])
+
+  @@index([workspaceId, status])
+}
+
+model AgentRun {
+  id          String         @id @default(cuid())
+  workspaceId String
+  task        String
+  status      AgentRunStatus @default(QUEUED)
+  input       Json
+  output      Json?
+  error       String?
+  startedAt   DateTime?
+  finishedAt  DateTime?
+  createdAt   DateTime       @default(now())
+
+  workspace Workspace   @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  steps     AgentStep[]
+
+  @@index([workspaceId, status])
+}
+
+model AgentStep {
+  id        String   @id @default(cuid())
+  runId     String
+  agent     String
+  stepIndex Int
+  status    String
+  toolName  String?
+  input     Json?
+  output    Json?
+  latencyMs Int?
+  hash      String?
+  createdAt DateTime @default(now())
+
+  run       AgentRun   @relation(fields: [runId], references: [id], onDelete: Cascade)
+  toolCalls ToolCall[]
+
+  @@index([runId, stepIndex])
+}
+
+model ToolCall {
+  id        String   @id @default(cuid())
+  stepId    String
+  name      String
+  arguments Json
+  result    Json?
+  error     String?
+  createdAt DateTime @default(now())
+
+  step AgentStep @relation(fields: [stepId], references: [id], onDelete: Cascade)
+}
+
+model ClosePeriod {
+  id           String    @id @default(cuid())
+  workspaceId  String
+  periodId     String
+  status       String    @default("DRAFT")
+  root         String?
+  leafCount    Int?
+  metadataHash String?
+  anchorTx     String?
+  anchoredAt   DateTime?
+  createdAt    DateTime  @default(now())
+
+  workspace Workspace   @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  leaves    CloseLeaf[]
+
+  @@unique([workspaceId, periodId])
+}
+
+model CloseLeaf {
+  id            String   @id @default(cuid())
+  closePeriodId String
+  leafType      String
+  recordId      String
+  leafHash      String
+  proof         Json?
+  createdAt     DateTime @default(now())
+
+  closePeriod ClosePeriod @relation(fields: [closePeriodId], references: [id], onDelete: Cascade)
+
+  @@unique([closePeriodId, leafType, recordId])
+}
+
+model AuditEvent {
+  id          String   @id @default(cuid())
+  workspaceId String
+  actor       String
+  action      String
+  targetType  String
+  targetId    String
+  payload     Json
+  hash        String
+  createdAt   DateTime @default(now())
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId, createdAt])
+}
+
+model IdempotencyKey {
+  id          String   @id @default(cuid())
+  workspaceId String
+  key         String
+  requestHash String
+  response    Json?
+  createdAt   DateTime @default(now())
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@unique([workspaceId, key])
+}
+
+model Job {
+  id          String   @id @default(cuid())
+  workspaceId String?
+  type        String
+  payload     Json
+  status      String   @default("QUEUED")
+  attempts    Int      @default(0)
+  runAt       DateTime @default(now())
+  lastError   String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  workspace Workspace? @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([status, runAt])
+}

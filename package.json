@@ -1,0 +1,29 @@
+{
+  "name": "tryvawch",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.9.1",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @vawch/api dev",
+    "build": "pnpm --filter @vawch/api build",
+    "test": "pnpm -r test",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "prettier --check .",
+    "format": "prettier --write .",
+    "db:generate": "pnpm --filter @vawch/db generate",
+    "db:migrate": "pnpm --filter @vawch/db migrate",
+    "db:seed": "pnpm --filter @vawch/db seed",
+    "contracts:test": "cd packages/contracts && forge test"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "prettier": "^3.6.2",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  }
+}
