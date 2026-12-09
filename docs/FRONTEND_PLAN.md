@@ -1,6 +1,6 @@
 # Vawch Frontend Plan
 
-Status: draft. Waiting for the user's UI/UX inspo and sticker answers.
+Status: design locked, build next. The seven screens live in `design/ui-canvas.html` and the Figma file `HL1Hp5jrCTKRhIadkBWAzK`.
 
 ## 1. Goal
 
@@ -13,9 +13,21 @@ The frontend carries 25 rubric points: 15 for UX and presentation, 10 for the de
 - Backend: `https://vawch-api.endyos.xyz`.
 - API key stays server-side. The browser uses a signed demo session cookie.
 - Demo data is real data from the demo workspace. No fake transactions.
-- Design system is pending. `DESIGN.md` is the source once the inspo lands.
+- Design system is locked in `DESIGN.md`. Dark is default, light is a switch.
+- The seven reference screens are in `design/ui-canvas.html`. Build from those, not from a new interpretation.
 - Mobile approval is a first-class flow.
 - Stickers are decorative, aria-hidden, and never cover text or controls.
+
+## 2a. Design build rules
+
+- Tokens: ground `#0d0e11`, panel `#15161a`, panel-2 `#1b1c21`, ink `#f4f1ea`, ink-soft `#a8a49b`, ink-muted `#6f6b64`, hairline `rgba(255,255,255,.09)`.
+- Accents: clay `#d98a63` for the one primary or attention state, blue `#6d86ff`, sage `#a9c49a`, honey `#e8c47a`, lavender `#b9a7e8` for agents and status.
+- Type: Geist, display 600 at 72/68 and -0.04em, H1 40/44, H2 26/32, body 16/24, meta 11/16 at 0.12em. Geist Mono for amounts and hashes.
+- Radius: cards 24, panels 28, inputs 14, buttons pill. Hairlines only, no colored glow, no gradients on surfaces.
+- Motion: 180ms `cubic-bezier(.2,.8,.2,1)`, hover changes color only.
+- Desktop rail is 76px. Mobile dock is 28 radius with 48px targets.
+- The landing hero uses the five SVG blob mascots. Agent cards use 28 to 54px mascots.
+- One primary action per screen. Proof is always one click away.
 
 ## 3. Experience principles
 

@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Vawch · UI canvas</title>
+<style>
+@font-face{font-family:Geist;font-weight:400;font-style:normal;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAAxYABAAAAAAGKwAAAv6AAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGi4bhWQcKAZgP1NUQVRIAIIkEQgKmUSTOAtsAAE2AiQDgVAEIAWEFgeDdAwHGyAUM6P2kpPqk+L/ctyxtMIbMiwbMgpqzGW+Hexnm41J1ZK9swoKd0gFnah9MGGjqZXTTRpKGyWMiIPOP5Yo4eOFThwhySxRNUb27c8jlA8rQknkgNDGRkcYIGGANCsVFZvyeNb/2mZ2v54nRDzRAu8StEYikpNl+IO29Q8To0GPaIMqC22Ek0X8e7rkYK2C1dcZXEb8kW1u5EZp1AYJTxpd/2zqFOJ5+ZAUuaCFyVAnWx+Etbxt55yefSWvI2h6LK1OWP8DNA68XMtgYTd5oOJ4IlU25o4LAKqub7/jgVFIQhPncgNnSleUycB4wgfS+q/WSjtTv/u8VQFE4VKRURGSjOmdPtiePuK9CwIowZoQPaCKcR9j4jXakrEA+3Vn5RTptxGrmcsxNQOyKevlpp5lUufo8UT8ePGf0cAEgGKRokSCSn0EY3EIlqQICMacZPLZtacAA+rr1dYA1K/NVQ/Uv6KjCah8gP7XQLt9ta0JiKCBxhABBdKeArXVNaEK6Ld+c7aMngc9h8zGSG2ijwiPhYkaoHOWUwSglD1xZkcFotNF8lATCmJgxAShnoYR6uqvfuFNnHtk2RA9NLRLe9JRNtUM5QbZADTjeiExWMAYFTyvktCoRDko6coAoWxwH/1XYG7nwqYEeVIj0ikFZZEDi8E28MiSm6Cs11nCdFgAzCAkJ4CQ8FFpAbnQ/1H8SbjBmpwXFJu3wflbr6Xwe/VgwsG/HqESuUKpEiESCVkXFFQ0DCxsHFxx4vEJCImIrwl49n31iOCIbpZSEdGUBIZzFQYyc0/ICS+PK8vOsmDWbTiNOS4j+QbNhbEhK4nFyInpmQRD8bC7nALomXRanOx10TnycutQ67/gCJyyLm2iQaiHBQEHJztu5ygns1CthmGVl3DsagvgYOwj2/7/gmxrfqPgEdTcPMAigYgCAQteLJvr/vWaDgLAH7sGE+IjzJv5UBzelkEZQAXsJh5D6xPeE+MFgppU92lVZi12E6o+W46FvgPMLfXpzJRgocJGihYrXuLk08w4y+wXiT+0i7umLm2ZHDRkmIhRY8ZVHTcyyiK77zzdv0GAmtD6j/PH1/bHI8BLBjiFnJJakhQa6VqsJoVsucf6KodCjYQZC8cVqC8CT6RYUeKQxCNLEI0vhgCFCJUYjQT98iqpWuBNRt46/XEwcArkFe4BFy5Cdel91fZicdWVYTqSnK4o9wCC4ERSFsmmY+mCZcZBcVP6OQZdXQAPWeGIdFASM0VMpPHsUBdDWji4j1Jp2dn5ba9hZ3fYxYQNpUnUWSDhBsN7kZOTgEAZFJ1aqpai+kLnYHEttmELWMrw0ZtSv/2YOPv/KU3mH6TeR4n134GDZciDp6BOynEpDaJEgdxD10eH/RrGEmuKHVLAk+8PImVSjOG86rFWM6R5OcAf16eadEtNVJMIguyHQXYIMT8J5rVh//Eq2X/pCl4YqG+OgBWinxrsdv2hoH91EWd3pQveYgNIUb6DHJnn0SBxLFtNpXLzgwvsI4cqaDIvJtvmHJvQ5FNbmeINCFCYVFU9iC3+mT4jEkhRdvM0BYrE6u3D7p5QdS/2dGuJYsSFA6abUYmsUdfz6YA3qCamA36LhrvgOeQ8r9lvI9G3nql29L1Yhrex2iN5LqA1nOSlgIH0bXtIt/ixNjUxqopHoX0ha3BaKK55KuyzRqUmWOXZhmNlgc9po9FJg8S26ufMDjJqZJnbfdVZCtetmLkd3LB6ajxmd4nvapgssax150kh7zVfTwD6PHQ7rPSlWqUDazvdKdJzXcgYhjsaWW7atS2jo7fC/RC7nj9l0eDQ5jxx1nWaKt/6f7vZqcZqLWsZ43zqOYBSFdbKQo3hIcwLWUCDRBnm1JlHF5GZv/sqswZhZaOvcYPm7eL19rCCFp4XIQT4nhDPa97p/qf9JxacH15AGn4FNAPS/8c66pXqTwrfuUrGhx5OKFR4iAXJtdYkTXZ1ekYPG9ua2as6K0uYz+wvdRBJuWhZs1qLT3CYlrfapCOxsg5FV02D2GxTDLMpeeD0WDzwlftrifuAcXPc4XfLBdSDCSbN+a6jClMLlXxHmhnLMCUZUrJNJiQd3NOQDPpCnMM45O+ct2v6Luc17NWORHB6MA+oROhglCHybMWG95wDYyxVtsqBHktLaXNvqMNcUfNm/DGWkFtFyTLVvs/+Jdcu8+DKNUv4qh5Dujc1DmnvsbJ4FYpqDQiqR1d9XVd0qQjCmkWq8fLb8g3cZpG1hHBgJvMoc/qmEsLNPtY+mOFrApaF2TPi63Y+bAd/MkdHzmcYyfG8bFo7wX5oSpyggKxnZJOZnCnHHAWHd8a5JtpMy9rbTcsn2l3uDRQIUJgcy1WM1GiTBzgcyQNr8hCDg2ATZ4DdGyDDsdLbrm3/h7V5MeUYh7Ji3VUjqDZOn87H+r8aMS0ep+N114wcrwJYtI6umtHSpHDaulEorscbNOfAAxaNhn24p3ks9k37NtktoJKQLwHq8rlUTHtR+azCvZOxnVH1rOyVy72bc0bAsfKTaLCJr9ZOa2TG5YpxprawRqnG9f8sP4yGXDQZjZ6s0Fg8sOnYRy8ruu69Vg2qRqlIJS4u4TmCI3+fRzYh2kGvAI3EJn+d5BjuCxpGY4U98WqrXo9rwXsYemam8QWazJ6LriJaBGTuB74k1iW2j++xj3J094yD1EGUjSse+17Jxbi2309Pu5+dbn6mIPc07zQiQsBw1duQnc/kHh01lRWz8Z23QdxGZWK9niTQkw9+NjRq0/pi5rQ+oZ7B0KCNmDEKMmn+fwa0xul0MKJuCnrP4frBCOesPYM6565z0EhIYMjbstmr4HtjkwQZtPNkYyQW+fYH8Q3R/YUIxKluIIrjZgm4idrvyMZA4r9Q5+MXHnggn4CXi/rt2/TH7bPPewRD4Nn5CMeCZXAcYdriacewY/Bu9aVGNR4O20nARx8ffrxqu/eBEHzS1clX4f2aX3PmNfr8nuToSNLUYq7YlHMYO5yyTsHbuGvtBywSIhjGhjxNHwzT9K3TGnQ12Wl97JRB3uZumE6dI7th9yPpOxzv8uJ8jaZ8TWahEZyPkSHIwfe1+fyShiIT7q6PUmqztRp9eo9SYrStj7u8q1uebMuIWtQ7HaFN1FaJk4tSSM2OdESETKqfEyHRp2tSLMmZuH9Mt1HlIDLnDCi1D4AdjgyjTqDJ2cDlLVBoBAYdiFryg/MBVgABwDAo4S8IVF0F08nvJGjs66QPpIqCXDVsoQSDIR6ui/w5AM1MoFzdYhAzDpBvh38BdQAWAGqk9+hJ9Qn//2qm9/KAs8zH2SX/f2iu1zVwWs0x3o1ULgJNtq9avEdw9i+yC6L/r8tbb4YAoJ05m3n7XWdZWPpXorf3CwB+rnIXT0Z9SViFXoWhmzQAC5tXAA1+hkcGnmXK/u/bwkJYeEM2/OZaGFzfSZIJRV12/106aJSiJxh1Nuqeh9EdSBtMZr8irH4keSjNEeeRSG4QmQfqTGbbRTEqZsWAJNFxHcXHLw+aNGaHycpIHLPotRBKmZLTOWxalkniQodCXEVisiIJyhC/CAZz1RNbgJXdDxHAJil8rXijwAXmxt3jZYmFl34BrSnxby0Kr9bqZHlro2OstGabdKatVeGM2xmBCQ25MBNa4nhwSLNGFZoYdKD7BrUqWbnGVqvRMQC036KdhgxK1Vu4yB0LTToeCqZ2T9IZtdWpq8na9jtIFHFRZ54qEmSBbONaliybothnCjl5T9iLIilNd28RrQJpiRb3i6JZW8LAXtpKLLApf/1k2TAuXIuLyaLailSnXNm5OTobw82FgK6Z3ySqVoWD9FicVGWTYcbdS1fN4gakX76/mUMFvIT+drr13v9NwDInAVTspDNyjg8tHT0DIxOmzJizYMlKhEhRSMiixeiCgoqGjoGJhY2DiydWnHgJ+AR5tw0RMYkZkVH/mn5T/r1tSsc2O8X7rTCbt8lMKnWsNLC8McgKxrBW8gZZZIzGYmN6gyorVVlHqzFmNJrKhCCiSQ9tsBVgOCsFgy2C0VoMMwRZlNmayYSZPKgaitRXGsW27IbvZ/r3UOjyUN5CYco/wzbmAA==) format('woff2')}
+@font-face{font-family:Geist;font-weight:500;font-style:normal;font-display:block;src:url(data:font/woff2;base64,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) format('woff2')}
+@font-face{font-family:Geist;font-weight:600;font-style:normal;font-display:block;src:url(data:font/woff2;base64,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) format('woff2')}
+@font-face{font-family:"Geist Mono";font-weight:400;font-style:normal;font-display:block;src:url(data:font/woff2;base64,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) format('woff2')}
+
+:root{
+  --ground:#0d0e11; --panel:#15161a; --panel2:#1b1c21; --panel3:#212228;
+  --ink:#f4f1ea; --soft:#a8a49b; --muted:#6f6b64;
+  --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.14);
+  --clay:#d98a63; --blue:#6d86ff; --sage:#a9c49a; --honey:#e8c47a; --lav:#b9a7e8; --cream:#f1e9da;
+  --r-card:24px; --r-panel:28px; --r-input:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+body{background:#070709;color:var(--ink);font-family:Geist,system-ui,sans-serif;font-size:16px;line-height:24px;letter-spacing:-.01em}
+.canvas{display:flex;flex-wrap:wrap;gap:96px;padding:96px;width:max-content;align-items:flex-start}
+.screen{position:relative;flex:none;background:var(--ground);overflow:hidden;color:var(--ink)}
+.s1440{width:1440px;height:1024px}
+.s390{width:390px;height:844px}
+.mono{font-family:"Geist Mono",ui-monospace,monospace;font-size:12px;line-height:18px;letter-spacing:0}
+.meta{font-size:11px;line-height:16px;letter-spacing:.12em;text-transform:uppercase;font-weight:500}
+.muted{color:var(--muted)} .soft{color:var(--soft)}
+.hair{background:var(--line);height:1px;width:100%}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 10px;font-size:11px;line-height:16px;font-weight:500;white-space:nowrap}
+.pill.sage{background:rgba(169,196,154,.12);color:var(--sage)}
+.pill.honey{background:rgba(232,196,122,.12);color:var(--honey)}
+.pill.clay{background:rgba(217,138,99,.12);color:var(--clay)}
+.pill.blue{background:rgba(109,134,255,.12);color:var(--blue)}
+.pill.lav{background:rgba(185,167,232,.12);color:var(--lav)}
+.pill.neutral{background:rgba(255,255,255,.05);color:var(--soft)}
+.dot{width:6px;height:6px;border-radius:50%;background:currentColor;display:inline-block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:14px 20px;font-size:14px;line-height:18px;font-weight:500;letter-spacing:-.01em;white-space:nowrap}
+.btn.primary{background:var(--ink);color:var(--ground)}
+.btn.clay{background:var(--clay);color:#1b0f09}
+.btn.secondary{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line2)}
+.btn.ghost{background:transparent;color:var(--soft)}
+.btn.sm{padding:9px 14px;font-size:12px;line-height:16px}
+.icon-btn{width:40px;height:40px;border-radius:999px;display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--line);color:var(--soft)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-card)}
+.panel{background:var(--panel2);border:1px solid var(--line);border-radius:var(--r-input)}
+svg{display:block}
+
+/* blob crew */
+.blob{position:relative;border-radius:48% 52% 44% 56%/56% 44% 58% 42%;
+  background:radial-gradient(72% 72% at 34% 26%,var(--b1),var(--b2) 58%,var(--b3));
+  box-shadow:inset -10px -14px 24px rgba(0,0,0,.2),0 26px 50px rgba(0,0,0,.38)}
+.blob .eyes{position:absolute;left:50%;top:43%;transform:translateX(-50%);display:flex;gap:15px}
+.blob .eyes i{display:block;width:10px;height:13px;border-radius:50%;background:#171614;position:relative}
+.blob .eyes i::after{content:"";position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.9;top:2px;left:2px}
+.blob.small .eyes{gap:9px}.blob.small .eyes i{width:6px;height:8px}.blob.small .eyes i::after{width:1.5px;height:1.5px;top:1px;left:1px}
+.blob.tiny .eyes{gap:7px}.blob.tiny .eyes i{width:4px;height:5px}.blob.tiny .eyes i::after{display:none}
+.cream{--b1:#fffaf1;--b2:#e9e0d2;--b3:#bdb3a4}
+.sage{--b1:#d9f0cd;--b2:#a9c49a;--b3:#6f8f62}
+.blue{--b1:#a9b8ff;--b2:#6d86ff;--b3:#394ab8}
+.honey{--b1:#f8e6bc;--b2:#e8c47a;--b3:#b58c43}
+.lav{--b1:#d9cff7;--b2:#b9a7e8;--b3:#7c68b8}
+.clayb{--b1:#f6e5d4;--b2:#d98a63;--b3:#a95f42}
+
+/* logo */
+.mark{position:relative;border-radius:30%;background:linear-gradient(145deg,#9aacff,#5f76ff 55%,#2f43b8);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 24px rgba(48,66,180,.28);flex:none}
+.mark .eyes{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;gap:22%}
+.mark .eyes i{display:block;width:14%;height:18%;border-radius:50%;background:#0d0e11;position:relative}
+.mark .eyes i::after{content:"";position:absolute;width:28%;height:28%;border-radius:50%;background:#fff;opacity:.55;top:14%;left:14%}
+.brand{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:600;letter-spacing:-.03em}
+
+/* rail */
+.rail{position:absolute;left:0;top:0;bottom:0;width:76px;background:#101115;border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;padding:20px 0;gap:10px;z-index:5}
+.rail .item{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:var(--muted)}
+.rail .item.on{background:rgba(217,138,99,.13);color:var(--clay);box-shadow:inset 0 0 0 1px rgba(217,138,99,.22)}
+.rail .spacer{flex:1}
+.avatar{width:32px;height:32px;border-radius:50%;background:radial-gradient(60% 60% at 34% 28%,#d9cff7,#b9a7e8 60%,#7c68b8);border:1px solid var(--line2)}
+
+/* app header */
+.app{padding-left:76px;height:100%;display:flex;flex-direction:column}
+.app-head{display:flex;align-items:flex-end;justify-content:space-between;padding:34px 40px 22px}
+.app-title{font-size:34px;line-height:38px;letter-spacing:-.035em;font-weight:600;margin-top:6px}
+.app-actions{display:flex;align-items:center;gap:10px}
+.search{display:flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);color:var(--muted);font-size:13px;width:230px}
+.body-pad{padding:0 40px 32px;flex:1;display:flex;flex-direction:column;gap:20px}
+
+/* table */
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{text-align:left;font-size:11px;line-height:16px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:500;padding:0 0 12px;border-bottom:1px solid var(--line)}
+.tbl td{padding:14px 0;border-bottom:1px solid var(--line);font-size:13px;line-height:20px;color:var(--soft);vertical-align:middle}
+.tbl td:last-child,.tbl th:last-child{text-align:right}
+.tbl .inv{color:var(--ink);font-weight:500}
+.tbl .amt{color:var(--ink);font-family:"Geist Mono",monospace;font-size:13px;font-variant-numeric:tabular-nums}
+.tbl tr:last-child td{border-bottom:0}
+
+/* misc */
+.stat{padding:18px 20px;border-radius:20px;background:var(--panel);border:1px solid var(--line);flex:1}
+.stat .n{font-size:30px;line-height:34px;letter-spacing:-.03em;font-weight:600;margin-top:8px}
+.stat .cap{font-size:12px;line-height:18px;color:var(--muted);margin-top:4px}
+.kv{display:flex;justify-content:space-between;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px;line-height:20px}
+.kv:last-child{border-bottom:0}
+.kv .k{color:var(--muted)}
+.kv .v{color:var(--ink)}
+.steps{display:flex;gap:0;border-top:1px solid var(--line)}
+.step{flex:1;padding:26px 28px 0;border-right:1px solid var(--line)}
+.step:last-child{border-right:0}
+.step .no{font-family:"Geist Mono",monospace;font-size:11px;color:var(--clay)}
+.step h3{font-size:20px;line-height:26px;letter-spacing:-.02em;font-weight:600;margin:10px 0 6px}
+.step p{font-size:13px;line-height:20px;color:var(--soft)}
+.seal{width:54px;height:54px;border-radius:50%;background:radial-gradient(60% 60% at 34% 28%,#f6e5d4,#d98a63 58%,#a95f42);box-shadow:inset -5px -7px 12px rgba(0,0,0,.2);position:relative;flex:none}
+.seal::after{content:"";position:absolute;inset:13px;border-radius:50%;border:1.5px solid rgba(27,15,9,.45)}
+.seal::before{content:"";position:absolute;left:50%;top:50%;width:14px;height:14px;transform:translate(-50%,-50%) rotate(45deg);border:1.5px solid rgba(27,15,9,.5);border-radius:3px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<radialGradient id="g-cream" cx="34%" cy="26%" r="72%"><stop offset="0" stop-color="#fffaf1"/><stop offset=".58" stop-color="#e9e0d2"/><stop offset="1" stop-color="#bdb3a4"/></radialGradient>
+<radialGradient id="g-sage" cx="34%" cy="26%" r="72%"><stop offset="0" stop-color="#d9f0cd"/><stop offset=".58" stop-color="#a9c49a"/><stop offset="1" stop-color="#6f8f62"/></radialGradient>
+<radialGradient id="g-blue" cx="34%" cy="26%" r="72%"><stop offset="0" stop-color="#a9b8ff"/><stop offset=".58" stop-color="#6d86ff"/><stop offset="1" stop-color="#394ab8"/></radialGradient>
+<radialGradient id="g-honey" cx="34%" cy="26%" r="72%"><stop offset="0" stop-color="#f8e6bc"/><stop offset=".58" stop-color="#e8c47a"/><stop offset="1" stop-color="#b58c43"/></radialGradient>
+<radialGradient id="g-lav" cx="34%" cy="26%" r="72%"><stop offset="0" stop-color="#d9cff7"/><stop offset=".58" stop-color="#b9a7e8"/><stop offset="1" stop-color="#7c68b8"/></radialGradient>
+</defs></svg>
+<div class="canvas">
+
+<!-- ============================================================ 01 LANDING -->
+<section class="screen s1440" style="display:flex;flex-direction:column">
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:28px 56px;border-bottom:1px solid var(--line)">
+    <div class="brand"><div class="mark" style="width:32px;height:32px"><div class="eyes"><i></i><i></i></div></div>Vawch</div>
+    <div style="display:flex;align-items:center;gap:34px;font-size:13px;color:var(--soft)">
+      <span>Product</span><span>How it works</span><span>Proof</span><span>Docs</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <div class="icon-btn" style="width:36px;height:36px">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </div>
+      <div class="btn primary sm">Open the demo</div>
+    </div>
+  </div>
+
+  <div style="display:flex;flex:1;padding:0 56px">
+    <div style="width:590px;padding-top:74px">
+      <div class="meta" style="color:var(--clay);display:flex;align-items:center;gap:8px"><span class="dot"></span>Audit-grade AP · QDay Aevum</div>
+      <h1 style="font-size:84px;line-height:80px;letter-spacing:-.048em;font-weight:600;margin:22px 0 22px">Small crew.<br>Big proof.</h1>
+      <p style="font-size:17px;line-height:27px;color:var(--soft);max-width:430px">Vawch reads every invoice, checks it against policy, and closes the month with proof you can verify on-chain. Finance that feels like a studio, not a spreadsheet.</p>
+      <div style="display:flex;gap:12px;margin-top:32px">
+        <div class="btn primary">Open the demo</div>
+        <div class="btn secondary">See the proof</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:18px;margin-top:30px;font-size:12px;color:var(--muted)">
+        <span style="display:flex;align-items:center;gap:6px"><span class="dot" style="color:var(--sage)"></span>No wallet needed</span>
+        <span style="width:1px;height:12px;background:var(--line2)"></span>
+        <span>Live on testnet 44005</span>
+        <span style="width:1px;height:12px;background:var(--line2)"></span>
+        <span>35 leaves anchored</span>
+      </div>
+    </div>
+
+    <div style="flex:1;position:relative">
+      <div style="position:absolute;left:0;right:0;bottom:74px;height:1px;background:var(--line2)"></div>
+      <div style="position:absolute;left:8px;right:0;bottom:76px;height:22px;background:radial-gradient(50% 100% at 50% 0,rgba(0,0,0,.45),transparent);filter:blur(2px)"></div>
+      <svg style="position:absolute;left:14px;bottom:76px;transform:rotate(-5deg)" width="116" height="140" viewBox="0 0 116 140"><path d="M58 4 C88 2 110 26 112 62 C114 96 96 130 64 136 C34 141 8 122 5 92 C2 62 10 32 30 15 C38 8 48 5 58 4 Z" fill="url(#g-cream)"/><ellipse cx="40" cy="34" rx="17" ry="23" fill="#fff" opacity=".16" transform="rotate(-22 40 34)"/><ellipse cx="44" cy="66" rx="5" ry="7" fill="#171614"/><ellipse cx="68" cy="66" rx="5" ry="7" fill="#171614"/><ellipse cx="45.6" cy="63.6" rx="1.7" ry="1.7" fill="#fff" opacity=".85"/><ellipse cx="69.6" cy="63.6" rx="1.7" ry="1.7" fill="#fff" opacity=".85"/></svg>
+      <svg style="position:absolute;left:140px;bottom:76px;transform:rotate(4deg)" width="104" height="118" viewBox="0 0 116 140"><path d="M52 8 C82 2 104 24 106 56 C108 90 92 118 62 122 C32 126 8 108 5 78 C2 48 12 22 32 13 C39 9 46 8 52 8 Z" fill="url(#g-sage)"/><ellipse cx="40" cy="34" rx="17" ry="23" fill="#fff" opacity=".16" transform="rotate(-22 40 34)"/><ellipse cx="42" cy="58" rx="5" ry="7" fill="#171614"/><ellipse cx="64" cy="58" rx="5" ry="7" fill="#171614"/><ellipse cx="43.6" cy="55.6" rx="1.7" ry="1.7" fill="#fff" opacity=".85"/><ellipse cx="65.6" cy="55.6" rx="1.7" ry="1.7" fill="#fff" opacity=".85"/></svg>
+      <svg style="position:absolute;left:256px;bottom:76px;transform:rotate(-3deg)" width="126" height="164" viewBox="0 0 116 140"><path d="M58 2 C90 2 112 28 111 66 C110 102 94 134 62 138 C30 141 6 118 5 84 C4 50 14 22 34 10 C41 6 50 3 58 2 Z" fill="url(#g-blue)"/><ellipse cx="40" cy="34" rx="17" ry="23" fill="#fff" opacity=".16" transform="rotate(-22 40 34)"/><ellipse cx="44" cy="70" rx="5" ry="7" fill="#171614"/><ellipse cx="70" cy="70" rx="5" ry="7" fill="#171614"/><ellipse cx="45.6" cy="67.6" rx="1.7" ry="1.7" fill="#fff" opacity=".85"/><ellipse cx="71.6" cy="67.6" rx="1.7" ry="1.7" fill="#fff" opacity=".85"/></svg>
+      <svg style="position:absolute;left:394px;bottom:76px;transform:rotate(6deg)" width="112" height="132" viewBox="0 0 116 140"><path d="M54 10 C84 3 108 26 108 60 C108 94 90 120 60 124 C30 128 6 108 5 76 C4 44 14 22 34 14 C41 11 47 11 54 10 Z" fill="url(#g-honey)"/><ellipse cx="40" cy="34" rx="17" ry="23" fill="#fff" opacity=".16" transform="rotate(-22 40 34)"/><ellipse cx="42" cy="64" rx="5" ry="7" fill="#171614"/><ellipse cx="66" cy="64" rx="5" ry="7" fill="#171614"/><ellipse cx="43.6" cy="61.6" rx="1.7" ry="1.7" fill="#fff" opacity=".85"/><ellipse cx="67.6" cy="61.6" rx="1.7" ry="1.7" fill="#fff" opacity=".85"/></svg>
+      <svg style="position:absolute;left:516px;bottom:76px;transform:rotate(-4deg)" width="100" height="150" viewBox="0 0 116 140"><path d="M56 4 C86 2 106 28 108 64 C110 100 96 132 64 137 C34 141 10 120 7 90 C4 58 12 30 30 14 C37 8 47 5 56 4 Z" fill="url(#g-lav)"/><ellipse cx="40" cy="34" rx="17" ry="23" fill="#fff" opacity=".16" transform="rotate(-22 40 34)"/><ellipse cx="42" cy="66" rx="5" ry="7" fill="#171614"/><ellipse cx="64" cy="66" rx="5" ry="7" fill="#171614"/><ellipse cx="43.6" cy="63.6" rx="1.7" ry="1.7" fill="#fff" opacity=".85"/><ellipse cx="65.6" cy="63.6" rx="1.7" ry="1.7" fill="#fff" opacity=".85"/></svg>
+
+      <div style="position:absolute;right:2px;bottom:196px;width:250px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;transform:rotate(2deg);box-shadow:0 26px 60px rgba(0,0,0,.45)">
+        <div class="meta muted">Invoice · INV-EMAIL-002</div>
+        <div style="display:flex;align-items:baseline;justify-content:space-between;margin-top:10px"><span style="font-size:24px;font-weight:600;letter-spacing:-.03em">1.00 <span style="font-size:13px;color:var(--soft);font-weight:400">tUSD8</span></span><span class="pill sage"><span class="dot"></span>Ready</span></div>
+        <div style="height:1px;background:var(--line);margin:12px 0"></div>
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--soft)"><span>Acme Cloud</span><span>PO-1042</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--soft);margin-top:6px"><span>Confidence</span><span style="color:var(--sage)">0.97</span></div>
+      </div>
+
+      <div style="position:absolute;left:22px;bottom:246px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 14px 8px 8px;display:flex;align-items:center;gap:9px;transform:rotate(-2deg);box-shadow:0 16px 40px rgba(0,0,0,.4)">
+        <div class="seal" style="width:26px;height:26px"></div>
+        <div style="font-size:11px;line-height:14px"><span style="color:var(--soft)">Root anchored</span><br><span class="mono" style="font-size:10px;color:var(--muted)">0x56ef…9f47</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="steps">
+    <div class="step"><div class="no">01</div><h3>Read</h3><p>Forward a PDF or email. Vawch extracts the vendor, lines, totals and PO, then keeps a receipt for every field.</p></div>
+    <div class="step"><div class="no">02</div><h3>Check</h3><p>Vendor, address cool-off, duplicates and policy run before any money moves. Exceptions arrive with the reason.</p></div>
+    <div class="step"><div class="no">03</div><h3>Prove</h3><p>Clean invoices pay on autopilot. The rest need two people. Every close anchors to Aevum as a Merkle root.</p></div>
+  </div>
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:20px 56px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)">
+    <span>Built for stablecoin treasuries</span>
+    <div style="display:flex;gap:26px"><span>Acme Cloud</span><span>Northwind Hosting</span><span>Suspicious Supply Co</span></div>
+    <span class="mono" style="font-size:10px">VAWCH / 2026</span>
+  </div>
+</section>
+
+<!-- ============================================================ 02 AP DESK -->
+<section class="screen s1440">
+  <div class="rail">
+    <div class="mark" style="width:34px;height:34px;margin-bottom:14px"><div class="eyes"><i></i><i></i></div></div>
+    <div class="item on"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="M4 9h16"/><path d="M8 13h4"/></svg></div>
+    <div class="item"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4L19 6.5"/></svg></div>
+    <div class="item"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="9" cy="9" r="3"/><circle cx="16" cy="15" r="2.4"/><path d="M4 19c0-3 2-4.6 5-4.6"/><path d="M13 20c0-2.4 1.4-3.6 3-3.6s3 1.2 3 3.6"/></svg></div>
+    <div class="item"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l3 3v15H6z"/><path d="M9 10h6M9 14h4"/></svg></div>
+    <div class="item"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.4M12 18.6V21M3 12h2.4M18.6 12H21M5.6 5.6l1.7 1.7M16.7 16.7l1.7 1.7M5.6 18.4l1.7-1.7M16.7 7.3l1.7-1.7"/></svg></div>
+    <div class="spacer"></div>
+    <div class="avatar"></div>
+  </div>
+
+  <div class="app">
+    <div class="app-head">
+      <div>
+        <div class="meta muted">Accounts payable · December 2026</div>
+        <div class="app-title">Good evening, Endurance</div>
+      </div>
+      <div class="app-actions">
+        <div class="search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>Search invoices, vendors</div>
+        <div class="icon-btn" style="width:36px;height:36px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5z"/></svg></div>
+        <div class="btn primary sm"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>New invoice</div>
+      </div>
+    </div>
+
+    <div class="body-pad">
+      <div style="display:flex;gap:14px">
+        <div class="stat"><div class="meta muted">Awaiting review</div><div class="n">4</div><div class="cap"><span style="color:var(--honey)">3 need a reason</span> · 1 ready</div></div>
+        <div class="stat"><div class="meta muted">Scheduled</div><div class="n">1.00 <span style="font-size:14px;color:var(--soft);font-weight:400">tUSD8</span></div><div class="cap">1 intent · expires in 22h</div></div>
+        <div class="stat"><div class="meta muted">Paid this month</div><div class="n">2.00 <span style="font-size:14px;color:var(--soft);font-weight:400">tUSD8</span></div><div class="cap"><span style="color:var(--sage)">2 confirmed</span> · 0 failed</div></div>
+        <div class="stat"><div class="meta muted">Proof leaves</div><div class="n">35</div><div class="cap">Root <span class="mono" style="font-size:10px">0x56ef…9f47</span></div></div>
+      </div>
+
+      <div style="display:flex;gap:20px;flex:1;min-height:0">
+        <div class="card" style="flex:1.62;padding:20px 22px;display:flex;flex-direction:column">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+            <div style="font-size:16px;font-weight:600;letter-spacing:-.02em">Invoice inbox</div>
+            <div style="display:flex;gap:8px"><span class="pill neutral">All</span><span class="pill neutral">Needs review</span><span class="pill neutral">Paid</span></div>
+          </div>
+          <table class="tbl">
+            <thead><tr><th>Invoice</th><th>Vendor</th><th>Status</th><th>Amount</th></tr></thead>
+            <tbody>
+              <tr><td class="inv">INV-EMAIL-002<div class="mono muted" style="font-size:10px">Forwarded · 0.97</div></td><td>Acme Cloud</td><td><span class="pill sage"><span class="dot"></span>Ready</span></td><td class="amt">1.00</td></tr>
+              <tr><td class="inv">INV-LIVE-006<div class="mono muted" style="font-size:10px">Uploaded · 0.97</div></td><td>Acme Cloud</td><td><span class="pill sage"><span class="dot"></span>Ready</span></td><td class="amt">1.00</td></tr>
+              <tr><td class="inv">INV-LIVE-003<div class="mono muted" style="font-size:10px">No PO reference</div></td><td>Acme Cloud</td><td><span class="pill honey"><span class="dot"></span>Review</span></td><td class="amt">1.00</td></tr>
+              <tr><td class="inv">INV-LIVE-008<div class="mono muted" style="font-size:10px">2-of-2 · block 5307795</div></td><td>Acme Cloud</td><td><span class="pill blue"><span class="dot"></span>Reconciled</span></td><td class="amt">1.00</td></tr>
+              <tr><td class="inv">INV-TEST-001<div class="mono muted" style="font-size:10px">High value · needs 2</div></td><td>Acme Cloud</td><td><span class="pill honey"><span class="dot"></span>Approved</span></td><td class="amt">50.00</td></tr>
+              <tr><td class="inv">INV-LIVE-007<div class="mono muted" style="font-size:10px">Autopilot · block 5307650</div></td><td>Acme Cloud</td><td><span class="pill blue"><span class="dot"></span>Reconciled</span></td><td class="amt">1.00</td></tr>
+              <tr><td class="inv">INV-LIVE-002<div class="mono muted" style="font-size:10px">Low confidence · no PO</div></td><td>Acme Cloud</td><td><span class="pill honey"><span class="dot"></span>Review</span></td><td class="amt">1.00</td></tr>
+              <tr><td class="inv">INV-LIVE-001<div class="mono muted" style="font-size:10px">Low confidence · no PO</div></td><td>Acme Cloud</td><td><span class="pill honey"><span class="dot"></span>Review</span></td><td class="amt">1.00</td></tr>
+            </tbody>
+          </table>
+          <div style="margin-top:auto;padding-top:14px;display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--muted)">
+            <span>Showing 8 of 8 invoices</span><span style="color:var(--soft)">Open inbox →</span>
+          </div>
+        </div>
+
+        <div style="width:352px;display:flex;flex-direction:column;gap:16px">
+          <div class="card" style="padding:20px">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between">
+              <div class="seal"></div>
+              <span class="pill sage"><span class="dot"></span>Verified</span>
+            </div>
+            <div class="meta muted" style="margin-top:16px">Proof of close · 2026-12</div>
+            <div class="mono" style="font-size:11px;line-height:17px;color:var(--soft);word-break:break-all;margin-top:8px">0x56ef20e802bf47cd5666906cc34050ff4028aebfe481650a809f2137f2509f47</div>
+            <div style="height:1px;background:var(--line);margin:14px 0"></div>
+            <div class="kv"><span class="k">Leaves</span><span class="v">35</span></div>
+            <div class="kv"><span class="k">Anchor block</span><span class="v mono" style="font-size:11px">5,307,795</span></div>
+            <div class="kv"><span class="k">Anchor tx</span><span class="v mono" style="font-size:11px">0x2e4b…6561 ↗</span></div>
+          </div>
+
+          <div class="card" style="padding:18px 20px;flex:1">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px"><div style="font-size:14px;font-weight:600">Agent crew</div><span class="meta muted">5 agents</span></div>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <div style="display:flex;align-items:center;gap:10px"><div class="blob cream small" style="width:28px;height:32px"><div class="eyes"><i></i><i></i></div></div><div style="flex:1;font-size:12px">Clerk</div><span class="pill sage" style="padding:3px 8px;font-size:9px">Done</span></div>
+              <div style="display:flex;align-items:center;gap:10px"><div class="blob sage small" style="width:28px;height:32px"><div class="eyes"><i></i><i></i></div></div><div style="flex:1;font-size:12px">Scout</div><span class="pill sage" style="padding:3px 8px;font-size:9px">Done</span></div>
+              <div style="display:flex;align-items:center;gap:10px"><div class="blob blue small" style="width:28px;height:32px"><div class="eyes"><i></i><i></i></div></div><div style="flex:1;font-size:12px">Auditor</div><span class="pill sage" style="padding:3px 8px;font-size:9px">Done</span></div>
+              <div style="display:flex;align-items:center;gap:10px"><div class="blob honey small" style="width:28px;height:32px"><div class="eyes"><i></i><i></i></div></div><div style="flex:1;font-size:12px">Treasurer</div><span class="pill honey" style="padding:3px 8px;font-size:9px">Waiting</span></div>
+              <div style="display:flex;align-items:center;gap:10px"><div class="blob lav small" style="width:28px;height:32px"><div class="eyes"><i></i><i></i></div></div><div style="flex:1;font-size:12px">Closer</div><span class="pill neutral" style="padding:3px 8px;font-size:9px">Idle</span></div>
+            </div>
+            <div class="btn secondary sm" style="width:100%;margin-top:auto">Open Mission Control</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 03 INVOICE -->
+<section class="screen s1440">
+  <div class="rail">
+    <div class="mark" style="width:34px;height:34px;margin-bottom:14px"><div class="eyes"><i></i><i></i></div></div>
+    <div class="item"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="M4 9h16"/></svg></div>
+    <div class="item on"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4L19 6.5"/></svg></div>
+    <div class="item"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="9" cy="9" r="3"/><circle cx="16" cy="15" r="2.4"/><path d="M4 19c0-3 2-4.6 5-4.6"/><path d="M13 20c0-2.4 1.4-3.6 3-3.6s3 1.2 3 3.6"/></svg></div>
+    <div class="item"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l3 3v15H6z"/><path d="M9 10h6M9 14h4"/></svg></div>
+    <div class="item"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.4M12 18.6V21M3 12h2.4M18.6 12H21M5.6 5.6l1.7 1.7M16.7 16.7l1.7 1.7M5.6 18.4l1.7-1.7M16.7 7.3l1.7-1.7"/></svg></div>
+    <div class="spacer"></div><div class="avatar"></div>
+  </div>
+
+  <div class="app">
+    <div class="app-head" style="padding-bottom:16px">
+      <div>
+        <div style="font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px"><span>Inbox</span><span style="color:var(--line2)">/</span><span style="color:var(--soft)">INV-EMAIL-002</span></div>
+        <div style="display:flex;align-items:center;gap:12px;margin-top:8px"><div class="app-title">INV-EMAIL-002</div><span class="pill sage"><span class="dot"></span>Ready</span></div>
+        <div style="font-size:13px;color:var(--soft);margin-top:6px">Acme Cloud · forwarded to ap@vawch.endyos.xyz · 4 Nov 2026</div>
+      </div>
+      <div style="display:flex;align-items:flex-end;gap:26px">
+        <div style="text-align:right"><div class="meta muted">Total</div><div style="font-size:34px;line-height:38px;font-weight:600;letter-spacing:-.035em;margin-top:4px">1.00 <span style="font-size:14px;color:var(--soft);font-weight:400">tUSD8</span></div></div>
+        <div style="display:flex;gap:8px"><div class="btn secondary sm">Reject</div><div class="btn primary sm">Stage payment</div></div>
+      </div>
+    </div>
+
+    <div class="body-pad" style="display:flex;flex-direction:row;gap:20px">
+      <div style="flex:1.55;display:flex;flex-direction:column;gap:12px;min-width:0">
+        <div class="card" style="padding:16px">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px"><div style="font-size:14px;font-weight:600">Document</div><span class="meta muted">PDF · 1 page · 24 KB</span></div>
+          <div style="background:#f6f4ef;border-radius:12px;padding:22px 30px;color:#16171a;height:356px;display:flex;flex-direction:column">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start">
+              <div>
+                <div style="font-size:20px;font-weight:600;letter-spacing:-.03em">Acme Cloud</div>
+                <div style="font-size:10px;color:#6f6b64;margin-top:3px">Acme Cloud Pte Ltd · 202312345K</div>
+                <div style="font-size:10px;color:#6f6b64">1 Raffles Place, Singapore</div>
+              </div>
+              <div style="text-align:right"><div style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8a857d">Invoice</div><div style="font-family:'Geist Mono',monospace;font-size:12px;margin-top:4px">INV-EMAIL-002</div></div>
+            </div>
+            <div style="display:flex;gap:40px;margin-top:26px;font-size:10px;color:#57534e">
+              <div><div style="color:#8a857d">Issued</div><div style="margin-top:2px;color:#16171a">4 Nov 2026</div></div>
+              <div><div style="color:#8a857d">Due</div><div style="margin-top:2px;color:#16171a">20 Dec 2026</div></div>
+              <div><div style="color:#8a857d">PO</div><div style="margin-top:2px;color:#16171a">PO-1042</div></div>
+              <div><div style="color:#8a857d">Currency</div><div style="margin-top:2px;color:#16171a">tUSD8</div></div>
+            </div>
+            <div style="margin-top:22px;border-top:1px solid #dcd8cf;border-bottom:1px solid #dcd8cf;padding:9px 0;display:flex;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#8a857d"><span style="flex:1">Description</span><span style="width:60px;text-align:right">Qty</span><span style="width:90px;text-align:right">Amount</span></div>
+            <div style="display:flex;font-size:11px;padding:11px 0;border-bottom:1px solid #e6e2da"><span style="flex:1;color:#16171a">Compute</span><span style="width:60px;text-align:right;color:#57534e">1</span><span style="width:90px;text-align:right;font-family:'Geist Mono',monospace">1.00</span></div>
+            <div style="margin-top:auto;display:flex;justify-content:flex-end;gap:24px;align-items:baseline"><span style="font-size:10px;color:#8a857d">Total due</span><span style="font-size:22px;font-weight:600;letter-spacing:-.03em">1.00 <span style="font-size:10px;font-weight:400;color:#57534e">tUSD8</span></span></div>
+            <div style="margin-top:10px;font-size:9px;color:#8a857d">Pay to 0x1111…1111 · Aevum 44005</div>
+          </div>
+        </div>
+
+        <div class="card" style="padding:16px 20px">
+          <div style="display:flex;align-items:center;justify-content:space-between"><div style="font-size:14px;font-weight:600">Extraction receipt</div><span class="pill sage" style="padding:4px 9px">0.97 confidence</span></div>
+          <div style="display:flex;gap:28px;margin-top:12px">
+            <div style="flex:1">
+              <div class="kv"><span class="k">Model</span><span class="v mono" style="font-size:11px">deepseek-chat</span></div>
+              <div class="kv"><span class="k">Prompt</span><span class="v mono" style="font-size:11px">extract.v3</span></div>
+              <div class="kv"><span class="k">Source</span><span class="v">Inbound email</span></div>
+            </div>
+            <div style="flex:1">
+              <div class="kv"><span class="k">Document hash</span><span class="v mono" style="font-size:10px">0x4b0b14…31adc</span></div>
+              <div class="kv"><span class="k">Receipt</span><span class="v mono" style="font-size:10px">0xe28ca6…f8b7f</span></div>
+              <div class="kv"><span class="k">Fallback</span><span class="v">Not used</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="padding:14px 20px;flex:1">
+          <div style="display:flex;align-items:center;justify-content:space-between"><div style="font-size:14px;font-weight:600">Audit trail</div><span class="mono muted" style="font-size:10px">3 events · hashed</span></div>
+          <div style="margin-top:8px;display:flex;flex-direction:column">
+            <div style="display:flex;gap:12px;padding:6px 0;border-bottom:1px solid var(--line)"><span class="mono muted" style="font-size:10px;width:42px">22:26</span><div style="flex:1;font-size:11px">Inbound email received<div class="mono" style="font-size:9px;color:var(--muted);margin-top:2px">0x4b0b14…31adc</div></div><span class="pill sage" style="padding:2px 7px;font-size:8px">hashed</span></div>
+            <div style="display:flex;gap:12px;padding:6px 0;border-bottom:1px solid var(--line)"><span class="mono muted" style="font-size:10px;width:42px">22:26</span><div style="flex:1;font-size:11px">Extraction receipt written<div class="mono" style="font-size:9px;color:var(--muted);margin-top:2px">0xe28ca6…f8b7f</div></div><span class="pill sage" style="padding:2px 7px;font-size:8px">hashed</span></div>
+            <div style="display:flex;gap:12px;padding:6px 0;border-bottom:1px solid var(--line)"><span class="mono muted" style="font-size:10px;width:42px">22:26</span><div style="flex:1;font-size:11px">Vendor and policy checks passed<div style="font-size:9px;color:var(--sage);margin-top:2px">4 of 5 · cap reached</div></div><span class="pill sage" style="padding:2px 7px;font-size:8px">hashed</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div style="flex:1;display:flex;flex-direction:column;gap:12px;min-width:0">
+        <div class="card" style="padding:16px 18px">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px"><div style="font-size:14px;font-weight:600">Policy checks</div><span class="meta muted">4 passed</span></div>
+          <div style="display:flex;flex-direction:column;gap:7px">
+            <div style="display:flex;align-items:center;gap:9px;font-size:12px"><span style="width:16px;height:16px;border-radius:50%;background:rgba(169,196,154,.14);color:var(--sage);display:grid;place-items:center;font-size:9px">✓</span><span style="flex:1">Vendor verified</span><span class="mono muted" style="font-size:10px">Acme Cloud</span></div>
+            <div style="display:flex;align-items:center;gap:9px;font-size:12px"><span style="width:16px;height:16px;border-radius:50%;background:rgba(169,196,154,.14);color:var(--sage);display:grid;place-items:center;font-size:9px">✓</span><span style="flex:1">PO match</span><span class="mono muted" style="font-size:10px">PO-1042</span></div>
+            <div style="display:flex;align-items:center;gap:9px;font-size:12px"><span style="width:16px;height:16px;border-radius:50%;background:rgba(169,196,154,.14);color:var(--sage);display:grid;place-items:center;font-size:9px">✓</span><span style="flex:1">No duplicate</span><span class="mono muted" style="font-size:10px">1 prior</span></div>
+            <div style="display:flex;align-items:center;gap:9px;font-size:12px"><span style="width:16px;height:16px;border-radius:50%;background:rgba(169,196,154,.14);color:var(--sage);display:grid;place-items:center;font-size:9px">✓</span><span style="flex:1">Address cool-off</span><span class="mono muted" style="font-size:10px">48h clear</span></div>
+            <div style="display:flex;align-items:center;gap:9px;font-size:12px"><span style="width:16px;height:16px;border-radius:50%;background:rgba(232,196,122,.14);color:var(--honey);display:grid;place-items:center;font-size:9px">!</span><span style="flex:1">Autopilot cap</span><span class="mono muted" style="font-size:10px">1.00 = cap</span></div>
+          </div>
+          <div style="background:rgba(232,196,122,.08);border:1px solid rgba(232,196,122,.18);border-radius:12px;padding:9px 11px;margin-top:10px;font-size:11px;line-height:17px;color:var(--honey)">At the autopilot cap. Two approvers are required before this can execute.</div>
+        </div>
+
+        <div class="card" style="padding:16px 18px;flex:1">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px"><div style="font-size:14px;font-weight:600">Payment route</div><span class="pill clay"><span class="dot"></span>2-of-2</span></div>
+          <div style="display:flex;flex-direction:column;gap:9px">
+            <div style="display:flex;align-items:center;gap:10px"><div class="avatar" style="width:28px;height:28px;background:radial-gradient(60% 60% at 34% 28%,#d9f0cd,#a9c49a 60%,#6f8f62)"></div><div style="flex:1"><div style="font-size:12px">Endurance</div><div style="font-size:10px;color:var(--muted)">0xcAa5…b3fE</div></div><span class="pill sage" style="padding:3px 8px;font-size:9px">Signed</span></div>
+            <div style="display:flex;align-items:center;gap:10px"><div class="avatar" style="width:28px;height:28px;background:radial-gradient(60% 60% at 34% 28%,#f8e6bc,#e8c47a 60%,#b58c43)"></div><div style="flex:1"><div style="font-size:12px">Ada</div><div style="font-size:10px;color:var(--muted)">0x1Ea0…27c6</div></div><span class="pill neutral" style="padding:3px 8px;font-size:9px">Waiting</span></div>
+          </div>
+          <div style="height:1px;background:var(--line);margin:10px 0"></div>
+          <div class="kv" style="padding:7px 0"><span class="k">Vault</span><span class="v mono" style="font-size:10px">0xCE3E…c4AC</span></div>
+          <div class="kv" style="padding:7px 0"><span class="k">Policy hash</span><span class="v mono" style="font-size:10px">0x7d0e…e6c6</span></div>
+          <div class="kv" style="padding:7px 0"><span class="k">Intent hash</span><span class="v mono" style="font-size:10px">0x897e…902a</span></div>
+          <div class="kv" style="padding:7px 0"><span class="k">Expires</span><span class="v">10 Dec, 20:53</span></div>
+          <div style="margin-top:14px;display:flex;flex-direction:column;gap:0">
+            <div style="display:flex;gap:10px"><div style="width:12px;display:flex;flex-direction:column;align-items:center"><span style="width:7px;height:7px;border-radius:50%;background:var(--sage);margin-top:5px"></span><span style="width:1px;flex:1;background:var(--line2)"></span></div><div style="padding-bottom:10px"><div style="font-size:11px;color:var(--ink)">Intent staged</div><div style="font-size:9px;color:var(--muted)">22:26 · policy v7d0e</div></div></div>
+            <div style="display:flex;gap:10px"><div style="width:12px;display:flex;flex-direction:column;align-items:center"><span style="width:7px;height:7px;border-radius:50%;background:var(--honey);margin-top:5px"></span></div><div><div style="font-size:11px;color:var(--ink)">Execute after the second signature</div><div style="font-size:9px;color:var(--honey)">Endurance signed · Ada waiting</div></div></div>
+          </div>
+          <div class="btn clay sm" style="width:100%;margin-top:16px">Approve and execute</div>
+          <div style="text-align:center;font-size:10px;color:var(--muted);margin-top:8px">Signs EIP-712 · no gas</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 04 APPROVE MOBILE -->
+<section class="screen s390" style="display:flex;flex-direction:column">
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 20px 12px;border-bottom:1px solid var(--line)">
+    <div style="width:36px;height:36px;border-radius:999px;display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--line);color:var(--soft)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></div>
+    <div style="font-size:13px;font-weight:500">Approval</div>
+    <div class="avatar" style="width:30px;height:30px"></div>
+  </div>
+
+  <div style="padding:16px 18px;display:flex;flex-direction:column;gap:11px;flex:1;overflow:hidden">
+    <div>
+      <div class="meta muted">Invoice · INV-EMAIL-002</div>
+      <div style="display:flex;align-items:baseline;gap:8px;margin-top:6px"><span style="font-size:36px;line-height:40px;font-weight:600;letter-spacing:-.04em">1.00</span><span style="font-size:13px;color:var(--soft)">tUSD8</span></div>
+      <div style="font-size:12px;color:var(--soft);margin-top:3px">Acme Cloud · due 20 Dec 2026</div>
+    </div>
+
+    <div class="card" style="padding:10px 14px">
+      <div class="kv" style="padding:6px 0"><span class="k">Invoice</span><span class="v mono" style="font-size:11px">INV-EMAIL-002</span></div>
+      <div class="kv" style="padding:6px 0"><span class="k">PO reference</span><span class="v mono" style="font-size:11px">PO-1042</span></div>
+      <div class="kv" style="padding:6px 0"><span class="k">Pay to</span><span class="v mono" style="font-size:11px">0x1111…1111</span></div>
+      <div class="kv" style="padding:6px 0"><span class="k">Policy</span><span class="v" style="color:var(--honey)">2 approvers</span></div>
+    </div>
+
+    <div style="background:rgba(232,196,122,.08);border:1px solid rgba(232,196,122,.2);border-radius:14px;padding:10px 12px;font-size:11px;line-height:17px;color:var(--honey)">This amount needs two approvers. Your signature is the second of two.</div>
+
+    <div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:7px"><span class="meta muted">Evidence</span><span style="font-size:11px;color:var(--sage)">4 passed</span></div>
+      <div style="display:flex;flex-direction:column;gap:6px;font-size:11px;color:var(--soft)">
+        <div style="display:flex;align-items:center;gap:8px"><span style="color:var(--sage)">✓</span>Vendor verified · address 48h clear</div>
+        <div style="display:flex;align-items:center;gap:8px"><span style="color:var(--sage)">✓</span>PO-1042 matched to goods receipt</div>
+        <div style="display:flex;align-items:center;gap:8px"><span style="color:var(--sage)">✓</span>No duplicate in the last 90 days</div>
+        <div style="display:flex;align-items:center;gap:8px"><span style="color:var(--sage)">✓</span>Extraction confidence 0.97</div>
+      </div>
+    </div>
+
+    <div class="card" style="padding:12px 14px;margin-top:auto">
+      <div style="display:flex;align-items:center;justify-content:space-between"><div style="font-size:12px;font-weight:500">Signatures</div><span class="mono muted" style="font-size:10px">1 of 2</span></div>
+      <div style="display:flex;align-items:center;gap:9px;margin-top:9px"><div class="avatar" style="width:24px;height:24px;background:radial-gradient(60% 60% at 34% 28%,#d9f0cd,#a9c49a 60%,#6f8f62)"></div><div style="flex:1;font-size:11px">Endurance</div><span class="pill sage" style="padding:3px 7px;font-size:9px">Signed</span></div>
+      <div style="display:flex;align-items:center;gap:9px;margin-top:7px"><div class="avatar" style="width:24px;height:24px;background:radial-gradient(60% 60% at 34% 28%,#f8e6bc,#e8c47a 60%,#b58c43)"></div><div style="flex:1;font-size:11px">Ada</div><span class="pill honey" style="padding:3px 7px;font-size:9px">You</span></div>
+    </div>
+  </div>
+
+  <div style="padding:14px 20px 24px;border-top:1px solid var(--line);background:var(--panel)">
+    <div style="display:flex;gap:10px">
+      <div class="btn secondary" style="flex:.7">Reject</div>
+      <div class="btn clay" style="flex:1.6">Approve payment</div>
+    </div>
+    <div style="text-align:center;font-size:10px;color:var(--muted);margin-top:10px">Signs an EIP-712 intent · no gas</div>
+  </div>
+</section>
+
+<!-- ============================================================ 05 MISSION CONTROL -->
+<section class="screen s1440">
+  <div class="rail">
+    <div class="mark" style="width:34px;height:34px;margin-bottom:14px"><div class="eyes"><i></i><i></i></div></div>
+    <div class="item"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="M4 9h16"/></svg></div>
+    <div class="item"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4L19 6.5"/></svg></div>
+    <div class="item on"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="9" cy="9" r="3"/><circle cx="16" cy="15" r="2.4"/><path d="M4 19c0-3 2-4.6 5-4.6"/><path d="M13 20c0-2.4 1.4-3.6 3-3.6s3 1.2 3 3.6"/></svg></div>
+    <div class="item"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l3 3v15H6z"/><path d="M9 10h6M9 14h4"/></svg></div>
+    <div class="item"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.4M12 18.6V21M3 12h2.4M18.6 12H21M5.6 5.6l1.7 1.7M16.7 16.7l1.7 1.7M5.6 18.4l1.7-1.7M16.7 7.3l1.7-1.7"/></svg></div>
+    <div class="spacer"></div><div class="avatar"></div>
+  </div>
+
+  <div class="app">
+    <div class="app-head" style="padding-bottom:16px">
+      <div>
+        <div class="meta muted">Agent run · ingest_invoice</div>
+        <div style="display:flex;align-items:center;gap:12px;margin-top:8px"><div class="app-title">Mission Control</div><span class="pill sage"><span class="dot"></span>Completed</span></div>
+        <div style="font-size:12px;color:var(--muted);margin-top:6px">INV-TEST-001 · 1.36s · 5 agents · 12 steps</div>
+      </div>
+      <div style="display:flex;gap:8px"><div class="btn secondary sm">Replay</div><div class="btn primary sm">New run</div></div>
+    </div>
+
+    <div class="body-pad" style="display:flex;flex-direction:row;gap:16px">
+      <div class="card" style="flex:1.7;position:relative;overflow:hidden;min-width:0">
+        <div style="position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 34%,rgba(109,134,255,.05),transparent 70%)"></div>
+
+        <div style="position:absolute;left:50%;top:104px;width:1px;height:76px;background:rgba(169,196,154,.55)"></div>
+        <div style="position:absolute;left:151px;right:146px;top:180px;height:1px;background:rgba(255,255,255,.14)"></div>
+        <div style="position:absolute;left:151px;top:180px;width:1px;height:52px;background:rgba(255,255,255,.14)"></div>
+        <div style="position:absolute;left:50%;top:180px;width:1px;height:52px;background:rgba(255,255,255,.14)"></div>
+        <div style="position:absolute;right:146px;top:180px;width:1px;height:52px;background:rgba(255,255,255,.14)"></div>
+        <div style="position:absolute;left:50%;top:318px;width:1px;height:58px;background:rgba(232,196,122,.45)"></div>
+        <div style="position:absolute;left:50%;top:464px;width:1px;height:96px;border-left:1px dashed rgba(255,255,255,.16)"></div>
+
+        <div style="position:absolute;left:50%;top:44px;transform:translateX(-50%);width:196px">
+          <div style="background:var(--panel2);border:1px solid var(--line2);border-radius:16px;padding:10px 14px;display:flex;align-items:center;gap:9px">
+            <div class="blob clayb" style="width:30px;height:34px"><div class="eyes"><i></i><i></i></div></div>
+            <div><div style="font-size:12px;font-weight:600">Orchestrator</div><div style="font-size:9px;color:var(--sage)">run.started</div></div>
+          </div>
+        </div>
+
+        <div style="position:absolute;left:44px;top:232px;width:214px">
+          <div style="background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:12px 14px">
+            <div style="display:flex;align-items:center;gap:9px"><div class="blob cream" style="width:34px;height:40px"><div class="eyes"><i></i><i></i></div></div><div><div style="font-size:12px;font-weight:600">Clerk</div><div style="font-size:9px;color:var(--muted)">read the invoice</div></div></div>
+            <div style="display:flex;justify-content:space-between;margin-top:9px;font-size:9px"><span style="color:var(--sage)">get_invoice</span><span class="mono muted">180ms</span></div>
+          </div>
+        </div>
+
+        <div style="position:absolute;left:50%;top:232px;transform:translateX(-50%);width:204px">
+          <div style="background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:12px 14px">
+            <div style="display:flex;align-items:center;gap:9px"><div class="blob sage" style="width:34px;height:38px"><div class="eyes"><i></i><i></i></div></div><div><div style="font-size:12px;font-weight:600">Scout</div><div style="font-size:9px;color:var(--muted)">verify vendor</div></div></div>
+            <div style="display:flex;justify-content:space-between;margin-top:9px;font-size:9px"><span style="color:var(--sage)">vendor_ok</span><span class="mono muted">210ms</span></div>
+          </div>
+        </div>
+
+        <div style="position:absolute;right:44px;top:232px;width:204px">
+          <div style="background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:12px 14px">
+            <div style="display:flex;align-items:center;gap:9px"><div class="blob blue" style="width:34px;height:42px"><div class="eyes"><i></i><i></i></div></div><div><div style="font-size:12px;font-weight:600">Auditor</div><div style="font-size:9px;color:var(--muted)">check policy</div></div></div>
+            <div style="display:flex;justify-content:space-between;margin-top:9px;font-size:9px"><span style="color:var(--sage)">allow</span><span class="mono muted">240ms</span></div>
+          </div>
+        </div>
+
+        <div style="position:absolute;left:50%;top:376px;transform:translateX(-50%);width:238px">
+          <div style="background:var(--panel2);border:1px solid rgba(232,196,122,.32);border-radius:16px;padding:12px 14px">
+            <div style="display:flex;align-items:center;gap:9px"><div class="blob honey" style="width:34px;height:40px"><div class="eyes"><i></i><i></i></div></div><div style="flex:1"><div style="font-size:12px;font-weight:600">Treasurer</div><div style="font-size:9px;color:var(--muted)">stage intent</div></div><span class="pill honey" style="padding:2px 7px;font-size:8px">2-of-2</span></div>
+            <div style="display:flex;justify-content:space-between;margin-top:9px;font-size:9px"><span style="color:var(--honey)">waiting for approval</span><span class="mono muted">paused</span></div>
+          </div>
+        </div>
+
+        <div style="position:absolute;left:50%;top:560px;transform:translateX(-50%);width:214px;opacity:.72">
+          <div style="background:var(--panel2);border:1px dashed var(--line2);border-radius:16px;padding:10px 14px;display:flex;align-items:center;gap:9px">
+            <div class="blob lav" style="width:30px;height:34px"><div class="eyes"><i></i><i></i></div></div>
+            <div><div style="font-size:12px;font-weight:600">Closer</div><div style="font-size:9px;color:var(--muted)">idle · close period only</div></div>
+          </div>
+        </div>
+
+        <div style="position:absolute;left:22px;right:22px;bottom:78px;display:flex;gap:10px">
+          <div style="flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:10px 14px"><div class="meta muted" style="font-size:9px">Decision</div><div style="font-size:13px;color:var(--sage);margin-top:3px">allow</div></div>
+          <div style="flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:10px 14px"><div class="meta muted" style="font-size:9px">Steps</div><div style="font-size:13px;margin-top:3px">12 · all hashed</div></div>
+          <div style="flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:10px 14px"><div class="meta muted" style="font-size:9px">Latency</div><div style="font-size:13px;margin-top:3px">1.36s</div></div>
+          <div style="flex:1;background:rgba(232,196,122,.08);border:1px solid rgba(232,196,122,.22);border-radius:14px;padding:10px 14px"><div class="meta" style="font-size:9px;color:var(--honey)">Handoff</div><div style="font-size:13px;color:var(--honey);margin-top:3px">human · 2-of-2</div></div>
+        </div>
+
+        <div style="position:absolute;left:22px;right:22px;bottom:18px;display:flex;align-items:center;gap:10px;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:8px 8px 8px 16px">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
+          <span style="flex:1;font-size:12px;color:var(--muted)">Ask the crew what happened</span>
+          <div class="btn primary sm" style="padding:8px 14px">Send</div>
+        </div>
+      </div>
+
+      <div class="card" style="width:392px;display:flex;flex-direction:column;min-width:0">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--line)"><div style="font-size:13px;font-weight:600">Event log</div><span class="mono muted" style="font-size:10px">12 steps · hashed</span></div>
+        <div style="padding:6px 18px 14px;flex:1;overflow:hidden;display:flex;flex-direction:column">
+          <div style="display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)"><span class="mono" style="font-size:10px;color:var(--muted);width:42px">0.00s</span><div style="flex:1"><div style="font-size:11px;color:var(--ink)">run.started</div><div class="mono" style="font-size:9px;color:var(--muted);margin-top:2px">0xfc61a2…3aea6d</div></div></div>
+          <div style="display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)"><span class="mono" style="font-size:10px;color:var(--muted);width:42px">0.09s</span><div style="flex:1"><div style="font-size:11px;color:var(--ink)">clerk.spawned</div><div class="mono" style="font-size:9px;color:var(--muted);margin-top:2px">0x0dac6e…f2f762</div></div></div>
+          <div style="display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)"><span class="mono" style="font-size:10px;color:var(--muted);width:42px">0.22s</span><div style="flex:1"><div style="font-size:11px;color:var(--ink)">clerk.get_invoice</div><div style="font-size:10px;color:var(--soft);margin-top:2px">Acme Cloud · 50.00 · 0.98</div></div></div>
+          <div style="display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)"><span class="mono" style="font-size:10px;color:var(--muted);width:42px">0.31s</span><div style="flex:1"><div style="font-size:11px;color:var(--ink)">scout.spawned</div><div class="mono" style="font-size:9px;color:var(--muted);margin-top:2px">0x81c9e4…44b1a0</div></div></div>
+          <div style="display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)"><span class="mono" style="font-size:10px;color:var(--muted);width:42px">0.48s</span><div style="flex:1"><div style="font-size:11px;color:var(--ink)">scout.vendor_ok</div><div style="font-size:10px;color:var(--sage);margin-top:2px">verified · no duplicate</div></div></div>
+          <div style="display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)"><span class="mono" style="font-size:10px;color:var(--muted);width:42px">0.62s</span><div style="flex:1"><div style="font-size:11px;color:var(--ink)">auditor.check_policy</div><div style="font-size:10px;color:var(--soft);margin-top:2px">allow · autopilot eligible</div></div></div>
+          <div style="display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)"><span class="mono" style="font-size:10px;color:var(--muted);width:42px">0.88s</span><div style="flex:1"><div style="font-size:11px;color:var(--ink)">treasurer.intent_staged</div><div class="mono" style="font-size:9px;color:var(--muted);margin-top:2px">0x897e4e…85902a</div></div></div>
+          <div style="display:flex;gap:10px;padding:10px 0"><span class="mono" style="font-size:10px;color:var(--muted);width:42px">1.36s</span><div style="flex:1"><div style="font-size:11px;color:var(--ink)">run.completed</div><div style="font-size:10px;color:var(--sage);margin-top:2px">decision allow</div></div></div>
+          <div style="margin-top:auto;padding-top:12px;border-top:1px solid var(--line)">
+            <div class="meta muted" style="font-size:9px;margin-bottom:4px">Run output</div>
+            <div class="kv" style="padding:6px 0"><span class="k">Decision</span><span class="v" style="color:var(--sage)">allow</span></div>
+            <div class="kv" style="padding:6px 0"><span class="k">Intent</span><span class="v mono" style="font-size:10px">0x897e…902a</span></div>
+            <div class="kv" style="padding:6px 0"><span class="k">Next</span><span class="v" style="color:var(--honey)">2-of-2 approval</span></div>
+          </div>
+        </div>
+        <div style="padding:14px 18px;border-top:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap">
+          <span class="pill neutral">Why autopilot?</span><span class="pill neutral">Show the hash</span><span class="pill neutral">Reconcile</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 06 PROOF OF CLOSE -->
+<section class="screen s1440">
+  <div class="rail">
+    <div class="mark" style="width:34px;height:34px;margin-bottom:14px"><div class="eyes"><i></i><i></i></div></div>
+    <div class="item"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="M4 9h16"/></svg></div>
+    <div class="item"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4L19 6.5"/></svg></div>
+    <div class="item"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="9" cy="9" r="3"/><circle cx="16" cy="15" r="2.4"/><path d="M4 19c0-3 2-4.6 5-4.6"/><path d="M13 20c0-2.4 1.4-3.6 3-3.6s3 1.2 3 3.6"/></svg></div>
+    <div class="item on"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l3 3v15H6z"/><path d="M9 10h6M9 14h4"/></svg></div>
+    <div class="item"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.4M12 18.6V21M3 12h2.4M18.6 12H21M5.6 5.6l1.7 1.7M16.7 16.7l1.7 1.7M5.6 18.4l1.7-1.7M16.7 7.3l1.7-1.7"/></svg></div>
+    <div class="spacer"></div><div class="avatar"></div>
+  </div>
+
+  <div class="app">
+    <div class="app-head" style="padding-bottom:16px">
+      <div>
+        <div class="meta muted">Close period · 2026-12</div>
+        <div style="display:flex;align-items:center;gap:12px;margin-top:8px"><div class="app-title">Proof of Close</div><span class="pill sage"><span class="dot"></span>Verified on-chain</span></div>
+        <div style="font-size:12px;color:var(--muted);margin-top:6px">35 leaves · anchored 9 Dec 2026 · QDay Aevum 44005</div>
+      </div>
+      <div style="display:flex;gap:8px"><div class="btn secondary sm">Export audit JSON</div><div class="btn primary sm">Verify a record</div></div>
+    </div>
+
+    <div class="body-pad">
+      <div class="card" style="padding:22px 24px;display:flex;align-items:center;gap:26px">
+        <div class="seal" style="width:72px;height:72px"></div>
+        <div style="flex:1;min-width:0">
+          <div class="meta muted">Merkle root</div>
+          <div class="mono" style="font-size:13px;line-height:20px;color:var(--ink);margin-top:6px;word-break:break-all">0x56ef20e802bf47cd5666906cc34050ff4028aebfe481650a809f2137f2509f47</div>
+          <div style="display:flex;gap:22px;margin-top:12px;font-size:11px;color:var(--soft)">
+            <span>Anchor tx <span class="mono" style="color:var(--ink)">0x2e4b…6561 ↗</span></span>
+            <span>Block <span class="mono" style="color:var(--ink)">5,307,795</span></span>
+            <span>Registry <span class="mono" style="color:var(--ink)">0x6e7B…c222</span></span>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px">
+          <div style="text-align:center;padding:10px 18px;border-left:1px solid var(--line)"><div style="font-size:24px;font-weight:600;letter-spacing:-.03em">35</div><div class="meta muted" style="margin-top:2px">Leaves</div></div>
+          <div style="text-align:center;padding:10px 18px;border-left:1px solid var(--line)"><div style="font-size:24px;font-weight:600;letter-spacing:-.03em;color:var(--sage)">7</div><div class="meta muted" style="margin-top:2px">Record types</div></div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:16px;flex:1;min-height:0">
+        <div style="flex:1.35;display:flex;flex-direction:column;gap:16px;min-width:0">
+        <div class="card" style="padding:18px 20px;display:flex;flex-direction:column">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px"><div style="font-size:14px;font-weight:600">Leaves</div><span class="meta muted">Newest first</span></div>
+          <div style="display:flex;flex-direction:column">
+            <div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)"><span class="pill blue" style="padding:2px 7px;font-size:8px">payment</span><div style="flex:1;font-size:11px">INV-LIVE-008 · 1.00 tUSD8</div><span class="mono" style="font-size:9px;color:var(--muted)">0x4a0b…ab03</span><span style="color:var(--sage);font-size:11px">✓</span></div>
+            <div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)"><span class="pill sage" style="padding:2px 7px;font-size:8px">ledger</span><div style="flex:1;font-size:11px">Debit AP · Credit cash</div><span class="mono" style="font-size:9px;color:var(--muted)">0x9c21…40de</span><span style="color:var(--sage);font-size:11px">✓</span></div>
+            <div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)"><span class="pill honey" style="padding:2px 7px;font-size:8px">approval</span><div style="flex:1;font-size:11px">2-of-2 · Endurance + Ada</div><span class="mono" style="font-size:9px;color:var(--muted)">0x7f3a…91bc</span><span style="color:var(--sage);font-size:11px">✓</span></div>
+            <div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)"><span class="pill lav" style="padding:2px 7px;font-size:8px">intent</span><div style="flex:1;font-size:11px">INV-LIVE-008 · EIP-712</div><span class="mono" style="font-size:9px;color:var(--muted)">0x897e…902a</span><span style="color:var(--sage);font-size:11px">✓</span></div>
+            <div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)"><span class="pill clay" style="padding:2px 7px;font-size:8px">receipt</span><div style="flex:1;font-size:11px">INV-EMAIL-002 · extract.v3</div><span class="mono" style="font-size:9px;color:var(--muted)">0xe28c…f8b7f</span><span style="color:var(--sage);font-size:11px">✓</span></div>
+            <div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)"><span class="pill neutral" style="padding:2px 7px;font-size:8px">invoice</span><div style="flex:1;font-size:11px">INV-EMAIL-002 · Acme Cloud</div><span class="mono" style="font-size:9px;color:var(--muted)">0x4b0b…31adc</span><span style="color:var(--sage);font-size:11px">✓</span></div>
+            <div style="display:flex;align-items:center;gap:10px;padding:9px 0"><span class="pill neutral" style="padding:2px 7px;font-size:8px">agent</span><div style="flex:1;font-size:11px">clerk.get_invoice</div><span class="mono" style="font-size:9px;color:var(--muted)">0x4afa…3d35</span><span style="color:var(--sage);font-size:11px">✓</span></div>
+          </div>
+          <div style="margin-top:auto;padding-top:10px;font-size:11px;color:var(--muted)">Showing 7 of 35 · every leaf is hashed and ordered</div>
+        </div>
+
+        <div class="card" style="padding:18px 20px;flex:1">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px"><div style="font-size:14px;font-weight:600">Close manifest</div><span class="pill sage" style="padding:3px 8px;font-size:9px">Anchored</span></div>
+          <div style="display:flex;gap:28px">
+            <div style="flex:1">
+              <div class="kv"><span class="k">Period</span><span class="v">2026-12</span></div>
+              <div class="kv"><span class="k">Leaves</span><span class="v">35</span></div>
+              <div class="kv"><span class="k">Record types</span><span class="v">7</span></div>
+              <div class="kv"><span class="k">Anchor block</span><span class="v mono" style="font-size:10px">5,307,795</span></div>
+            </div>
+            <div style="flex:1">
+              <div class="kv"><span class="k">Registry</span><span class="v mono" style="font-size:10px">0x6e7B…c222</span></div>
+              <div class="kv"><span class="k">Anchorer</span><span class="v mono" style="font-size:10px">0x9Dc2…B7e5</span></div>
+              <div class="kv"><span class="k">Chain</span><span class="v">Aevum · 44005</span></div>
+              <div class="kv"><span class="k">Anchored</span><span class="v">9 Dec 2026</span></div>
+            </div>
+          </div>
+          <div style="display:flex;gap:6px;margin-top:12px;flex-wrap:wrap">
+            <span class="pill neutral" style="padding:3px 8px;font-size:9px">invoice</span>
+            <span class="pill neutral" style="padding:3px 8px;font-size:9px">receipt</span>
+            <span class="pill neutral" style="padding:3px 8px;font-size:9px">approval</span>
+            <span class="pill neutral" style="padding:3px 8px;font-size:9px">intent</span>
+            <span class="pill neutral" style="padding:3px 8px;font-size:9px">payment</span>
+            <span class="pill neutral" style="padding:3px 8px;font-size:9px">ledger</span>
+            <span class="pill neutral" style="padding:3px 8px;font-size:9px">agent step</span>
+          </div>
+        </div>
+        </div>
+
+        <div style="width:420px;display:flex;flex-direction:column;gap:14px">
+          <div class="card" style="padding:18px 20px">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px"><div style="font-size:14px;font-weight:600">Verify a record</div><span class="pill sage" style="padding:3px 8px;font-size:9px">Valid</span></div>
+            <div style="background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-family:'Geist Mono',monospace;font-size:10px;color:var(--soft);word-break:break-all">cmxgjmfnj0006eafjww0h4vlx</div>
+            <div style="display:flex;flex-direction:column;gap:7px;margin-top:12px">
+              <div style="display:flex;justify-content:space-between;font-size:11px"><span class="soft">Leaf hash</span><span class="mono" style="font-size:10px">0x4afa…3d35</span></div>
+              <div style="display:flex;justify-content:space-between;font-size:11px"><span class="soft">Sibling path</span><span class="mono" style="font-size:10px">6 nodes</span></div>
+              <div style="display:flex;justify-content:space-between;font-size:11px"><span class="soft">Root match</span><span style="color:var(--sage)">Yes</span></div>
+            </div>
+            <div class="btn secondary sm" style="width:100%;margin-top:12px">Open on explorer ↗</div>
+          </div>
+
+          <div class="card" style="padding:18px 20px;flex:1">
+            <div style="display:flex;align-items:center;justify-content:space-between"><div style="font-size:14px;font-weight:600">Tamper test</div><span class="pill clay" style="padding:3px 8px;font-size:9px">Fails closed</span></div>
+            <div style="font-size:11px;line-height:17px;color:var(--soft);margin-top:8px">Change one byte in INV-EMAIL-002 and the recomputed root stops matching the anchor.</div>
+            <div style="background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:12px">
+              <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted)"><span>Original root</span><span class="mono">0x56ef…9f47</span></div>
+              <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--clay);margin-top:7px"><span>Recomputed</span><span class="mono">0x91c0…77e2</span></div>
+              <div style="display:flex;align-items:center;gap:7px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:11px;color:var(--clay)"><span class="dot"></span>Mismatch detected. Payment evidence rejected.</div>
+            </div>
+            <div class="btn ghost sm" style="width:100%;margin-top:10px">Restore the original leaf</div>
+            <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line)">
+              <div class="meta muted" style="font-size:9px;margin-bottom:8px">How verification runs</div>
+              <div style="display:flex;flex-direction:column;gap:7px;font-size:11px;color:var(--soft)">
+                <div style="display:flex;gap:8px"><span class="mono" style="color:var(--clay);font-size:9px">01</span>Hash the record with its type and period.</div>
+                <div style="display:flex;gap:8px"><span class="mono" style="color:var(--clay);font-size:9px">02</span>Fold the 6 sibling hashes into a root.</div>
+                <div style="display:flex;gap:8px"><span class="mono" style="color:var(--clay);font-size:9px">03</span>Compare with the root stored on Aevum.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 07 LIGHT LANDING -->
+<section class="screen s1440" style="--ground:#f6f4ef;--panel:#ffffff;--panel2:#f1eee8;--panel3:#e9e5dd;--ink:#16171a;--soft:#57534e;--muted:#8a857d;--line:rgba(22,23,26,.1);--line2:rgba(22,23,26,.16);--clay:#c56f48;--blue:#4b63d8;--sage:#6f8f62;--honey:#b58c43;--lav:#7c68b8;display:flex;flex-direction:column">
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:28px 56px;border-bottom:1px solid var(--line)">
+    <div class="brand"><div class="mark" style="width:32px;height:32px"><div class="eyes"><i></i><i></i></div></div>Vawch</div>
+    <div style="display:flex;align-items:center;gap:34px;font-size:13px;color:var(--soft)"><span>Product</span><span>How it works</span><span>Proof</span><span>Docs</span></div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <div class="icon-btn" style="width:36px;height:36px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5z"/></svg></div>
+      <div class="btn primary sm">Open the demo</div>
+    </div>
+  </div>
+  <div style="display:flex;flex:1;padding:0 56px">
+    <div style="width:590px;padding-top:84px">
+      <div class="meta" style="color:var(--clay);display:flex;align-items:center;gap:8px"><span class="dot"></span>Audit-grade AP · QDay Aevum</div>
+      <h1 style="font-size:84px;line-height:80px;letter-spacing:-.048em;font-weight:600;margin:22px 0 22px">Small crew.<br>Big proof.</h1>
+      <p style="font-size:17px;line-height:27px;color:var(--soft);max-width:430px">Vawch reads every invoice, checks it against policy, and closes the month with proof you can verify on-chain. Finance that feels like a studio, not a spreadsheet.</p>
+      <div style="display:flex;gap:12px;margin-top:32px"><div class="btn primary">Open the demo</div><div class="btn secondary">See the proof</div></div>
+      <div style="display:flex;align-items:center;gap:18px;margin-top:30px;font-size:12px;color:var(--muted)"><span style="display:flex;align-items:center;gap:6px"><span class="dot" style="color:var(--sage)"></span>No wallet needed</span><span style="width:1px;height:12px;background:var(--line2)"></span><span>Live on testnet 44005</span><span style="width:1px;height:12px;background:var(--line2)"></span><span>35 leaves anchored</span></div>
+    </div>
+    <div style="flex:1;position:relative">
+      <div style="position:absolute;left:0;right:0;bottom:74px;height:1px;background:var(--line2)"></div>
+      <svg style="position:absolute;left:14px;bottom:76px;transform:rotate(-5deg)" width="116" height="140" viewBox="0 0 116 140"><path d="M58 4 C88 2 110 26 112 62 C114 96 96 130 64 136 C34 141 8 122 5 92 C2 62 10 32 30 15 C38 8 48 5 58 4 Z" fill="url(#g-cream)"/><ellipse cx="40" cy="34" rx="17" ry="23" fill="#fff" opacity=".16" transform="rotate(-22 40 34)"/><ellipse cx="44" cy="66" rx="5" ry="7" fill="#171614"/><ellipse cx="68" cy="66" rx="5" ry="7" fill="#171614"/><ellipse cx="45.6" cy="63.6" rx="1.7" ry="1.7" fill="#fff" opacity=".85"/><ellipse cx="69.6" cy="63.6" rx="1.7" ry="1.7" fill="#fff" opacity=".85"/></svg>
+      <svg style="position:absolute;left:140px;bottom:76px;transform:rotate(4deg)" width="104" height="118" viewBox="0 0 116 140"><path d="M52 8 C82 2 104 24 106 56 C108 90 92 118 62 122 C32 126 8 108 5 78 C2 48 12 22 32 13 C39 9 46 8 52 8 Z" fill="url(#g-sage)"/><ellipse cx="40" cy="34" rx="17" ry="23" fill="#fff" opacity=".16" transform="rotate(-22 40 34)"/><ellipse cx="42" cy="58" rx="5" ry="7" fill="#171614"/><ellipse cx="64" cy="58" rx="5" ry="7" fill="#171614"/><ellipse cx="43.6" cy="55.6" rx="1.7" ry="1.7" fill="#fff" opacity=".85"/><ellipse cx="65.6" cy="55.6" rx="1.7" ry="1.7" fill="#fff" opacity=".85"/></svg>
+      <svg style="position:absolute;left:256px;bottom:76px;transform:rotate(-3deg)" width="126" height="164" viewBox="0 0 116 140"><path d="M58 2 C90 2 112 28 111 66 C110 102 94 134 62 138 C30 141 6 118 5 84 C4 50 14 22 34 10 C41 6 50 3 58 2 Z" fill="url(#g-blue)"/><ellipse cx="40" cy="34" rx="17" ry="23" fill="#fff" opacity=".16" transform="rotate(-22 40 34)"/><ellipse cx="44" cy="70" rx="5" ry="7" fill="#171614"/><ellipse cx="70" cy="70" rx="5" ry="7" fill="#171614"/><ellipse cx="45.6" cy="67.6" rx="1.7" ry="1.7" fill="#fff" opacity=".85"/><ellipse cx="71.6" cy="67.6" rx="1.7" ry="1.7" fill="#fff" opacity=".85"/></svg>
+      <svg style="position:absolute;left:394px;bottom:76px;transform:rotate(6deg)" width="112" height="132" viewBox="0 0 116 140"><path d="M54 10 C84 3 108 26 108 60 C108 94 90 120 60 124 C30 128 6 108 5 76 C4 44 14 22 34 14 C41 11 47 11 54 10 Z" fill="url(#g-honey)"/><ellipse cx="40" cy="34" rx="17" ry="23" fill="#fff" opacity=".16" transform="rotate(-22 40 34)"/><ellipse cx="42" cy="64" rx="5" ry="7" fill="#171614"/><ellipse cx="66" cy="64" rx="5" ry="7" fill="#171614"/><ellipse cx="43.6" cy="61.6" rx="1.7" ry="1.7" fill="#fff" opacity=".85"/><ellipse cx="67.6" cy="61.6" rx="1.7" ry="1.7" fill="#fff" opacity=".85"/></svg>
+      <svg style="position:absolute;left:516px;bottom:76px;transform:rotate(-4deg)" width="100" height="150" viewBox="0 0 116 140"><path d="M56 4 C86 2 106 28 108 64 C110 100 96 132 64 137 C34 141 10 120 7 90 C4 58 12 30 30 14 C37 8 47 5 56 4 Z" fill="url(#g-lav)"/><ellipse cx="40" cy="34" rx="17" ry="23" fill="#fff" opacity=".16" transform="rotate(-22 40 34)"/><ellipse cx="42" cy="66" rx="5" ry="7" fill="#171614"/><ellipse cx="64" cy="66" rx="5" ry="7" fill="#171614"/><ellipse cx="43.6" cy="63.6" rx="1.7" ry="1.7" fill="#fff" opacity=".85"/><ellipse cx="65.6" cy="63.6" rx="1.7" ry="1.7" fill="#fff" opacity=".85"/></svg>
+      <div style="position:absolute;right:2px;bottom:196px;width:250px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;transform:rotate(2deg);box-shadow:0 26px 60px rgba(22,23,26,.12)">
+        <div class="meta muted">Invoice · INV-EMAIL-002</div>
+        <div style="display:flex;align-items:baseline;justify-content:space-between;margin-top:10px"><span style="font-size:24px;font-weight:600;letter-spacing:-.03em">1.00 <span style="font-size:13px;color:var(--soft);font-weight:400">tUSD8</span></span><span class="pill sage"><span class="dot"></span>Ready</span></div>
+        <div style="height:1px;background:var(--line);margin:12px 0"></div>
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--soft)"><span>Acme Cloud</span><span>PO-1042</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--soft);margin-top:6px"><span>Confidence</span><span style="color:var(--sage)">0.97</span></div>
+      </div>
+      <div style="position:absolute;left:22px;bottom:246px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 14px 8px 8px;display:flex;align-items:center;gap:9px;transform:rotate(-2deg);box-shadow:0 16px 40px rgba(22,23,26,.1)">
+        <div class="seal" style="width:26px;height:26px"></div>
+        <div style="font-size:11px;line-height:14px"><span style="color:var(--soft)">Root anchored</span><br><span class="mono" style="font-size:10px;color:var(--muted)">0x56ef…9f47</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="steps">
+    <div class="step"><div class="no">01</div><h3>Read</h3><p>Forward a PDF or email. Vawch extracts the vendor, lines, totals and PO, then keeps a receipt for every field.</p></div>
+    <div class="step"><div class="no">02</div><h3>Check</h3><p>Vendor, address cool-off, duplicates and policy run before any money moves. Exceptions arrive with the reason.</p></div>
+    <div class="step"><div class="no">03</div><h3>Prove</h3><p>Clean invoices pay on autopilot. The rest need two people. Every close anchors to Aevum as a Merkle root.</p></div>
+  </div>
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:20px 56px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)"><span>Built for stablecoin treasuries</span><div style="display:flex;gap:26px"><span>Acme Cloud</span><span>Northwind Hosting</span><span>Suspicious Supply Co</span></div><span class="mono" style="font-size:10px">VAWCH / 2026</span></div>
+</section>
+
+</div>
+</body>
+</html>
