@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Mascot } from "@/components/Mascot";
+import { Sticker } from "@/components/Sticker";
 import { StatusPill } from "@/components/StatusPill";
 import { api } from "@/lib/api";
 import { dateTimeLabel, shortHash } from "@/lib/format";
@@ -51,7 +52,7 @@ export default async function MissionControlPage() {
             </div>
             {runs.length === 0 ? (
               <div className="empty">
-                <Mascot color="clay" width={54} height={64} />
+                <Sticker name="paper-plane" size={84} />
                 No runs yet. Ask the crew to explain an invoice or reconcile.
               </div>
             ) : (

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { Sticker } from "@/components/Sticker";
 import { StatusPill } from "@/components/StatusPill";
 import { api } from "@/lib/api";
 import { amount, dateLabel, shortHash } from "@/lib/format";
@@ -99,7 +100,10 @@ export default async function SettingsPage() {
                 <span className="meta muted">{vendors.length} vendors</span>
               </div>
               {vendors.length === 0 ? (
-                <div className="empty">No vendors yet.</div>
+                <div className="empty">
+                  <Sticker name="lockbox" size={84} />
+                  No vendors yet.
+                </div>
               ) : (
                 <div style={{ overflowX: "auto" }}>
                   <table className="tbl">

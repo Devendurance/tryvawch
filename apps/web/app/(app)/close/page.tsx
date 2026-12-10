@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { VerifyPanel } from "@/components/VerifyPanel";
+import { Sticker } from "@/components/Sticker";
 import { api } from "@/lib/api";
 import { dateLabel, shortHash } from "@/lib/format";
 import type { ProofLeaf } from "@/lib/types";
@@ -194,7 +195,10 @@ export default async function ClosePage() {
                 </span>
               </div>
               {leaves.length === 0 ? (
-                <div className="empty">The close proof is not available right now.</div>
+                <div className="empty">
+                  <Sticker name="wax-seal" size={84} />
+                  The close proof is not available right now.
+                </div>
               ) : (
                 leaves.map((leaf) => (
                   <div

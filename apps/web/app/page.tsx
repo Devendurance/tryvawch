@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Brand } from "@/components/Brand";
 import { Mascot } from "@/components/Mascot";
+import { Sticker } from "@/components/Sticker";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
 const CREW = [
@@ -66,6 +67,17 @@ export default function LandingPage() {
         </div>
 
         <div className="hero-stage" aria-hidden="true">
+          <Sticker
+            name="paper-plane"
+            size={58}
+            style={{
+              position: "absolute",
+              top: 28,
+              right: 54,
+              transform: "rotate(-12deg)",
+              opacity: 0.9,
+            }}
+          />
           <div className="stage-floor" />
           <div className="stage-blobs">
             {CREW.map((m) => (

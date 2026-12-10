@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { StatusPill } from "@/components/StatusPill";
+import { Sticker } from "@/components/Sticker";
 import { api } from "@/lib/api";
 import { amount, dateLabel, shortHash } from "@/lib/format";
 import type { PaymentIntent } from "@/lib/types";
@@ -64,7 +65,10 @@ export default async function ApprovalsPage() {
           </div>
 
           {intents.length === 0 ? (
-            <div className="empty">No payment intents yet. Stage one from an invoice.</div>
+            <div className="empty">
+              <Sticker name="magnifier" size={84} />
+              No payment intents yet. Stage one from an invoice.
+            </div>
           ) : (
             <div style={{ overflowX: "auto" }}>
               <table className="tbl">
@@ -122,7 +126,10 @@ export default async function ApprovalsPage() {
           <div className="card" style={{ padding: "18px 20px" }}>
             <div style={{ fontSize: 14, fontWeight: 600, marginBottom: 10 }}>Policy reasons</div>
             {waiting.length === 0 ? (
-              <div className="empty">Nothing waiting. The queue is clear.</div>
+              <div className="empty">
+                <Sticker name="paper-plane" size={72} />
+                Nothing waiting. The queue is clear.
+              </div>
             ) : (
               waiting.map((intent) => (
                 <div
@@ -151,7 +158,10 @@ export default async function ApprovalsPage() {
           <div className="card" style={{ padding: "18px 20px" }}>
             <div style={{ fontSize: 14, fontWeight: 600, marginBottom: 10 }}>Settled</div>
             {settled.length === 0 ? (
-              <div className="empty">No settled payments yet.</div>
+              <div className="empty">
+                <Sticker name="coin-stack" size={72} />
+                No settled payments yet.
+              </div>
             ) : (
               settled.map((intent) => (
                 <div key={intent.id} className="kv">

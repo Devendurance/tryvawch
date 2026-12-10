@@ -29,6 +29,13 @@
 
 ## Frontend
 
-- Not started. Plan is in `docs/FRONTEND_PLAN.md`.
-- Design system is pending user inspo in `DESIGN.md`.
-- Stickers are pending subject and location answers.
+- Built at `apps/web`: Next.js 16 App Router, React 19, custom CSS on Geist.
+- Routes: landing, demo entry, desk, invoice, invoice upload, approvals, approval detail, mission control list and graph, close, verify, settings.
+- Server proxy at `app/api/vawch/[...path]` keeps the API key off the browser and forwards JSON, multipart, and SSE.
+- Demo session is an HMAC-signed httpOnly cookie, 8 hours.
+- Dark theme is default. Light theme is a cookie-backed switch.
+- No-wallet approval path exists behind `VAWCH_DEMO_APPROVER_KEY`. It signs EIP-712 and executes only when configured.
+- Tamper test recomputes the Merkle root with one flipped bit and compares against the anchor. Real computation, no database change.
+- Verified against the live API at 1440 and 390. Typecheck and production build green at commit `3c905cb`.
+- Design source: `design/ui-canvas.html` and Figma `HL1Hp5jrCTKRhIadkBWAzK`.
+- Sticker sets live in `apps/web/public/stickers/`. Paper trail is wired into the landing and empty states. Agent crew is the alternate set. `preview.html` shows both.

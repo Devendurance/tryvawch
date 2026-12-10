@@ -1371,3 +1371,9 @@ svg {
     grid-template-columns: 1fr;
   }
 }
+
+.sticker {
+  pointer-events: none;
+  user-select: none;
+  display: block;
+}

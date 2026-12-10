@@ -2,11 +2,10 @@
 
 ## Current task
 
-- Design is now real: seven screens in `design/ui-canvas.html` and the Figma file `HL1Hp5jrCTKRhIadkBWAzK`.
-- Taste extracted from images A-C into `taste/blobs-crew/` and `DESIGN.md`.
-- Product docs created: `prd.md`, `trd.md`, `projectplan.md`, `architecture.md`.
-- Figma Starter plan caps MCP tool calls, so the Figma import uses the exempt capture path or waits for a plan upgrade.
-- Sticker subjects, count, save location, and palette still need confirmation before `make-stickers` runs.
+- Frontend is built and verified at `apps/web`, commit `3c905cb`.
+- Design is locked in `design/ui-canvas.html` and Figma `HL1Hp5jrCTKRhIadkBWAzK`.
+- Sticker sets are done: paper trail wired in, agent crew alternate.
+- Next is the judge demo polish, video, and DoraHacks submission.
 
 ## Done
 
@@ -15,28 +14,26 @@
 - Proof of Close anchored and verifiable.
 - Resend inbound email and approval notifications live.
 - CSV and audit exports live.
-- Six skills installed globally, one canonical copy each.
-- `make-stickers` installed.
-- `AGENTS.md`, `agent-state/`, `DESIGN.md`, `docs/FRONTEND_PLAN.md`, and the four product docs created.
-- Taste canvas built and checked with no problems: dark ground, Geist, clay accent, blob crew.
-- Design canvas built with seven screens: landing, light landing, AP Desk, invoice, mobile approval, Mission Control, Proof of Close.
-- Figma file created with color variables, radius variables, and eight text styles.
+- Seven Figma screens captured from the design canvas.
+- Paper trail and agent crew sticker sets generated, previewed, and added to the landing and empty states.
+- Next.js app with landing, demo session, desk, invoice, upload, approvals, mission control, close, verify, and settings.
+- Server proxy, signed cookie, SSE, no-wallet path, real verify and tamper test.
+- Typecheck and production build green. Desktop and 390px smoke tests pass.
+- Skills: one canonical copy in `~/.agents/skills`, Endy-Skillset updated with `make-stickers`.
 
 ## Next
 
-1. Confirm the Figma capture lands and review the screens.
-2. Get sticker answers and generate the sticker set.
-3. Scaffold `apps/web` from the design canvas.
-4. Build the inbox, invoice detail, approval flow, and Mission Control.
-5. Add reconciliation, close/verify, settings, and no-wallet demo mode.
-6. Run lint, typecheck, build, Playwright, and accessibility checks.
-7. Record the demo video and submit.
+1. Run Lighthouse accessibility and fix any misses.
+2. Add Playwright coverage for the judge path.
+3. Deploy the web app to Vercel and set env vars.
+4. Record the demo video and write the submission copy.
+5. Submit before 11 Dec 08:00 UTC.
 
 ## Known issues
 
-- Demo auth is a workspace API key. The frontend will use a server proxy and demo session.
+- Demo auth is a workspace API key behind a server proxy. Production needs Auth.js or passkeys.
+- The no-wallet approval route needs `VAWCH_DEMO_APPROVER_KEY` on the server. Without it, the approval button returns a clear 501.
+- Vault has limited tUSD8 for new live payments. Reuse the existing proof or fund again before a fresh payment.
+- Figma Starter plan caps MCP calls. The file has the captures, but further edits need a plan upgrade or the Figma UI.
 - Live Xero/QuickBooks tenant requires OAuth credentials.
-- Full ERC-4337 bundler is not wired.
 - Testnet only.
-- Vault has limited tUSD8 for new live payments. Reuse existing proof or fund again for a new payment.
-- Figma Starter plan limits MCP calls. `create_new_file`, `generate_figma_design`, and `whoami` still work.

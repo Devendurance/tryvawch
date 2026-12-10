@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Mascot } from "@/components/Mascot";
+import { Sticker } from "@/components/Sticker";
 import { StatusPill } from "@/components/StatusPill";
 import { PlusIcon, SearchIcon } from "@/components/Icons";
 import { api } from "@/lib/api";
@@ -174,7 +175,7 @@ export default async function DeskPage() {
 
             {sorted.length === 0 ? (
               <div className="empty">
-                <Mascot color="cream" width={54} height={64} />
+                <Sticker name="invoice" size={84} />
                 No invoices yet. Forward one to ap@vawch.endyos.xyz or upload a PDF.
               </div>
             ) : (

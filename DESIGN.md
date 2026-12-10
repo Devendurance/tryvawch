@@ -20,35 +20,35 @@ Signature: soft blob mascots with two dot eyes, used as agent avatars and as the
 
 Dark theme, default.
 
-| Token | Value | Use |
-|---|---|---|
-| `--ground` | `#0d0e11` | Page background |
-| `--panel` | `#15161a` | Cards, panels |
-| `--panel-2` | `#1b1c21` | Nested surfaces |
-| `--ink` | `#f4f1ea` | Headings, primary text |
-| `--ink-soft` | `#a8a49b` | Body, secondary text |
-| `--ink-muted` | `#6f6b64` | Meta, labels |
-| `--line` | `rgba(255,255,255,.09)` | Hairlines, borders |
-| `--clay` | `#d98a63` | Primary accent, active states |
-| `--blue` | `#6d86ff` | Auditor, links, focus |
-| `--sage` | `#a9c49a` | Scout, success |
-| `--honey` | `#e8c47a` | Treasurer, warning |
-| `--lavender` | `#b9a7e8` | Closer, secondary accent |
-| `--cream` | `#f1e9da` | Clerk, light text on clay |
+| Token         | Value                   | Use                           |
+| ------------- | ----------------------- | ----------------------------- |
+| `--ground`    | `#0d0e11`               | Page background               |
+| `--panel`     | `#15161a`               | Cards, panels                 |
+| `--panel-2`   | `#1b1c21`               | Nested surfaces               |
+| `--ink`       | `#f4f1ea`               | Headings, primary text        |
+| `--ink-soft`  | `#a8a49b`               | Body, secondary text          |
+| `--ink-muted` | `#6f6b64`               | Meta, labels                  |
+| `--line`      | `rgba(255,255,255,.09)` | Hairlines, borders            |
+| `--clay`      | `#d98a63`               | Primary accent, active states |
+| `--blue`      | `#6d86ff`               | Auditor, links, focus         |
+| `--sage`      | `#a9c49a`               | Scout, success                |
+| `--honey`     | `#e8c47a`               | Treasurer, warning            |
+| `--lavender`  | `#b9a7e8`               | Closer, secondary accent      |
+| `--cream`     | `#f1e9da`               | Clerk, light text on clay     |
 
 Light theme, via `[data-theme="light"]`.
 
-| Token | Value |
-|---|---|
-| `--ground` | `#f6f4ef` |
-| `--panel` | `#ffffff` |
-| `--panel-2` | `#f1eee8` |
-| `--ink` | `#16171a` |
-| `--ink-soft` | `#57534e` |
-| `--ink-muted` | `#8a857d` |
-| `--line` | `rgba(22,23,26,.1)` |
-| `--clay` | `#c56f48` |
-| `--blue` | `#4b63d8` |
+| Token         | Value               |
+| ------------- | ------------------- |
+| `--ground`    | `#f6f4ef`           |
+| `--panel`     | `#ffffff`           |
+| `--panel-2`   | `#f1eee8`           |
+| `--ink`       | `#16171a`           |
+| `--ink-soft`  | `#57534e`           |
+| `--ink-muted` | `#8a857d`           |
+| `--line`      | `rgba(22,23,26,.1)` |
+| `--clay`      | `#c56f48`           |
+| `--blue`      | `#4b63d8`           |
 
 Rules:
 
@@ -62,16 +62,16 @@ Rules:
 
 Families: Geist for UI and display, Geist Mono for figures, hashes, and meta.
 
-| Role | Weight | Size / line | Tracking |
-|---|---|---|---|
-| Display | 600 | 72 / 68 | -0.04em |
-| H1 | 600 | 40 / 44 | -0.03em |
-| H2 | 600 | 26 / 32 | -0.02em |
-| H3 | 600 | 20 / 26 | -0.02em |
-| Body | 400 | 16 / 24 | -0.01em |
-| Body small | 400 | 14 / 22 | -0.01em |
-| Meta | 500 | 11 / 16 | 0.12em, uppercase |
-| Mono | 400 | 12 / 18 | 0 |
+| Role       | Weight | Size / line | Tracking          |
+| ---------- | ------ | ----------- | ----------------- |
+| Display    | 600    | 72 / 68     | -0.04em           |
+| H1         | 600    | 40 / 44     | -0.03em           |
+| H2         | 600    | 26 / 32     | -0.02em           |
+| H3         | 600    | 20 / 26     | -0.02em           |
+| Body       | 400    | 16 / 24     | -0.01em           |
+| Body small | 400    | 14 / 22     | -0.01em           |
+| Meta       | 500    | 11 / 16     | 0.12em, uppercase |
+| Mono       | 400    | 12 / 18     | 0                 |
 
 Rules:
 
@@ -117,13 +117,13 @@ Do not add a sparkle, gradient wordmark, or extra tagline inside the mark.
 
 Five blob agents, one per core role. They are soft, asymmetrical, and lit from the top left. Each has two dot eyes, no mouth by default, and one simple prop.
 
-| Agent | Color | Shape | Prop |
-|---|---|---|---|
-| Clerk | Cream `#f1e9da` | Tall, rounded, slight lean | Folded paper |
-| Scout | Sage `#a9c49a` | Round, short, wide base | Magnifier |
-| Auditor | Blue `#6d86ff` | Tall, narrow, upright | Round glasses |
-| Treasurer | Honey `#e8c47a` | Wide, low, heavy | Coin |
-| Closer | Lavender `#b9a7e8` | Tall, soft, tapered | Wax seal |
+| Agent     | Color              | Shape                      | Prop          |
+| --------- | ------------------ | -------------------------- | ------------- |
+| Clerk     | Cream `#f1e9da`    | Tall, rounded, slight lean | Folded paper  |
+| Scout     | Sage `#a9c49a`     | Round, short, wide base    | Magnifier     |
+| Auditor   | Blue `#6d86ff`     | Tall, narrow, upright      | Round glasses |
+| Treasurer | Honey `#e8c47a`    | Wide, low, heavy           | Coin          |
+| Closer    | Lavender `#b9a7e8` | Tall, soft, tapered        | Wax seal      |
 
 Rules:
 
@@ -191,18 +191,35 @@ Five items: Inbox, Approve, Agents, Proof, Settings.
 
 ## 12. Stickers
 
-Use the `make-stickers` skill. One fixed hand-painted style, no text or logos.
+Two sets, one hand-painted style from the `make-stickers` generator. No text, logos, borders, shadows, gradients, or backgrounds.
 
-Planned set, pending final confirmation:
+Paper trail, wired into the UI:
 
+- Invoice
 - Paper plane
-- Owl
-- Magnifier
 - Wax seal
+- Magnifier
 - Lockbox
 - Coin stack
 
-Palette: cream, clay, honey, sage, sky. Save to `apps/web/public/stickers/` once confirmed. Stickers are aria-hidden and never cover text or controls.
+Agent crew, alternate set:
+
+- Clerk
+- Scout
+- Auditor
+- Treasurer
+- Closer
+- Orchestrator
+
+Palette: warm clay. Cream and sand neutrals, apricot, honey, caramel, peach, rose, tomato, sage, ice, lavender, cocoa. One family per sticker plus one accent.
+
+Files live in `apps/web/public/stickers/`. `preview.html` shows both sets at 96px and 48px.
+
+Placement:
+
+- Landing: one paper plane at the top right of the hero stage.
+- Empty states: invoice on the desk, magnifier and paper plane in approvals, paper plane in Mission Control, wax seal in the close, lockbox in settings.
+- Decorative only. `aria-hidden`, `pointer-events: none`, never over text or controls.
 
 ## 13. References
 
@@ -217,15 +234,15 @@ Palette: cream, clay, honey, sage, sky. Save to `apps/web/public/stickers/` once
 
 ## 14. Screens
 
-| Screen | Size | Purpose |
-|---|---|---|
-| Landing | 1440x1024 | Promise, the crew, the three-step story, proof strip |
-| Landing, light | 1440x1024 | Proves the theme switch keeps the same hierarchy |
-| AP Desk | 1440x1024 | Inbox, stats, proof card, agent crew |
-| Invoice | 1440x1024 | Document, extraction receipt, policy checks, payment route |
-| Approve | 390x844 | Mobile 2-of-2 signature with sticky action bar |
-| Mission Control | 1440x1024 | Agent graph, event log, run output, chat |
-| Proof of Close | 1440x1024 | Root, leaves, verify, tamper test, manifest |
+| Screen          | Size      | Purpose                                                    |
+| --------------- | --------- | ---------------------------------------------------------- |
+| Landing         | 1440x1024 | Promise, the crew, the three-step story, proof strip       |
+| Landing, light  | 1440x1024 | Proves the theme switch keeps the same hierarchy           |
+| AP Desk         | 1440x1024 | Inbox, stats, proof card, agent crew                       |
+| Invoice         | 1440x1024 | Document, extraction receipt, policy checks, payment route |
+| Approve         | 390x844   | Mobile 2-of-2 signature with sticky action bar             |
+| Mission Control | 1440x1024 | Agent graph, event log, run output, chat                   |
+| Proof of Close  | 1440x1024 | Root, leaves, verify, tamper test, manifest                |
 
 Rules that hold across screens:
 
