@@ -2,12 +2,14 @@
 
 ## Current task
 
-- Wallet mode, the first-visit name gate, the timezone greeting, and the two-key demo approval are built and verified locally.
+- Wallet mode, the first-visit name gate, the timezone greeting, and the two-key demo approval are built, deployed, and verified live.
 - Local verification: API 33 passed, Playwright 6 passed, typecheck and production builds green.
 - The full wallet flow ran end to end: connect, fresh workspace, add vendor, upload invoice, run the crew, sign with the wallet, execute a real 2-of-2, return the test funds, remove the test approver.
-- Demo state: 2.00 tUSD8 in the vault, `INV-DEMO-2028` at 1.50 pending with 0 approvals, latest waiting run `cmxhjqr230078ea37ej7ph9i7`.
+- Live checks: first visit asks for a name, the desk greets in the selected timezone, the 1.50 approval has the Approve payment button with no signing error, the invoice shows Open payment, the workspace pauses at 12 steps, and the close shows 35 leaves.
+- Demo state: 2.00 tUSD8 in the vault, `INV-DEMO-2028` at 1.50 pending with 0 approvals, latest waiting run `cmxhkfuy1000reafi5fvai7yl`.
 - A real wallet-signed 2-of-2 test settled at `0x5497a8c60bb33907a23a637a050c19e3e1e1d4247fd134b479e60776c1c7ea3d`.
-- Next: deploy to Vercel and verify the live onboarding, greeting, wallet button, demo approval, and close.
+- Final commits `25feafc` and `4be36b0`. CI green on api and contracts.
+- Next: record the demo video and finish the submission.
 
 ## Done
 
