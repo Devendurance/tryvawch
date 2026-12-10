@@ -1,6 +1,9 @@
 import type {
   AgentRun,
   ApiErrorBody,
+  ApprovalPolicy,
+  CloseLeaf,
+  ClosePeriod,
   Invoice,
   PaymentIntent,
   ProofLeaf,
@@ -9,6 +12,7 @@ import type {
   VerifyResult,
   Workspace,
 } from "./types";
+import { getSession } from "./session";
 
 const API_URL = process.env.VAWCH_API_URL?.replace(/\/$/, "") ?? "https://vawch-api.endyos.xyz";
 
@@ -28,11 +32,20 @@ export class ApiError extends Error {
   }
 }
 
+export async function authToken(): Promise<string> {
+  const session = await getSession();
+  if (session?.mode === "wallet" && session.workspaceToken) {
+    return session.workspaceToken;
+  }
+  return API_KEY;
+}
+
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
+  const token = await authToken();
   const response = await fetch(`${API_URL}${path}`, {
     ...init,
     headers: {
-      Authorization: `Bearer ${API_KEY}`,
+      Authorization: `Bearer ${token}`,
       Accept: "application/json",
       ...(init?.body ? { "Content-Type": "application/json" } : {}),
       ...(init?.headers ?? {}),
@@ -55,6 +68,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 
 export const api = {
   me: () => request<{ workspace: Workspace }>("/me"),
+  policy: () => request<{ policy: ApprovalPolicy | null }>("/policy"),
 
   invoices: () => request<{ invoices: Invoice[] }>("/invoices"),
   invoice: (id: string) => request<{ invoice: Invoice }>(`/invoices/${id}`),
@@ -69,6 +83,7 @@ export const api = {
 
   vendors: () => request<{ vendors: Vendor[] }>("/vendors"),
 
+  closeLatest: () => request<{ close: ClosePeriod | null; leaves: CloseLeaf[] }>("/close/latest"),
   proof: (recordId: string) => request<{ leaf: ProofLeaf }>(`/proof/${recordId}`),
   verify: (recordId: string) => request<VerifyResult>(`/verify/${recordId}`),
 };

@@ -4,7 +4,9 @@ import { StatusPill } from "@/components/StatusPill";
 import { PlusIcon, SearchIcon } from "@/components/Icons";
 import { api } from "@/lib/api";
 import { amount, dateLabel, shortHash, timeLabel } from "@/lib/format";
-import type { AgentRun, Invoice, PaymentIntent, ProofLeaf } from "@/lib/types";
+import { greeting } from "@/lib/identity";
+import { getSession } from "@/lib/session";
+import type { AgentRun, ClosePeriod, Invoice, PaymentIntent } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
@@ -44,12 +46,15 @@ function agentStatus(
 }
 
 export default async function DeskPage() {
+  const session = await getSession();
+  const title = greeting(session?.name ?? "there", session?.tz);
   let invoices: Invoice[] = [];
   let intents: PaymentIntent[] = [];
   let runs: AgentRun[] = [];
   let latestRun: AgentRun | null = null;
-  let proof: ProofLeaf | null = null;
+  let close: ClosePeriod | null = null;
   let workspace = "Vawch Demo";
+  let autopilot = false;
   let error: string | null = null;
 
   try {
@@ -60,16 +65,17 @@ export default async function DeskPage() {
       api.runs(),
     ]);
     workspace = me.workspace.name;
+    autopilot = me.workspace.autopilotEnabled;
     invoices = invoiceData.invoices;
     intents = intentData.intents;
     runs = runData.runs;
 
-    const [runDetail, proofDetail] = await Promise.all([
+    const [runDetail, closeDetail] = await Promise.all([
       runs[0] ? api.run(runs[0].id).catch(() => null) : Promise.resolve(null),
-      api.proof("cmxgjmfnj0006eafjww0h4vlx").catch(() => null),
+      api.closeLatest().catch(() => null),
     ]);
     latestRun = runDetail?.run ?? null;
-    proof = proofDetail?.leaf ?? null;
+    close = closeDetail?.close ?? null;
   } catch (caught) {
     error =
       caught instanceof Error ? caught.message : "The desk could not load. Try again in a moment.";
@@ -83,7 +89,6 @@ export default async function DeskPage() {
   const paid = intents.filter((i) => Boolean(i.txHash));
   const scheduledTotal = scheduled.reduce((sum, i) => sum + Number(i.amount), 0);
   const paidTotal = paid.reduce((sum, i) => sum + Number(i.amount), 0);
-  const close = proof?.closePeriod;
 
   const sorted = [...invoices].sort(
     (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
@@ -93,10 +98,13 @@ export default async function DeskPage() {
     <>
       <header className="app-head">
         <div>
-          <div className="meta muted">Accounts payable · December 2026</div>
-          <h1 className="app-title">Good evening, Endurance</h1>
+          <div className="meta muted">
+            Accounts payable ·{" "}
+            {new Date().toLocaleString("en-US", { month: "long", year: "numeric" })}
+          </div>
+          <h1 className="app-title">{title}</h1>
           <div className="soft" style={{ fontSize: 12, marginTop: 4 }}>
-            {workspace} · autopilot on · Aevum 44005
+            {workspace} · autopilot {autopilot ? "on" : "off"} · Aevum 44005
           </div>
         </div>
         <div className="app-actions">
@@ -104,6 +112,11 @@ export default async function DeskPage() {
             <SearchIcon size={15} />
             Search invoices, vendors
           </div>
+          <Link href="/wallet" className="btn secondary sm">
+            {session?.mode === "wallet" && session.walletAddress
+              ? shortHash(session.walletAddress, 6, 4)
+              : "Connect wallet"}
+          </Link>
           <Link href="/invoices/new" className="btn primary sm">
             <PlusIcon size={14} />
             New invoice
@@ -143,7 +156,7 @@ export default async function DeskPage() {
           </div>
           <div className="stat">
             <div className="meta muted">Proof leaves</div>
-            <div className="n">{close?.leafCount ?? 35}</div>
+            <div className="n">{close?.leafCount ?? 0}</div>
             <div className="cap">
               Root{" "}
               <span className="mono" style={{ fontSize: 10 }}>
@@ -184,7 +197,23 @@ export default async function DeskPage() {
             {sorted.length === 0 ? (
               <div className="empty">
                 <Sticker name="invoice" size={84} />
-                No invoices yet. Forward one to ap@vawch.endyos.xyz or upload a PDF.
+                <div>No invoices yet. Forward one to ap@vawch.endyos.xyz or upload a PDF.</div>
+                <div
+                  style={{
+                    display: "flex",
+                    gap: 8,
+                    marginTop: 14,
+                    flexWrap: "wrap",
+                    justifyContent: "center",
+                  }}
+                >
+                  <Link href="/invoices/new" className="btn primary sm">
+                    Upload an invoice
+                  </Link>
+                  <Link href="/vendors/new" className="btn secondary sm">
+                    Add a vendor
+                  </Link>
+                </div>
               </div>
             ) : (
               <div style={{ overflowX: "auto" }}>
@@ -251,49 +280,57 @@ export default async function DeskPage() {
                 }}
               >
                 <div className="seal" />
-                <StatusPill tone="sage">Verified</StatusPill>
+                <StatusPill tone={close ? "sage" : "neutral"}>
+                  {close ? "Verified" : "Not built"}
+                </StatusPill>
               </div>
               <div className="meta muted" style={{ marginTop: 16 }}>
-                Proof of close · {close?.periodId ?? "2026-12"}
+                Proof of close · {close?.periodId ?? "not built"}
               </div>
-              <div
-                className="mono"
-                style={{
-                  fontSize: 11,
-                  lineHeight: "17px",
-                  color: "var(--soft)",
-                  wordBreak: "break-all",
-                  marginTop: 8,
-                }}
-              >
-                {close?.root ??
-                  "0x56ef20e802bf47cd5666906cc34050ff4028aebfe481650a809f2137f2509f47"}
-              </div>
-              <div className="hair" style={{ margin: "14px 0" }} />
-              <div className="kv">
-                <span className="k">Leaves</span>
-                <span className="v">{close?.leafCount ?? 35}</span>
-              </div>
-              <div className="kv">
-                <span className="k">Anchored</span>
-                <span className="v">{close ? dateLabel(close.anchoredAt) : "9 Dec 2026"}</span>
-              </div>
-              <div className="kv">
-                <span className="k">Anchor tx</span>
-                <span className="v mono" style={{ fontSize: 11 }}>
-                  {shortHash(
-                    close?.anchorTx ??
-                      "0x2e4bdc165163c8efcffac5e04e89b56f3175f6393c27a79bdebe5729c3766561",
-                  )}{" "}
-                  ↗
-                </span>
-              </div>
+              {close?.root ? (
+                <>
+                  <div
+                    className="mono"
+                    style={{
+                      fontSize: 11,
+                      lineHeight: "17px",
+                      color: "var(--soft)",
+                      wordBreak: "break-all",
+                      marginTop: 8,
+                    }}
+                  >
+                    {close.root}
+                  </div>
+                  <div className="hair" style={{ margin: "14px 0" }} />
+                  <div className="kv">
+                    <span className="k">Leaves</span>
+                    <span className="v">{close.leafCount}</span>
+                  </div>
+                  <div className="kv">
+                    <span className="k">Anchored</span>
+                    <span className="v">{dateLabel(close.anchoredAt)}</span>
+                  </div>
+                  <div className="kv">
+                    <span className="k">Anchor tx</span>
+                    <span className="v mono" style={{ fontSize: 11 }}>
+                      {close.anchorTx ? `${shortHash(close.anchorTx)} ↗` : "—"}
+                    </span>
+                  </div>
+                </>
+              ) : (
+                <div
+                  style={{ fontSize: 12, lineHeight: "19px", color: "var(--soft)", marginTop: 10 }}
+                >
+                  No close yet. After the first settled payment, the crew can hash the period and
+                  anchor the root.
+                </div>
+              )}
               <Link
                 href="/close"
                 className="btn secondary sm"
                 style={{ width: "100%", marginTop: 12 }}
               >
-                Open the proof
+                {close ? "Open the proof" : "Build the close"}
               </Link>
             </div>
 

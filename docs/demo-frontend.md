@@ -2,7 +2,7 @@
 
 Target length: 2 minutes 20 seconds. Record at 1440x900, browser zoom 100%, no bookmarks bar.
 
-Open **https://tryvawch.vercel.app/demo** before recording. The demo session is already signed. No wallet, no faucet, no network switch.
+Open **https://tryvawch.vercel.app/demo** before recording. If this is the first visit, enter your name. The demo session signs itself. No wallet, no faucet, no network switch.
 
 ## 0:00 Landing
 
@@ -30,7 +30,7 @@ Show: the six step cards, the eight agent stickers, the split workspace preview.
 
 Click **Open the demo**.
 
-Say: "This is the live demo workspace. The demo path runs across the top. Three invoices need a reason, two payments are confirmed, and the December close has 35 leaves."
+Say: "This is the live demo workspace. The desk greets you in your timezone. The demo path runs across the top. Three invoices need a reason, two payments are confirmed, and the December close has 35 leaves."
 
 Show: the demo path, the stat row, the invoice table, the Proof of Close card, the agent crew.
 

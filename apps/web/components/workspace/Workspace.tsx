@@ -293,9 +293,23 @@ export function Workspace({
   async function stopRun() {
     if (!runId) return;
     setStopping(true);
+    setError(null);
     try {
-      await fetch(`/api/vawch/agent-runs/${runId}/cancel`, { method: "POST" });
+      const response = await fetch(`/api/vawch/agent-runs/${runId}/cancel`, { method: "POST" });
+      const data = (await response.json().catch(() => null)) as {
+        error?: { message?: string };
+      } | null;
+      if (!response.ok) {
+        throw new Error(data?.error?.message ?? "The run could not be stopped.");
+      }
+      setRun((current) =>
+        current
+          ? { ...current, status: "CANCELLED", finishedAt: new Date().toISOString() }
+          : current,
+      );
       setRefresh((value) => value + 1);
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : "The run could not be stopped.");
     } finally {
       setStopping(false);
     }
@@ -321,11 +335,8 @@ export function Workspace({
   const policy = auditorStep?.input as { decision?: string; reasons?: string[] } | null | undefined;
   const chaserStep = stepFor(steps, "chaser");
   const hasException =
-    Boolean(chaserStep) ||
-    duplicate?.duplicate === true ||
-    policy?.decision === "block";
-  const chaserLoop =
-    (chaserStep?.input as { loop?: number } | null)?.loop ?? 1;
+    Boolean(chaserStep) || duplicate?.duplicate === true || policy?.decision === "block";
+  const chaserLoop = (chaserStep?.input as { loop?: number } | null)?.loop ?? 1;
   const exceptionReason =
     (chaserStep?.input as { reason?: string } | null)?.reason ??
     duplicate?.reason ??
@@ -565,7 +576,10 @@ export function Workspace({
             </div>
             <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
               {run ? <StatusPill status={run.status} /> : null}
-              {run && ["QUEUED", "RUNNING", "WAITING_FOR_APPROVAL", "WAITING_FOR_REVIEW"].includes(run.status) ? (
+              {run &&
+              ["QUEUED", "RUNNING", "WAITING_FOR_APPROVAL", "WAITING_FOR_REVIEW"].includes(
+                run.status,
+              ) ? (
                 <button
                   type="button"
                   className="btn ghost sm"
@@ -667,7 +681,10 @@ export function Workspace({
                   </div>
                   <div className="agent-meta">
                     <span>Needs a person</span>
-                    {run && ["QUEUED", "RUNNING", "WAITING_FOR_APPROVAL", "WAITING_FOR_REVIEW"].includes(run.status) ? (
+                    {run &&
+                    ["QUEUED", "RUNNING", "WAITING_FOR_APPROVAL", "WAITING_FOR_REVIEW"].includes(
+                      run.status,
+                    ) ? (
                       <button
                         type="button"
                         className="agent-stop"

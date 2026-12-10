@@ -1,4 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
+import { openDemo } from "./helpers";
 
 async function selectInvoice(page: Page, invoiceNumber: string) {
   const select = page.getByLabel("Invoice to run");
@@ -13,7 +14,7 @@ async function runCrew(page: Page) {
 }
 
 test("workspace runs the crew, pauses, loops, scrolls and chats", async ({ page }) => {
-  await page.goto("/demo?next=/workspace");
+  await openDemo(page, "/workspace", "Ada");
   await expect(page.getByRole("heading", { name: "Workspace" })).toBeVisible();
   await expect(page.locator(".demo-path")).toBeVisible();
   await expect(page.locator(".workspace-pane-title").first()).toHaveText("Ask Vawch");
@@ -23,11 +24,13 @@ test("workspace runs the crew, pauses, loops, scrolls and chats", async ({ page 
   await expect(runButton).toBeVisible();
   expect(await runButton.evaluate((el) => getComputedStyle(el).minWidth)).toBe("124px");
   expect(
-    await page.getByRole("button", { name: "Send" }).evaluate((el) => getComputedStyle(el).minWidth),
+    await page
+      .getByRole("button", { name: "Send" })
+      .evaluate((el) => getComputedStyle(el).minWidth),
   ).toBe("84px");
 
   // Start a run that pauses at the human approval node.
-  await selectInvoice(page, "INV-DEMO-2027");
+  await selectInvoice(page, "INV-DEMO-2028");
   await runCrew(page);
   await expect(page.getByText("The graph is paused.")).toBeVisible({ timeout: 20_000 });
   const approve = page.getByRole("link", { name: "Review and approve" }).first();
@@ -35,7 +38,10 @@ test("workspace runs the crew, pauses, loops, scrolls and chats", async ({ page 
   await expect(approve).toHaveAttribute("href", /\/approvals\//);
   await expect(page.getByText("Human approval")).toBeVisible();
   expect(
-    await page.locator(".agent-card .pill").first().evaluate((el) => getComputedStyle(el).minWidth),
+    await page
+      .locator(".agent-card .pill")
+      .first()
+      .evaluate((el) => getComputedStyle(el).minWidth),
   ).toBe("64px");
 
   // The stop button keeps its size and cancels the run.
@@ -46,7 +52,7 @@ test("workspace runs the crew, pauses, loops, scrolls and chats", async ({ page 
   await expect(page.getByText(/cancelled/i).first()).toBeVisible({ timeout: 15_000 });
 
   // Restore a waiting run for the demo.
-  await selectInvoice(page, "INV-DEMO-2027");
+  await selectInvoice(page, "INV-DEMO-2028");
   await runCrew(page);
   await expect(page.getByText("The graph is paused.")).toBeVisible({ timeout: 20_000 });
 
@@ -76,7 +82,7 @@ test("workspace runs the crew, pauses, loops, scrolls and chats", async ({ page 
   });
 
   // Leave the demo on a waiting approval run.
-  await selectInvoice(page, "INV-DEMO-2027");
+  await selectInvoice(page, "INV-DEMO-2028");
   await runCrew(page);
   await expect(page.getByText("The graph is paused.")).toBeVisible({ timeout: 20_000 });
 });
@@ -85,7 +91,7 @@ test.describe("workspace mobile", () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
   test("tabs switch panes and the chat input avoids iOS zoom", async ({ page }) => {
-    await page.goto("/demo?next=/workspace");
+    await openDemo(page, "/workspace", "Ada");
     await expect(page.getByRole("tab", { name: "Ask Vawch" })).toBeVisible();
     await expect(page.getByRole("tab", { name: "Mission Control" })).toBeVisible();
     expect(

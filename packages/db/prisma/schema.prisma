@@ -70,6 +70,7 @@ model Workspace {
   name             String
   slug             String   @unique
   apiKeyHash       String
+  walletAddress    String?  @unique
   autopilotEnabled Boolean  @default(false)
   createdAt        DateTime @default(now())
   updatedAt        DateTime @updatedAt

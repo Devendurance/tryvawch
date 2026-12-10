@@ -6,6 +6,7 @@ import { Sticker } from "@/components/Sticker";
 import { ChevronLeftIcon } from "@/components/Icons";
 import { api } from "@/lib/api";
 import { amount, dateLabel, shortHash, timeLabel } from "@/lib/format";
+import { getSession } from "@/lib/session";
 import type { PaymentIntent } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -14,6 +15,8 @@ const EXPLORER = "https://explorer-test.qday.info/tx";
 
 export default async function ApprovalPage({ params }: { params: Promise<{ intentId: string }> }) {
   const { intentId } = await params;
+  const session = await getSession();
+  const walletMode = session?.mode === "wallet";
   let intent: PaymentIntent;
   try {
     const data = await api.intentFull(intentId);
@@ -266,7 +269,9 @@ export default async function ApprovalPage({ params }: { params: Promise<{ inten
             <div style={{ fontSize: 11, lineHeight: "17px", color: "var(--soft)" }}>
               {settled
                 ? "This payment is settled and reconciled. The signature and transaction are part of the close proof."
-                : "Approving signs the EIP-712 intent with the demo approver key. Execution is a separate step and needs the required signatures."}
+                : walletMode
+                  ? "Approving signs the EIP-712 intent with your connected wallet. One demo approver adds the second signature, then the 2-of-2 executes."
+                  : "Approving signs the EIP-712 intent with both configured demo approvers, then executes the 2-of-2."}
             </div>
             {settled ? (
               <Link
@@ -284,7 +289,12 @@ export default async function ApprovalPage({ params }: { params: Promise<{ inten
       {!settled ? (
         <div className="approve-footer">
           <RejectButton intentId={intent.id} />
-          <ApproveButton intentId={intent.id} />
+          <ApproveButton
+            intentId={intent.id}
+            mode={walletMode ? "wallet" : "demo"}
+            walletAddress={session?.walletAddress}
+            typedData={intent.typedData}
+          />
         </div>
       ) : null}
     </div>

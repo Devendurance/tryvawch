@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { encodePacked, keccak256, toHex } from "viem";
-import type { Invoice, Vendor } from "@prisma/client";
+import { Prisma, type Invoice, type Vendor } from "@prisma/client";
 import type { PaymentIntentTypedData, PolicyDecision } from "@vawch/shared";
 import { prisma } from "@vawch/db";
 import { ErrorCodes, VawchError } from "@vawch/shared";
@@ -69,13 +69,7 @@ export function hashIntent(input: {
   return keccak256(
     encodePacked(
       ["string", "string", "address", "uint256", "bytes32"],
-      [
-        input.workspaceId,
-        input.invoiceId,
-        input.payee,
-        BigInt(input.amount),
-        input.nonce,
-      ],
+      [input.workspaceId, input.invoiceId, input.payee, BigInt(input.amount), input.nonce],
     ),
   );
 }
@@ -85,7 +79,10 @@ export async function createPaymentIntent(input: {
   invoice: Invoice & { vendor: Vendor | null };
   policy: PolicyDecision;
   idempotencyKey?: string;
-}): Promise<{ intent: Awaited<ReturnType<typeof prisma.paymentIntent.create>>; typedData: PaymentIntentTypedData }> {
+}): Promise<{
+  intent: Awaited<ReturnType<typeof prisma.paymentIntent.create>>;
+  typedData: PaymentIntentTypedData;
+}> {
   if (input.policy.decision === "block") {
     throw new VawchError(
       ErrorCodes.POLICY_BLOCKED,
@@ -120,9 +117,11 @@ export async function createPaymentIntent(input: {
 
   const nonce = keccak256(toHex(randomUUID()));
   const invoiceHash = keccak256(toHex(input.invoice.documentHash));
-  const policyHash = (input.policy.policyVersion.startsWith("0x")
-    ? input.policy.policyVersion
-    : `0x${input.policy.policyVersion}`) as `0x${string}`;
+  const policyHash = (
+    input.policy.policyVersion.startsWith("0x")
+      ? input.policy.policyVersion
+      : `0x${input.policy.policyVersion}`
+  ) as `0x${string}`;
   const intentHash = hashIntent({
     workspaceId: input.workspaceId,
     invoiceId: input.invoice.id,
@@ -148,29 +147,46 @@ export async function createPaymentIntent(input: {
       ? "PENDING_APPROVAL"
       : "APPROVED";
 
-  const intent = await prisma.paymentIntent.create({
-    data: {
-      workspaceId: input.workspaceId,
-      invoiceId: input.invoice.id,
-      vendorId: input.invoice.vendor.id,
-      payee: input.invoice.vendor.payoutAddress,
-      amount: input.invoice.total,
-      token: env.TUSD8_ADDRESS,
-      chainId: env.CHAIN_ID,
-      policyVersion: input.policy.policyVersion,
-      idempotencyKey,
-      nonce,
-      expiresAt: new Date(expiresAt * 1000),
-      status,
-      intentHash,
-      typedData: typedData as unknown as object,
-      requiredApprovals: input.policy.autopilotEligible
-        ? 0
-        : Math.max(input.policy.requiredApprovals, 1),
-      executionMode: input.policy.autopilotEligible ? "AUTOPILOT" : "MANUAL",
-      policyDecision: input.policy as unknown as object,
-    },
-  });
+  try {
+    const intent = await prisma.paymentIntent.create({
+      data: {
+        workspaceId: input.workspaceId,
+        invoiceId: input.invoice.id,
+        vendorId: input.invoice.vendor.id,
+        payee: input.invoice.vendor.payoutAddress,
+        amount: input.invoice.total,
+        token: env.TUSD8_ADDRESS,
+        chainId: env.CHAIN_ID,
+        policyVersion: input.policy.policyVersion,
+        idempotencyKey,
+        nonce,
+        expiresAt: new Date(expiresAt * 1000),
+        status,
+        intentHash,
+        typedData: typedData as unknown as object,
+        requiredApprovals: input.policy.autopilotEligible
+          ? 0
+          : Math.max(input.policy.requiredApprovals, 1),
+        executionMode: input.policy.autopilotEligible ? "AUTOPILOT" : "MANUAL",
+        policyDecision: input.policy as unknown as object,
+      },
+    });
 
-  return { intent, typedData };
+    return { intent, typedData };
+  } catch (error) {
+    if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
+      const existing = await prisma.paymentIntent.findUnique({
+        where: {
+          workspaceId_idempotencyKey: { workspaceId: input.workspaceId, idempotencyKey },
+        },
+      });
+      if (existing) {
+        return {
+          intent: existing,
+          typedData: existing.typedData as unknown as PaymentIntentTypedData,
+        };
+      }
+    }
+    throw error;
+  }
 }

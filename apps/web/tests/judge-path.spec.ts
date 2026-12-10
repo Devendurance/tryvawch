@@ -1,12 +1,18 @@
 import { test, expect } from "@playwright/test";
+import { openDemo } from "./helpers";
 
 test("judge path works without a wallet", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { name: /Small crew/i })).toBeVisible();
 
   await page.getByRole("link", { name: "Open the demo" }).first().click();
+  await expect(page).toHaveURL(/\/start/);
+  await page.getByLabel("Your name").fill("Ada");
+  await page.getByRole("button", { name: "Open the demo" }).click();
   await expect(page).toHaveURL(/\/desk/);
-  await expect(page.getByRole("heading", { name: /Good evening/i })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: /Good (morning|afternoon|evening), Ada/i }),
+  ).toBeVisible();
 
   await page.getByRole("link", { name: "INV-EMAIL-002" }).first().click();
   await expect(page.getByRole("heading", { name: "INV-EMAIL-002" })).toBeVisible();
@@ -17,7 +23,7 @@ test("judge path works without a wallet", async ({ page }) => {
   await expect(page.getByText("2 of 2")).toBeVisible();
   await expect(page.getByText("Payment complete")).toBeVisible();
 
-  await page.goto("/mission-control/cmxghhead0001eafiz12kqqr3");
+  await page.goto("/mission-control/cmxhjqr230078ea37ej7ph9i7");
   await expect(page.getByRole("heading", { name: "Mission Control" })).toBeVisible();
   await expect(page.getByText("Event log")).toBeVisible();
   await expect(page.getByText("Run output")).toBeVisible();
@@ -34,7 +40,7 @@ test.describe("mobile", () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
   test("dock and approval fit a phone", async ({ page }) => {
-    await page.goto("/demo?next=/desk");
+    await openDemo(page, "/desk", "Ada");
     await expect(page.getByRole("navigation", { name: "Mobile navigation" })).toBeVisible();
     await page.goto("/approvals/cmxgjpcyn000zeaazr2ehvlpu");
     await expect(page.getByRole("heading", { name: "Approval" })).toBeVisible();
@@ -42,7 +48,7 @@ test.describe("mobile", () => {
   });
 
   test("workspace tabs switch between chat and agents", async ({ page }) => {
-    await page.goto("/demo?next=/workspace");
+    await openDemo(page, "/workspace", "Ada");
     await expect(page.getByRole("tab", { name: "Ask Vawch" })).toBeVisible();
     await page.getByRole("tab", { name: "Mission Control" }).click();
     await expect(page.getByText("Human approval")).toBeVisible();
@@ -50,11 +56,11 @@ test.describe("mobile", () => {
 });
 
 test("workspace splits chat and agent graph", async ({ page }) => {
-  await page.goto("/demo?next=/workspace");
+  await openDemo(page, "/workspace", "Ada");
   await expect(page.getByRole("heading", { name: "Workspace" })).toBeVisible();
   await expect(page.locator(".workspace-pane-title").first()).toHaveText("Ask Vawch");
   await expect(page.locator(".workspace-pane-title").nth(1)).toHaveText("Mission Control");
   await expect(page.getByText("Human approval")).toBeVisible();
-  await expect(page.getByText("Orchestrator")).toBeVisible();
+  await expect(page.locator(".agent-name", { hasText: "Orchestrator" }).first()).toBeVisible();
   await expect(page.getByRole("button", { name: /Run the crew/i })).toBeVisible();
 });

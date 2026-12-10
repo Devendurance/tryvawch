@@ -14,7 +14,22 @@ const ITEMS = [
   { href: "/settings", label: "Settings", Icon: SettingsIcon },
 ];
 
-export function AppRail() {
+function initials(name: string): string {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return "V";
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+}
+
+export function AppRail({
+  name,
+  mode,
+  walletAddress,
+}: {
+  name: string;
+  mode: "demo" | "wallet";
+  walletAddress?: string;
+}) {
   const pathname = usePathname();
 
   return (
@@ -39,7 +54,15 @@ export function AppRail() {
       })}
       <div className="rail-spacer" />
       <ThemeToggle />
-      <div className="avatar" aria-hidden="true" />
+      <Link
+        href="/settings"
+        className={`rail-profile${mode === "wallet" ? " wallet" : ""}`}
+        aria-label={`${name}, ${mode === "wallet" ? "wallet workspace" : "demo session"}`}
+        title={walletAddress ? `${name} · ${walletAddress}` : `${name} · demo`}
+      >
+        {initials(name)}
+        {mode === "wallet" ? <span className="rail-profile-dot" aria-hidden="true" /> : null}
+      </Link>
     </aside>
   );
 }

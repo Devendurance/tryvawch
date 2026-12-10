@@ -124,6 +124,8 @@ The frontend and the backend now meet the rubric: one run covers all eight agent
 1. **One run across all eight agents. Done.** `full_loop` runs Clerk, Scout, Auditor and Treasurer, then resumes Reconciler and Closer after payment execution.
 2. **A real Chaser loop. Done.** Duplicates and exceptions persist `chaser.loop` with a loop count and `waiting_for_person`.
 3. **Vendor identity. Done.** The deterministic identity hash is compared in Scout and shown in the workspace. ERC-8004 registration is still roadmap.
-4. **A complete no-wallet 2-of-2. Optional.** Set the demo approver keys on Vercel and fund the vault so a judge can sign both approvals and execute a fresh testnet payment.
-5. **Clean demo data. Done.** The two unknown-vendor test invoices were removed.
-6. **The video and the submission.** Record the 90-second cut and submit before 11 December, 08:00 UTC.
+4. **A complete no-wallet 2-of-2. Done.** Both demo approver keys are on Vercel, the vault holds 2.00 tUSD8, and the pending `INV-DEMO-2028` intent is 1.50 so a judge can execute it.
+5. **A first-visit name gate and timezone greeting. Done.** The desk opens with the person's name and the time of day in their timezone.
+6. **Wallet mode. Done.** An injected wallet signs in, gets a fresh workspace keyed to its address, and signs the 2-of-2. The judge demo data is never shared with the wallet workspace.
+7. **Clean demo data. Done.** The two unknown-vendor test invoices were removed.
+8. **The video and the submission.** Record the 90-second cut and submit before 11 December, 08:00 UTC.

@@ -20,7 +20,11 @@
 - Real Chaser loop persisted as `chaser.loop` with loop count and `waiting_for_person` on duplicates and exceptions.
 - Vendor identity: deterministic SHA-256 of legal name, tax ID, and payout address, compared with `Vendor.identityHash`. ERC-8004 is roadmap.
 - `WAITING_FOR_REVIEW` run status and migration `20261210014619_add_agent_review_status`.
-- Tests: 30 API/shared, 21 Foundry, typecheck and build green.
+- Wallet auth: signed login message, workspace-scoped API token, one workspace per wallet address. Migration `20261210121000_add_wallet_workspace`.
+- Wallet workspace creation seeds a policy with the shared on-chain policy hash and no demo data.
+- Connected wallets are added to the test vault as approvers, and vendor payees are allowed on-chain. Both writes are asynchronous and the approval route waits for confirmation.
+- Demo 2-of-2 signing uses two approver keys. The vault was funded to 2.00 tUSD8 and the pending demo invoice is 1.50.
+- Tests: 33 API/shared, 21 Foundry, typecheck and build green.
 
 ## Architecture decisions
 
@@ -47,8 +51,12 @@
 - Landing v2: problem bento with the $120M story, proof desk bento with six steps and eight agents, full-viewport cloud footer.
 - Three.js hero crew with walk, talk, fall and click interactions. SVG fallback for reduced motion and WebGL failure.
 - Georama display type, Lenis smooth scroll, theme-aware scrollbar, CTA invert hover, pixel-art cloud backdrop on the app and footer.
-- Accessibility 1.0 on the main routes in dark and light. Playwright 6 passed. API 30 passed.
+- Accessibility 1.0 on the main routes in dark and light. Playwright 6 passed. API 33 passed.
 - Brand system in `brand/`: paper-face mark, app icon, wordmark, lockup, construction diagram, favicon, OG, hero, stickers, clouds. Guide at `brand/brand-guide.html`, served at `/brand/guide.html`.
 - App brand wiring: `BrandMark.tsx`, `app/icon.svg`, `app/apple-icon.png`, `app/manifest.ts`, OG/Twitter metadata, `/brand/*` assets.
 - Workspace fixes: `data-lenis-prevent` on inner scroll panes, stable button min-widths, agent card meta ellipsis.
 - Friendly 404: invoice page checks status and `app/not-found.tsx` renders a real not-found page.
+- First-visit name gate at `/start`, timezone greeting on the desk, editable name in the session.
+- Wallet panel at `/wallet`: injected wallet connect, EIP-712 wallet approval, disconnect back to demo. `WalletPanel.tsx`, `/api/auth/wallet`, `/api/auth/disconnect`.
+- Vendor form at `/vendors/new` with identity hash computed by the API and on-chain payee allowlisting.
+- Close and desk proof cards are workspace-scoped through `/close/latest`; no hardcoded demo records in wallet workspaces.

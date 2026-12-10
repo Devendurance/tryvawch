@@ -3,6 +3,23 @@ export interface Workspace {
   name: string;
   slug: string;
   autopilotEnabled: boolean;
+  walletAddress?: string | null;
+}
+
+export interface ApprovalPolicy {
+  id: string;
+  name: string;
+  perTxCap: string;
+  dailyCap: string;
+  monthlyBudget: string;
+  autopilotCap: string;
+  approvalThreshold1: string;
+  approvalThreshold2: string;
+  requiredApprovals: number;
+  autopilotEnabled: boolean;
+  versionHash: string;
+  active: boolean;
+  createdAt: string;
 }
 
 export interface Vendor {
@@ -174,6 +191,16 @@ export interface ClosePeriod {
   metadataHash: string;
   anchorTx: string;
   anchoredAt: string;
+  createdAt: string;
+}
+
+export interface CloseLeaf {
+  id: string;
+  closePeriodId: string;
+  leafType: string;
+  recordId: string;
+  leafHash: string;
+  proof: string[] | null;
   createdAt: string;
 }
 

@@ -26,6 +26,11 @@
 - Resend domain `vawch.endyos.xyz`, inbound `ap@vawch.endyos.xyz`.
 - Secrets in `~/.config/vawch/`, never in the repo.
 - The API hostname is `vawch-api.endyos.xyz`. `api.vawch.endyos.xyz` lacks a Universal SSL certificate.
+- Vault holds 2.00 tUSD8 after funding tx `0x1a333c81d30f96a5529a1dfe37beed2d245b30e01391315c2cddf289ea278e9a`.
+- Vault policy hash `0x7d0edf8a8d26935451537b70eb6ba91a9a21414b0bbbd0ecb36f52ecf1dee6c6`, caps 1000/5000, autopilot 100, 2 approvers.
+- `0x2222222222222222222222222222222222222222` (Northwind) is allowed on the vault. `0x1111111111111111111111111111111111111111` (Acme) was already allowed.
+- Wallet login adds the wallet as a vault approver and vendor verification allows the payee. Both are async txs. The approval route polls until they confirm.
+- Real wallet-signed 2-of-2 test: tx `0x5497a8c60bb33907a23a637a050c19e3e1e1d4247fd134b479e60776c1c7ea3d`, 1.00 tUSD8, then returned to the vault.
 
 ## Conventions
 
@@ -40,3 +45,8 @@
 - Brand assets live in `brand/` and are copied into `apps/web/public/brand/` plus `app/icon.svg` and `app/apple-icon.png`.
 - Lenis intercepts inner-pane wheel events. Any nested scroll area needs `data-lenis-prevent`.
 - Inner scroll panes also need `min-height: 0` on their grid/flex parents.
+- First visit goes to `/start`, asks only for a name, and sets a signed session with the IANA timezone. The desk greeting is computed from that timezone.
+- Wallet mode uses an injected EVM wallet (`window.ethereum`), a signed login message, and a workspace-scoped HMAC token. No WalletConnect yet.
+- Wallet workspaces are separate by `Workspace.walletAddress`. The API `authenticate` accepts either the demo API key or a wallet token.
+- The web API client (`lib/api.ts`) reads the session on every call. Never use the demo API key in a wallet workspace.
+- The demo 2-of-2 needs both `VAWCH_DEMO_APPROVER_KEY` and `VAWCH_DEMO_APPROVER_KEY_2` on Vercel. The vault needs the payee in `allowedPayees` and the policy hash to match.

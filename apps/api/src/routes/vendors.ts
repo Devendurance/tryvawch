@@ -2,6 +2,8 @@ import type { FastifyInstance } from "fastify";
 import { prisma } from "@vawch/db";
 import { ErrorCodes, VawchError, VendorInputSchema, AddressSchema } from "@vawch/shared";
 import { authenticate } from "../auth.js";
+import { computeVendorIdentity } from "../services/identity.js";
+import { ensureVaultPayee } from "../services/wallet-workspaces.js";
 import {
   activateVendorAddress,
   getVendorPayability,
@@ -23,6 +25,14 @@ export async function vendorRoutes(app: FastifyInstance): Promise<void> {
   app.post("/vendors", async (request, reply) => {
     const workspace = await authenticate(request);
     const input = VendorInputSchema.parse(request.body);
+    const identityHash =
+      input.identityHash ??
+      computeVendorIdentity({
+        name: input.name,
+        legalName: input.legalName,
+        taxId: input.taxId,
+        payoutAddress: input.payoutAddress,
+      });
     const vendor = await prisma.vendor.create({
       data: {
         workspaceId: workspace.id,
@@ -30,7 +40,7 @@ export async function vendorRoutes(app: FastifyInstance): Promise<void> {
         legalName: input.legalName,
         taxId: input.taxId,
         payoutAddress: input.payoutAddress,
-        identityHash: input.identityHash,
+        identityHash,
         status: "PENDING",
       },
     });
@@ -47,7 +57,8 @@ export async function vendorRoutes(app: FastifyInstance): Promise<void> {
     const workspace = await authenticate(request);
     const { id } = request.params as { id: string };
     const vendor = await verifyVendor(workspace.id, id);
-    return { vendor };
+    const payee = await ensureVaultPayee(vendor.payoutAddress as `0x${string}`);
+    return { vendor, payee };
   });
 
   app.post("/vendors/:id/address-change", async (request, reply) => {

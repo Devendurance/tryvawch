@@ -42,6 +42,13 @@ export function agentAccount(): PrivateKeyAccount {
   return privateKeyToAccount(env.AGENT_PRIVATE_KEY as `0x${string}`);
 }
 
+export function vaultOwnerAccount(): PrivateKeyAccount {
+  if (!env.VAULT_OWNER_PRIVATE_KEY) {
+    throw new Error("VAULT_OWNER_PRIVATE_KEY is not configured.");
+  }
+  return privateKeyToAccount(env.VAULT_OWNER_PRIVATE_KEY as `0x${string}`);
+}
+
 export function walletFor(account: Account): WalletClient {
   return createWalletClient({
     account,

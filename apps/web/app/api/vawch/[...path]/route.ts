@@ -1,5 +1,5 @@
 import type { NextRequest } from "next/server";
-import { API_KEY, API_URL } from "@/lib/api";
+import { API_URL, authToken } from "@/lib/api";
 import { getSession } from "@/lib/session";
 
 type Context = { params: Promise<{ path: string[] }> };
@@ -23,7 +23,7 @@ async function proxy(request: NextRequest, context: Context) {
   const { path } = await context.params;
   const target = `${API_URL}/${path.join("/")}${request.nextUrl.search}`;
   const headers = new Headers();
-  headers.set("Authorization", `Bearer ${API_KEY}`);
+  headers.set("Authorization", `Bearer ${await authToken()}`);
 
   const accept = request.headers.get("accept");
   if (accept) headers.set("Accept", accept);

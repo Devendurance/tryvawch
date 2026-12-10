@@ -8,7 +8,7 @@ Northwind Hosting LLC
 88 Market Street, San Francisco
 Tax ID US-88-1234567
 
-INVOICE INV-DEMO-2027
+INVOICE INV-DEMO-2028
 Issued: 2026-12-10
 Due: 2026-12-31
 Currency: tUSD8
@@ -16,12 +16,12 @@ Payout: 0x2222222222222222222222222222222222222222
 
 Description: Managed hosting
 Quantity: 1
-Unit price: 2.50
-Amount: 2.50
+Unit price: 1.50
+Amount: 1.50
 
-Subtotal: 2.50
+Subtotal: 1.50
 Tax: 0.00
-Total: 2.50
+Total: 1.50
 `;
 
 export function InvoiceUploadForm() {
@@ -126,7 +126,7 @@ export function InvoiceUploadForm() {
             style={{ padding: "4px 8px", fontSize: 11 }}
             onClick={() => {
               setText(SAMPLE);
-              setFilename("invoice-demo.txt");
+              setFilename("invoice-demo-2028.txt");
             }}
           >
             Use a sample

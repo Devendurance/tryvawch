@@ -4,36 +4,42 @@ import { Sticker } from "@/components/Sticker";
 import { StatusPill } from "@/components/StatusPill";
 import { api } from "@/lib/api";
 import { amount, dateLabel, shortHash } from "@/lib/format";
-import type { PaymentIntent, Vendor, Workspace } from "@/lib/types";
+import { getSession } from "@/lib/session";
+import type { ApprovalPolicy, PaymentIntent, Vendor, Workspace } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
 export default async function SettingsPage() {
+  const session = await getSession();
+  const walletMode = session?.mode === "wallet";
   let workspace: Workspace | null = null;
+  let policy: ApprovalPolicy | null = null;
   let vendors: Vendor[] = [];
   let intents: PaymentIntent[] = [];
   let error: string | null = null;
 
   try {
-    const [me, vendorData, intentData] = await Promise.all([
+    const [me, vendorData, intentData, policyData] = await Promise.all([
       api.me(),
       api.vendors(),
       api.intents(),
+      api.policy(),
     ]);
     workspace = me.workspace;
     vendors = vendorData.vendors;
     intents = intentData.intents;
+    policy = policyData.policy;
   } catch (caught) {
     error = caught instanceof Error ? caught.message : "Could not load settings.";
   }
 
-  const policyVersion = intents[0]?.policyVersion;
+  const policyVersion = policy?.versionHash ?? intents[0]?.policyVersion;
 
   return (
     <>
       <header className="app-head">
         <div>
-          <div className="meta muted">Workspace · demo</div>
+          <div className="meta muted">Workspace · {walletMode ? "wallet" : "demo"}</div>
           <h1 className="app-title">Settings</h1>
           <div className="soft" style={{ fontSize: 12, marginTop: 4 }}>
             {workspace?.name ?? "Vawch Demo"} · {workspace?.slug ?? "demo"}
@@ -62,11 +68,14 @@ export default async function SettingsPage() {
               </div>
               <div className="kv">
                 <span className="k">Autopilot cap</span>
-                <span className="v">1.00 tUSD8</span>
+                <span className="v">{amount(policy?.autopilotCap ?? "0")} tUSD8</span>
               </div>
               <div className="kv">
-                <span className="k">Above the cap</span>
-                <span className="v">2-of-2 approval</span>
+                <span className="k">Approvals above</span>
+                <span className="v">
+                  {amount(policy?.approvalThreshold1 ?? "0")} tUSD8 ·{" "}
+                  {policy?.requiredApprovals ?? 2} signers
+                </span>
               </div>
               <div className="kv">
                 <span className="k">Vendor address cool-off</span>
@@ -97,7 +106,12 @@ export default async function SettingsPage() {
                 }}
               >
                 <div style={{ fontSize: 14, fontWeight: 600 }}>Vendors</div>
-                <span className="meta muted">{vendors.length} vendors</span>
+                <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                  <span className="meta muted">{vendors.length} vendors</span>
+                  <Link href="/vendors/new" className="btn secondary sm">
+                    Add
+                  </Link>
+                </div>
               </div>
               {vendors.length === 0 ? (
                 <div className="empty">
@@ -183,17 +197,31 @@ export default async function SettingsPage() {
             </div>
 
             <div className="card" style={{ padding: "18px 20px" }}>
-              <div style={{ fontSize: 14, fontWeight: 600, marginBottom: 8 }}>Demo session</div>
+              <div style={{ fontSize: 14, fontWeight: 600, marginBottom: 8 }}>
+                {walletMode ? "Wallet session" : "Demo session"}
+              </div>
               <div style={{ fontSize: 11, lineHeight: "17px", color: "var(--soft)" }}>
-                The judge path uses a signed demo cookie and a server-side API key. No wallet, no
-                faucet, no network switch. The demo approver key is only used when it is configured
-                on the server.
+                {walletMode
+                  ? "This workspace is keyed to your connected wallet. Invoices, vendors, runs and payments are separate from the judge demo."
+                  : "The judge path uses a signed demo cookie and a server-side API key. No wallet, no faucet, no network switch."}
               </div>
               <div className="hair" style={{ margin: "12px 0" }} />
               <div className="kv">
                 <span className="k">Session</span>
                 <span className="v">8 hours</span>
               </div>
+              <div className="kv">
+                <span className="k">Mode</span>
+                <span className="v">{walletMode ? "Wallet workspace" : "Demo"}</span>
+              </div>
+              {walletMode ? (
+                <div className="kv">
+                  <span className="k">Wallet</span>
+                  <span className="v mono" style={{ fontSize: 10 }}>
+                    {shortHash(session?.walletAddress ?? "")}
+                  </span>
+                </div>
+              ) : null}
               <div className="kv">
                 <span className="k">Role</span>
                 <span className="v">Controller</span>
@@ -225,6 +253,13 @@ export default async function SettingsPage() {
                 )}{" "}
                 tUSD8
               </div>
+              <Link
+                href="/wallet"
+                className="btn secondary sm"
+                style={{ width: "100%", marginTop: 12 }}
+              >
+                {walletMode ? "Manage wallet" : "Connect a wallet"}
+              </Link>
             </div>
           </div>
         </div>

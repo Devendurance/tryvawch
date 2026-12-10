@@ -5,14 +5,37 @@ import { usePathname } from "next/navigation";
 
 const STEPS = [
   { href: "/desk", label: "Desk", n: "01" },
-  { href: "/invoices/cmxgp6d5j0001eap2zyahjfap", label: "Invoice", n: "02" },
+  { href: "/invoices/cmxhi7xxy00buea4ya50ocp45", label: "Invoice", n: "02" },
   { href: "/approvals/cmxgjpcyn000zeaazr2ehvlpu", label: "Approval", n: "03" },
   { href: "/workspace", label: "Crew", n: "04" },
   { href: "/close", label: "Proof", n: "05" },
 ];
 
-export function DemoPath() {
+function shortAddress(address?: string): string {
+  if (!address) return "Wallet";
+  return `${address.slice(0, 6)}…${address.slice(-4)}`;
+}
+
+export function DemoPath({
+  mode = "demo",
+  walletAddress,
+}: {
+  mode?: "demo" | "wallet";
+  walletAddress?: string;
+}) {
   const pathname = usePathname();
+
+  if (mode === "wallet") {
+    return (
+      <nav className="demo-path" aria-label="Workspace path">
+        <span className="demo-path-label">Wallet workspace</span>
+        <span className="mono muted" style={{ fontSize: 11 }}>
+          {shortAddress(walletAddress)}
+        </span>
+        <span className="demo-path-note">Your data</span>
+      </nav>
+    );
+  }
 
   const activeIndex =
     pathname.startsWith("/close") || pathname.startsWith("/verify")

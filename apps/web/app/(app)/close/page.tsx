@@ -1,18 +1,12 @@
 import Link from "next/link";
+import { BuildCloseButton } from "@/components/BuildCloseButton";
 import { VerifyPanel } from "@/components/VerifyPanel";
 import { Sticker } from "@/components/Sticker";
 import { api } from "@/lib/api";
 import { dateLabel, shortHash } from "@/lib/format";
-import type { ProofLeaf } from "@/lib/types";
+import type { CloseLeaf, ClosePeriod } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
-
-const RECORDS = [
-  "cmxgjmfnj0006eafjww0h4vlx",
-  "cmxgjpcyn000zeaazr2ehvlpu",
-  "cmxgjpp3k0015eaazzlvj3olw",
-  "cmxgjmg9p000beafjqzltqi3r",
-];
 
 const TYPE_TONE: Record<string, string> = {
   invoice: "neutral",
@@ -23,25 +17,33 @@ const TYPE_TONE: Record<string, string> = {
   ledger: "sage",
 };
 
-export default async function ClosePage() {
-  const results = await Promise.allSettled(RECORDS.map((recordId) => api.proof(recordId)));
-  const leaves: ProofLeaf[] = results
-    .filter(
-      (result): result is PromiseFulfilledResult<{ leaf: ProofLeaf }> =>
-        result.status === "fulfilled",
-    )
-    .map((result) => result.value.leaf);
+function monthId(): string {
+  return new Date().toISOString().slice(0, 7);
+}
 
-  const close = leaves[0]?.closePeriod;
-  const root = close?.root ?? "0x56ef20e802bf47cd5666906cc34050ff4028aebfe481650a809f2137f2509f47";
-  const anchorTx =
-    close?.anchorTx ?? "0x2e4bdc165163c8efcffac5e04e89b56f3175f6393c27a79bdebe5729c3766561";
+export default async function ClosePage() {
+  let close: ClosePeriod | null = null;
+  let leaves: CloseLeaf[] = [];
+  let error: string | null = null;
+
+  try {
+    const data = await api.closeLatest();
+    close = data.close;
+    leaves = data.leaves;
+  } catch (caught) {
+    error = caught instanceof Error ? caught.message : "Could not load the close.";
+  }
+
+  const root = close?.root ?? null;
+  const anchorTx = close?.anchorTx ?? null;
+  const types = [...new Set(leaves.map((leaf) => leaf.leafType))];
+  const period = close?.periodId ?? monthId();
 
   return (
     <>
       <header className="app-head" style={{ paddingBottom: 16 }}>
         <div>
-          <div className="meta muted">Close period · {close?.periodId ?? "2026-12"}</div>
+          <div className="meta muted">Close period · {period}</div>
           <div
             style={{
               display: "flex",
@@ -52,131 +54,168 @@ export default async function ClosePage() {
             }}
           >
             <h1 className="app-title">Proof of Close</h1>
-            <span className="pill sage">
+            <span className={`pill ${close ? "sage" : "neutral"}`}>
               <span className="dot" />
-              Verified on-chain
+              {close ? "Anchored" : "Not built"}
             </span>
           </div>
           <div style={{ fontSize: 12, color: "var(--muted)", marginTop: 6 }}>
-            {close?.leafCount ?? 35} leaves · anchored{" "}
-            {close ? dateLabel(close.anchoredAt) : "9 Dec 2026"} · QDay Aevum 44005
+            {close
+              ? `${close.leafCount} leaves · anchored ${dateLabel(close.anchoredAt)} · QDay Aevum 44005`
+              : "Build the close after the first payment. The proof covers the whole period."}
           </div>
         </div>
-        <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-          <a
-            href="/api/vawch/exports/audit.json"
-            className="btn secondary sm"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Export audit JSON
-          </a>
-          <Link href={`/verify/${RECORDS[0]}`} className="btn primary sm">
-            Verify a record
-          </Link>
+        <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
+          {close ? (
+            <>
+              <a
+                href="/api/vawch/exports/audit.json"
+                className="btn secondary sm"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Export audit JSON
+              </a>
+              {leaves[0] ? (
+                <Link href={`/verify/${leaves[0].recordId}`} className="btn primary sm">
+                  Verify a record
+                </Link>
+              ) : null}
+            </>
+          ) : (
+            <BuildCloseButton periodId={period} />
+          )}
         </div>
       </header>
 
       <div className="body-pad">
-        <div
-          className="card"
-          style={{
-            padding: "22px 24px",
-            display: "flex",
-            alignItems: "center",
-            gap: 26,
-            flexWrap: "wrap",
-          }}
-        >
-          <div className="seal" style={{ width: 72, height: 72 }} />
-          <div style={{ flex: 1, minWidth: 260 }}>
-            <div className="meta muted">Merkle root</div>
-            <div
-              className="mono"
-              style={{
-                fontSize: 13,
-                lineHeight: "20px",
-                color: "var(--ink)",
-                marginTop: 6,
-                wordBreak: "break-all",
-              }}
-            >
-              {root}
-            </div>
-            <div
-              style={{
-                display: "flex",
-                gap: 22,
-                marginTop: 12,
-                fontSize: 11,
-                color: "var(--soft)",
-                flexWrap: "wrap",
-              }}
-            >
-              <span>
-                Anchor tx{" "}
-                <a
-                  href={`https://explorer-test.qday.info/tx/${anchorTx}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mono"
-                  style={{ color: "var(--ink)" }}
-                >
-                  {shortHash(anchorTx)} ↗
-                </a>
-              </span>
-              <span>
-                Registry{" "}
-                <span className="mono" style={{ color: "var(--ink)" }}>
-                  0x6e7B…c222
-                </span>
-              </span>
-              <span>
-                Metadata{" "}
-                <span className="mono" style={{ color: "var(--ink)" }}>
-                  {shortHash(close?.metadataHash)}
-                </span>
-              </span>
-            </div>
-          </div>
-          <div style={{ display: "flex", gap: 10 }}>
-            <div
-              style={{
-                textAlign: "center",
-                padding: "10px 18px",
-                borderLeft: "1px solid var(--line)",
-              }}
-            >
-              <div style={{ fontSize: 24, fontWeight: 600, letterSpacing: "-0.03em" }}>
-                {close?.leafCount ?? 35}
-              </div>
-              <div className="meta muted" style={{ marginTop: 2 }}>
-                Leaves
-              </div>
-            </div>
-            <div
-              style={{
-                textAlign: "center",
-                padding: "10px 18px",
-                borderLeft: "1px solid var(--line)",
-              }}
-            >
+        {error ? <div className="error-box">{error}</div> : null}
+
+        {close && root ? (
+          <div
+            className="card"
+            style={{
+              padding: "22px 24px",
+              display: "flex",
+              alignItems: "center",
+              gap: 26,
+              flexWrap: "wrap",
+            }}
+          >
+            <div className="seal" style={{ width: 72, height: 72 }} />
+            <div style={{ flex: 1, minWidth: 260 }}>
+              <div className="meta muted">Merkle root</div>
               <div
+                className="mono"
                 style={{
-                  fontSize: 24,
-                  fontWeight: 600,
-                  letterSpacing: "-0.03em",
-                  color: "var(--sage)",
+                  fontSize: 13,
+                  lineHeight: "20px",
+                  color: "var(--ink)",
+                  marginTop: 6,
+                  wordBreak: "break-all",
                 }}
               >
-                7
+                {root}
               </div>
-              <div className="meta muted" style={{ marginTop: 2 }}>
-                Record types
+              <div
+                style={{
+                  display: "flex",
+                  gap: 22,
+                  marginTop: 12,
+                  fontSize: 11,
+                  color: "var(--soft)",
+                  flexWrap: "wrap",
+                }}
+              >
+                {anchorTx ? (
+                  <span>
+                    Anchor tx{" "}
+                    <a
+                      href={`https://explorer-test.qday.info/tx/${anchorTx}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="mono"
+                      style={{ color: "var(--ink)" }}
+                    >
+                      {shortHash(anchorTx)} ↗
+                    </a>
+                  </span>
+                ) : null}
+                <span>
+                  Registry{" "}
+                  <span className="mono" style={{ color: "var(--ink)" }}>
+                    0x6e7B…c222
+                  </span>
+                </span>
+                <span>
+                  Metadata{" "}
+                  <span className="mono" style={{ color: "var(--ink)" }}>
+                    {shortHash(close.metadataHash)}
+                  </span>
+                </span>
+              </div>
+            </div>
+            <div style={{ display: "flex", gap: 10 }}>
+              <div
+                style={{
+                  textAlign: "center",
+                  padding: "10px 18px",
+                  borderLeft: "1px solid var(--line)",
+                }}
+              >
+                <div style={{ fontSize: 24, fontWeight: 600, letterSpacing: "-0.03em" }}>
+                  {close.leafCount}
+                </div>
+                <div className="meta muted" style={{ marginTop: 2 }}>
+                  Leaves
+                </div>
+              </div>
+              <div
+                style={{
+                  textAlign: "center",
+                  padding: "10px 18px",
+                  borderLeft: "1px solid var(--line)",
+                }}
+              >
+                <div
+                  style={{
+                    fontSize: 24,
+                    fontWeight: 600,
+                    letterSpacing: "-0.03em",
+                    color: "var(--sage)",
+                  }}
+                >
+                  {types.length || 0}
+                </div>
+                <div className="meta muted" style={{ marginTop: 2 }}>
+                  Record types
+                </div>
               </div>
             </div>
           </div>
-        </div>
+        ) : (
+          <div
+            className="card"
+            style={{
+              padding: "26px 24px",
+              display: "flex",
+              gap: 20,
+              alignItems: "center",
+              flexWrap: "wrap",
+            }}
+          >
+            <Sticker name="wax-seal" size={84} />
+            <div style={{ flex: 1, minWidth: 260 }}>
+              <div style={{ fontSize: 16, fontWeight: 600 }}>No close yet.</div>
+              <div style={{ fontSize: 12, lineHeight: "19px", color: "var(--soft)", marginTop: 6 }}>
+                A close hashes every invoice, receipt, approval, intent, payment, ledger row and
+                agent step in the period, then anchors the root. Build it after the first settled
+                payment.
+              </div>
+            </div>
+            <BuildCloseButton periodId={period} />
+          </div>
+        )}
 
         <div className="split wide">
           <div className="stack">
@@ -191,13 +230,13 @@ export default async function ClosePage() {
               >
                 <div style={{ fontSize: 14, fontWeight: 600 }}>Leaves</div>
                 <span className="meta muted">
-                  {leaves.length} of {close?.leafCount ?? 35} shown
+                  {leaves.length} of {close?.leafCount ?? 0} shown
                 </span>
               </div>
               {leaves.length === 0 ? (
                 <div className="empty">
                   <Sticker name="wax-seal" size={84} />
-                  The close proof is not available right now.
+                  {close ? "No leaves in this close." : "Build the close to see its leaves."}
                 </div>
               ) : (
                 leaves.map((leaf) => (
@@ -228,7 +267,7 @@ export default async function ClosePage() {
                 ))
               )}
               <div style={{ marginTop: 10, fontSize: 11, color: "var(--muted)" }}>
-                Every leaf is hashed and ordered. The full tree has {close?.leafCount ?? 35} leaves.
+                Every leaf is hashed and ordered. The full tree has {close?.leafCount ?? 0} leaves.
               </div>
             </div>
 
@@ -242,27 +281,30 @@ export default async function ClosePage() {
                 }}
               >
                 <div style={{ fontSize: 14, fontWeight: 600 }}>Close manifest</div>
-                <span className="pill sage" style={{ padding: "3px 8px", fontSize: 9 }}>
-                  Anchored
+                <span
+                  className={`pill ${close ? "sage" : "neutral"}`}
+                  style={{ padding: "3px 8px", fontSize: 9 }}
+                >
+                  {close ? "Anchored" : "Not built"}
                 </span>
               </div>
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0 28px" }}>
                 <div>
                   <div className="kv">
                     <span className="k">Period</span>
-                    <span className="v">{close?.periodId ?? "2026-12"}</span>
+                    <span className="v">{period}</span>
                   </div>
                   <div className="kv">
                     <span className="k">Leaves</span>
-                    <span className="v">{close?.leafCount ?? 35}</span>
+                    <span className="v">{close?.leafCount ?? 0}</span>
                   </div>
                   <div className="kv">
                     <span className="k">Record types</span>
-                    <span className="v">7</span>
+                    <span className="v">{types.length || 0}</span>
                   </div>
                   <div className="kv">
                     <span className="k">Status</span>
-                    <span className="v">{close?.status ?? "ANCHORED"}</span>
+                    <span className="v">{close?.status ?? "DRAFT"}</span>
                   </div>
                 </div>
                 <div>
@@ -278,26 +320,21 @@ export default async function ClosePage() {
                   </div>
                   <div className="kv">
                     <span className="k">Anchored</span>
-                    <span className="v">{close ? dateLabel(close.anchoredAt) : "9 Dec 2026"}</span>
+                    <span className="v">{close ? dateLabel(close.anchoredAt) : "—"}</span>
                   </div>
                   <div className="kv">
                     <span className="k">Metadata</span>
                     <span className="v mono" style={{ fontSize: 10 }}>
-                      {shortHash(close?.metadataHash)}
+                      {close ? shortHash(close.metadataHash) : "—"}
                     </span>
                   </div>
                 </div>
               </div>
               <div style={{ display: "flex", gap: 6, marginTop: 12, flexWrap: "wrap" }}>
-                {[
-                  "invoice",
-                  "receipt",
-                  "approval",
-                  "intent",
-                  "payment",
-                  "ledger",
-                  "agent step",
-                ].map((type) => (
+                {(types.length
+                  ? types
+                  : ["invoice", "receipt", "approval", "intent", "payment", "ledger", "agent step"]
+                ).map((type) => (
                   <span
                     key={type}
                     className="pill neutral"
@@ -321,11 +358,21 @@ export default async function ClosePage() {
                 }}
               >
                 <div style={{ fontSize: 14, fontWeight: 600 }}>Verify a record</div>
-                <span className="pill sage" style={{ padding: "3px 8px", fontSize: 9 }}>
-                  Live
+                <span
+                  className={`pill ${leaves.length ? "sage" : "neutral"}`}
+                  style={{ padding: "3px 8px", fontSize: 9 }}
+                >
+                  {leaves.length ? "Live" : "Build first"}
                 </span>
               </div>
-              <VerifyPanel defaultRecordId={RECORDS[0]} />
+              {leaves[0] ? (
+                <VerifyPanel defaultRecordId={leaves[0].recordId} />
+              ) : (
+                <div style={{ fontSize: 11, lineHeight: "17px", color: "var(--muted)" }}>
+                  Verify opens after the close is built. It recomputes the leaf, folds the siblings
+                  and checks the root locally and on-chain.
+                </div>
+              )}
             </div>
 
             <div className="card" style={{ padding: "18px 20px", flex: 1 }}>
@@ -364,15 +411,9 @@ export default async function ClosePage() {
               </div>
               <div className="hair" style={{ margin: "14px 0" }} />
               <div className="kv">
-                <span className="k">Anchor block</span>
-                <span className="v mono" style={{ fontSize: 10 }}>
-                  5,307,795
-                </span>
-              </div>
-              <div className="kv">
                 <span className="k">Close id</span>
                 <span className="v mono" style={{ fontSize: 10 }}>
-                  {shortHash(close?.id, 8, 6)}
+                  {close ? shortHash(close.id, 8, 6) : "—"}
                 </span>
               </div>
               <a

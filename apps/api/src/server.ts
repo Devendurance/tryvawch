@@ -12,6 +12,7 @@ import { agentRoutes } from "./routes/agent.js";
 import { exportRoutes } from "./routes/exports.js";
 import { webhookRoutes } from "./routes/webhooks.js";
 import { notificationRoutes } from "./routes/notifications.js";
+import { authRoutes } from "./routes/auth.js";
 
 export async function buildServer(): Promise<FastifyInstance> {
   const app = Fastify({
@@ -21,19 +22,15 @@ export async function buildServer(): Promise<FastifyInstance> {
     bodyLimit: 10 * 1024 * 1024,
   });
 
-  app.addContentTypeParser(
-    "application/json",
-    { parseAs: "string" },
-    (request, body, done) => {
-      const raw = typeof body === "string" ? body : body.toString("utf8");
-      (request as FastifyRequest & { rawBody?: string }).rawBody = raw;
-      try {
-        done(null, JSON.parse(raw));
-      } catch (error) {
-        done(error as Error, undefined);
-      }
-    },
-  );
+  app.addContentTypeParser("application/json", { parseAs: "string" }, (request, body, done) => {
+    const raw = typeof body === "string" ? body : body.toString("utf8");
+    (request as FastifyRequest & { rawBody?: string }).rawBody = raw;
+    try {
+      done(null, JSON.parse(raw));
+    } catch (error) {
+      done(error as Error, undefined);
+    }
+  });
 
   await app.register(cors, { origin: true });
   await app.register(multipart, {
@@ -42,6 +39,7 @@ export async function buildServer(): Promise<FastifyInstance> {
 
   registerErrorHandler(app);
   await app.register(healthRoutes);
+  await app.register(authRoutes);
   await app.register(invoiceRoutes);
   await app.register(vendorRoutes);
   await app.register(paymentRoutes);

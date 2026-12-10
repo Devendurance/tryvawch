@@ -127,7 +127,9 @@ Restoring the amount returns `valid: true` again.
 ## Known limitations / frontend handoff
 
 - Demo auth is a workspace API key behind a server proxy and a signed demo cookie. Production needs Auth.js or passkeys.
-- The no-wallet approval path needs `VAWCH_DEMO_APPROVER_KEY` on the server. Without it, the approval button returns a clear 501 and the settled 2-of-2 payment remains the proof.
+- The no-wallet approval path uses both demo approver keys (`VAWCH_DEMO_APPROVER_KEY` and `VAWCH_DEMO_APPROVER_KEY_2`) on Vercel. The vault holds 2.00 tUSD8 and the pending 1.50 demo intent can execute. Without the keys, the approval button returns a clear 501.
+- Wallet mode uses an injected EVM wallet, a signed login message, and a workspace-scoped API token. The API adds the wallet as a vault approver and allows the vendor payee on-chain. Testnet trust model only.
+- First visit asks for a name, and the desk greets in the person's timezone. The judge demo and wallet workspaces are separate.
 - Live Xero/QuickBooks tenant requires an OAuth app and tenant authorization; CSV/audit exports and the adapter path are in place.
 - Full ERC-4337 bundler is not wired; the vault enforces scoped agent policy, caps, expiry, and 4-eyes directly.
 - Testnet only.
