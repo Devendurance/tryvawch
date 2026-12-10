@@ -228,3 +228,15 @@ export interface VerifyResult {
 export interface ApiErrorBody {
   error: { code: string; message: string; details: unknown; requestId: string };
 }
+
+export interface RegistryAgent {
+  registry: string;
+  agentId: string;
+  name: string;
+  symbol: string;
+  version: string;
+  owner: string;
+  wallet: string;
+  uri: string;
+  chainId: number;
+}

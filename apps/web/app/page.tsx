@@ -3,6 +3,7 @@ import { Brand } from "@/components/Brand";
 import { Sticker } from "@/components/Sticker";
 import { HeroBots } from "@/components/landing/HeroBots";
 import { ProblemSection } from "@/components/landing/ProblemSection";
+import { FailureSection } from "@/components/landing/FailureSection";
 import { ProofSection } from "@/components/landing/ProofSection";
 import { SiteFooter } from "@/components/landing/SiteFooter";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -14,6 +15,7 @@ export default function LandingPage() {
         <Brand />
         <div className="nav-links">
           <a href="#problem">The problem</a>
+          <a href="#failure">Failure cases</a>
           <a href="#proof">How it works</a>
           <Link href="/demo?next=/close">Proof</Link>
           <a href="https://github.com/Devendurance/tryvawch" target="_blank" rel="noreferrer">
@@ -136,6 +138,7 @@ export default function LandingPage() {
       </section>
 
       <ProblemSection />
+      <FailureSection />
       <ProofSection />
       <SiteFooter />
     </main>

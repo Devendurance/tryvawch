@@ -194,6 +194,13 @@ export default async function SettingsPage() {
               >
                 Open the explorer ↗
               </a>
+              <Link
+                href="/registry"
+                className="btn secondary sm"
+                style={{ width: "100%", marginTop: 8 }}
+              >
+                Read the ERC-8004 registry
+              </Link>
             </div>
 
             <div className="card" style={{ padding: "18px 20px" }}>

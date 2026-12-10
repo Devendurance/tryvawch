@@ -11,6 +11,7 @@ import type {
   Vendor,
   VerifyResult,
   Workspace,
+  RegistryAgent,
 } from "./types";
 import { getSession } from "./session";
 
@@ -82,6 +83,8 @@ export const api = {
   reconciliations: () => request<{ reconciliations: Reconciliation[] }>("/reconciliations"),
 
   vendors: () => request<{ vendors: Vendor[] }>("/vendors"),
+
+  registryAgent: (id: string) => request<RegistryAgent>(`/registry/agents/${id}`),
 
   closeLatest: () => request<{ close: ClosePeriod | null; leaves: CloseLeaf[] }>("/close/latest"),
   proof: (recordId: string) => request<{ leaf: ProofLeaf }>(`/proof/${recordId}`),

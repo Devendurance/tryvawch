@@ -75,6 +75,7 @@ The live app verifies a record locally and on-chain. The tamper test flips one b
 - Real extraction receipts, policy decisions, approvals, reconciliation and ledger rows.
 - Real Merkle root, anchor transaction, verification and tamper test.
 - Real agent runs with persisted, hashed steps and SSE.
+- Read-only integration with the shared ERC-8004 IdentityRegistry at `0xF45E7f39Caba1d2055f613970575a7e7069636Be`. `/registry` reads an agent's owner, payout wallet and URI on-chain.
 - The split workspace, the agent timeline, the Chaser loop and the approval pause all read real run state.
 - Eight hand-painted agent stickers and two sticker sets.
 - The landing tells the $120M fake vendor story and the 2026 $1B allegation with the real numbers from public reporting.
@@ -91,11 +92,20 @@ The rubric asks for edge handling, so the demo shows it, not just the happy path
 - **Tampered close.** The verifier recomputes the leaf and the root, sees the anchor mismatch, and fails closed. The UI tamper test shows it live.
 - **Wallet not an approver.** The vault rejects the signature with `NotApprover`; the UI waits for the approver transaction instead of pretending it is ready.
 
+## Reliability and security
+
+- Payment intents are idempotent on workspace plus policy version. Concurrent `full_loop` runs return the existing intent instead of creating a duplicate.
+- Each intent has a nonce and a one-hour expiry. The vault rejects replay and expired intents.
+- The worker retries failed jobs up to three times with backoff. The payment path waits for the receipt before it marks a payment confirmed.
+- The vault enforces the per-transaction cap, daily cap, payee allowlist, policy hash and 2-of-2 signatures. The agent has no execution tool.
+- The close is deterministic: canonical JSON SHA-256 leaves, sorted-pair keccak256 nodes, anchored root.
+- The threat model is in `docs/security.md`: assets, actors, trust boundaries, failure modes and mitigations.
+
 ## What is a stub or roadmap
 
 - Demo auth is a signed cookie behind a server proxy. Production needs Auth.js or passkeys.
 - Wallet mode is injected EVM only. WalletConnect is a follow-up; the no-wallet path covers mobile judges.
-- ERC-8004 shared registry registration is roadmap. The vendor identity hash is live: a SHA-256 of legal name, tax ID, and payout address, compared on every vendor check.
+- ERC-8004 shared registry registration and reputation are roadmap. The read path is live at `/registry`: owner, agent wallet and URI from the shared registry at `0xF45E…636Be`. The local vendor identity hash is live too: a SHA-256 of legal name, tax ID, and payout address, compared on every vendor check.
 - Image OCR is roadmap. PDF text, CSV, plain text and JSON invoices are supported.
 - No live Xero/QuickBooks tenant. CSV and audit exports plus the adapter path are in place.
 - No full ERC-4337 bundler. The vault enforces the agent policy, caps, expiry and 4-eyes directly.

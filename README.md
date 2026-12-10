@@ -14,6 +14,7 @@ Vawch reads invoices, finds what doesn't match, gets human approval, pays in tUS
 - Split workspace: **https://tryvawch.vercel.app/workspace**
 - Proof of Close: **https://tryvawch.vercel.app/close**
 - Sticker review: **https://tryvawch.vercel.app/stickers/preview.html**
+- Agent registry: **https://tryvawch.vercel.app/registry**
 - Brand system: **https://tryvawch.vercel.app/brand/guide.html**
 - Figma screens: **https://www.figma.com/design/HL1Hp5jrCTKRhIadkBWAzK**
 
@@ -41,6 +42,14 @@ The demo session is a signed httpOnly cookie. No wallet, faucet, or network swit
 - Verify: https://vawch-api.endyos.xyz/verify/cmxgjmfnj0006eafjww0h4vlx
 - Inbound email: `ap@vawch.endyos.xyz` → `INV-EMAIL-002` ingested at 0.97 confidence
 - Full evidence: [Backend completion report](docs/COMPLETION_REPORT.md)
+
+## Trust and reliability
+
+- Payment intents are idempotent on workspace plus policy version. Concurrent full-loop runs return the existing intent.
+- Each intent carries a nonce and a one-hour expiry. The vault rejects replay and expired intents.
+- The worker retries failed jobs, and the payment path waits for the receipt before it reports success.
+- The agent has no execution tool. The vault enforces caps, payee allowlist, policy hash and 2-of-2.
+- Threat model: [docs/security.md](docs/security.md).
 
 ## Why
 

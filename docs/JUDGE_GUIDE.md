@@ -88,6 +88,14 @@ The workspace chat is not read-only.
 
 The chat cannot approve or execute a payment. That stays on the approval page, with the 4-eyes signatures.
 
+## Optional: check an agent identity
+
+Open **Settings**, then **Read the ERC-8004 registry**, or go to `/registry`.
+
+Agent 1 is a real agent on the shared IdentityRegistry at `0xF45E…636Be`. Vawch reads the owner, the payout wallet and the registration URI directly from QDay Aevum. If the agent wallet matches a vendor payout in the workspace, the page says so.
+
+Why it matters: this is the portable agent identity layer. The local vendor hash checks the legal name, tax ID and payout address. The registry check adds the on-chain agent owner and wallet. Registration and reputation are roadmap; the read path is live.
+
 ## Optional: your own wallet workspace
 
 Open **Wallet** from the desk header or settings.

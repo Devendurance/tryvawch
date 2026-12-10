@@ -14,6 +14,7 @@ import { webhookRoutes } from "./routes/webhooks.js";
 import { notificationRoutes } from "./routes/notifications.js";
 import { authRoutes } from "./routes/auth.js";
 import { demoRoutes } from "./routes/demo.js";
+import { registryRoutes } from "./routes/registry.js";
 
 export async function buildServer(): Promise<FastifyInstance> {
   const app = Fastify({
@@ -46,6 +47,7 @@ export async function buildServer(): Promise<FastifyInstance> {
   await app.register(healthRoutes);
   await app.register(authRoutes);
   await app.register(demoRoutes);
+  await app.register(registryRoutes);
   await app.register(invoiceRoutes);
   await app.register(vendorRoutes);
   await app.register(paymentRoutes);

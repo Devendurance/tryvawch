@@ -13,6 +13,7 @@
 - The submission now has failure cases, a business model, distribution, and a mainnet path.
 - The competitive assessment is in `docs/COMPETITIVE_ASSESSMENT.md`. Estimated 84 now, 87 with a strong video. Likely top 3 in Native AI Assistants, top-10 overall dark horse, not a top-5 lock on originality.
 - The biggest draw-back is the missing demo video. The second is that the payment mechanism is a complete AP layer, not a new primitive. Lead with the Proof of Close and the reconciliation gap.
+- Shared ERC-8004 registry read is live at `/registry`. The landing now has a failure-cases section. The submission has a proof table, failure cases, reliability and security, business model, distribution and mainnet path.
 
 ## Done
 
