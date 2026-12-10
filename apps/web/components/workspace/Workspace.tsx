@@ -175,6 +175,21 @@ export function Workspace({
   }, [runId, refresh]);
 
   useEffect(() => {
+    if (!initialRunId || initialInvoiceId) return;
+    setMessages((current) =>
+      current.length === 1
+        ? [
+            ...current,
+            {
+              role: "system",
+              text: "Loaded the latest run. The crew is on the right.",
+            },
+          ]
+        : current,
+    );
+  }, [initialRunId, initialInvoiceId]);
+
+  useEffect(() => {
     messagesRef.current?.scrollTo({
       top: messagesRef.current.scrollHeight,
       behavior: "smooth",
@@ -292,6 +307,7 @@ export function Workspace({
   } | null;
   const intentId = output?.intentId;
   const runInvoiceId = (run?.input as { invoiceId?: string } | null)?.invoiceId;
+  const runInvoice = invoices.find((invoice) => invoice.id === runInvoiceId);
   const waiting = run?.status === "WAITING_FOR_APPROVAL" || output?.waitingForApproval === true;
   const autopilot = output?.executionMode === "AUTOPILOT";
   const scoutStep = stepFor(steps, "scout");
@@ -485,7 +501,7 @@ export function Workspace({
               <div className="workspace-pane-title">Mission Control</div>
               <div className="workspace-pane-sub">
                 {run
-                  ? `${run.task} · ${steps.length} steps · ${duration}`
+                  ? `${run.task}${runInvoice ? ` · ${runInvoice.invoiceNumber}` : ""} · ${steps.length} steps · ${duration}`
                   : "No run yet. Pick an invoice and run the crew."}
               </div>
             </div>
@@ -518,6 +534,7 @@ export function Workspace({
           ) : null}
 
           <div className="workspace-controls">
+            <span className="workspace-control-label">Run on</span>
             <select
               value={selectedInvoice}
               onChange={(event) => setSelectedInvoice(event.target.value)}

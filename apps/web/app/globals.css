@@ -2570,3 +2570,27 @@ html {
     transition: none;
   }
 }
+
+.workspace-control-label {
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  align-self: center;
+  white-space: nowrap;
+}
+@media (max-width: 900px) {
+  .demo-path-label {
+    display: none;
+  }
+  .demo-path {
+    gap: 2px;
+    padding: 9px 12px;
+  }
+  .demo-step {
+    padding: 4px 6px;
+  }
+  .demo-path-item {
+    gap: 3px;
+  }
+}
