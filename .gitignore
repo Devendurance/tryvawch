@@ -11,3 +11,6 @@ broadcast/
 *.log
 .DS_Store
 .pnpm-store/
+.vercel
+.env.local
+.env.*.local
