@@ -28,7 +28,7 @@ export default async function ApprovalsPage() {
       <header className="app-head">
         <div>
           <div className="meta muted">Approvals · 4-eyes</div>
-          <div className="app-title">Approve payments</div>
+          <h1 className="app-title">Approve payments</h1>
           <div className="soft" style={{ fontSize: 12, marginTop: 4 }}>
             {waiting.length} waiting · {settled.length} settled on Aevum
           </div>

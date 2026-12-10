@@ -93,7 +93,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ id: st
               flexWrap: "wrap",
             }}
           >
-            <div className="app-title">{invoice.invoiceNumber}</div>
+            <h1 className="app-title">{invoice.invoiceNumber}</h1>
             <StatusPill status={invoice.status} />
           </div>
           <div style={{ fontSize: 13, color: "var(--soft)", marginTop: 6 }}>

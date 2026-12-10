@@ -26,7 +26,7 @@ export default async function MissionControlPage() {
       <header className="app-head">
         <div>
           <div className="meta muted">Agent runs · ingest, reconcile, close</div>
-          <div className="app-title">Mission Control</div>
+          <h1 className="app-title">Mission Control</h1>
           <div className="soft" style={{ fontSize: 12, marginTop: 4 }}>
             {runs.length} run{runs.length === 1 ? "" : "s"} · every step is hashed
           </div>

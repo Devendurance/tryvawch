@@ -155,6 +155,7 @@ export default function LandingPage() {
       </section>
 
       <section className="steps" id="how-it-works">
+        <h2 className="sr-only">How it works</h2>
         <div className="step">
           <div className="no">01</div>
           <h3>Read</h3>

@@ -7,7 +7,7 @@ export default function NewInvoicePage() {
       <header className="app-head" style={{ paddingBottom: 16 }}>
         <div>
           <div className="meta muted">Inbox · new invoice</div>
-          <div className="app-title">Add an invoice</div>
+          <h1 className="app-title">Add an invoice</h1>
           <div className="soft" style={{ fontSize: 12, marginTop: 4 }}>
             Forward to ap@vawch.endyos.xyz, or add it here.
           </div>

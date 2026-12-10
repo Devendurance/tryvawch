@@ -86,7 +86,7 @@ export default async function DeskPage() {
       <header className="app-head">
         <div>
           <div className="meta muted">Accounts payable · December 2026</div>
-          <div className="app-title">Good evening, Endurance</div>
+          <h1 className="app-title">Good evening, Endurance</h1>
           <div className="soft" style={{ fontSize: 12, marginTop: 4 }}>
             {workspace} · autopilot on · Aevum 44005
           </div>

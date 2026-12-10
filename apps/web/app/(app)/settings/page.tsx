@@ -34,7 +34,7 @@ export default async function SettingsPage() {
       <header className="app-head">
         <div>
           <div className="meta muted">Workspace · demo</div>
-          <div className="app-title">Settings</div>
+          <h1 className="app-title">Settings</h1>
           <div className="soft" style={{ fontSize: 12, marginTop: 4 }}>
             {workspace?.name ?? "Vawch Demo"} · {workspace?.slug ?? "demo"}
           </div>

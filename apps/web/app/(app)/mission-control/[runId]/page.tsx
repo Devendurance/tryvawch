@@ -136,7 +136,7 @@ export default async function RunPage({ params }: { params: Promise<{ runId: str
               flexWrap: "wrap",
             }}
           >
-            <div className="app-title">Mission Control</div>
+            <h1 className="app-title">Mission Control</h1>
             <RunLive runId={run.id} initialStatus={run.status} />
           </div>
           <div style={{ fontSize: 12, color: "var(--muted)", marginTop: 6 }}>

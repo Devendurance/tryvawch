@@ -36,7 +36,7 @@ export default async function ApprovalPage({ params }: { params: Promise<{ inten
         <Link href="/approvals" className="icon-btn" aria-label="Back to approvals">
           <ChevronLeftIcon size={16} />
         </Link>
-        <div style={{ fontSize: 13, fontWeight: 500 }}>Approval</div>
+        <h1 style={{ fontSize: 13, fontWeight: 500, margin: 0 }}>Approval</h1>
         <div className="avatar" aria-hidden="true" />
       </header>
 

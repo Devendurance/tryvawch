@@ -99,6 +99,7 @@ export function InvoiceUploadForm() {
             ref={fileRef}
             type="file"
             accept=".pdf,.png,.jpg,.jpeg,.csv,.txt,text/plain,application/pdf,image/*"
+            aria-label="Invoice file"
             onChange={(event) => {
               const file = event.target.files?.[0];
               if (file) setFilename(file.name);
@@ -136,6 +137,7 @@ export function InvoiceUploadForm() {
           onChange={(event) => setText(event.target.value)}
           rows={10}
           placeholder="Paste the invoice text here…"
+          aria-label="Invoice text"
           style={{
             width: "100%",
             background: "var(--panel-2)",

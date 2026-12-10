@@ -32,7 +32,7 @@ export default async function VerifyPage({ params }: { params: Promise<{ recordI
               flexWrap: "wrap",
             }}
           >
-            <div className="app-title">Verify a record</div>
+            <h1 className="app-title">Verify a record</h1>
             <span className="pill sage">
               <span className="dot" />
               Anchored

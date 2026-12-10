@@ -6,5 +6,5 @@ export default async function FocusLayout({ children }: { children: ReactNode })
   const session = await getSession();
   if (!session) redirect("/demo");
 
-  return <div className="focus-shell">{children}</div>;
+  return <main className="focus-shell">{children}</main>;
 }

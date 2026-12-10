@@ -51,7 +51,7 @@ export default async function ClosePage() {
               flexWrap: "wrap",
             }}
           >
-            <div className="app-title">Proof of Close</div>
+            <h1 className="app-title">Proof of Close</h1>
             <span className="pill sage">
               <span className="dot" />
               Verified on-chain
