@@ -7,7 +7,7 @@ import { AgentsIcon, CheckIcon, InboxIcon, ProofIcon, SettingsIcon } from "./Ico
 const ITEMS = [
   { href: "/desk", label: "Desk", Icon: InboxIcon },
   { href: "/approvals", label: "Approve", Icon: CheckIcon },
-  { href: "/mission-control", label: "Agents", Icon: AgentsIcon },
+  { href: "/workspace", label: "Crew", Icon: AgentsIcon },
   { href: "/close", label: "Proof", Icon: ProofIcon },
   { href: "/settings", label: "Settings", Icon: SettingsIcon },
 ];

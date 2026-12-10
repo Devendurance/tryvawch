@@ -3,25 +3,25 @@
 import { useRef, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 
-const SAMPLE = `ACME CLOUD PTE LTD
-1 Raffles Place, Singapore
-Tax ID 202312345K
+const SAMPLE = `Northwind Hosting
+Northwind Hosting LLC
+88 Market Street, San Francisco
+Tax ID US-88-1234567
 
-INVOICE INV-DEMO-001
-Issued: 2026-12-09
+INVOICE INV-DEMO-2027
+Issued: 2026-12-10
 Due: 2026-12-31
-PO: PO-1042
 Currency: tUSD8
-Payout: 0x1111111111111111111111111111111111111111
+Payout: 0x2222222222222222222222222222222222222222
 
-Description: Compute
+Description: Managed hosting
 Quantity: 1
-Unit price: 1.00
-Amount: 1.00
+Unit price: 2.50
+Amount: 2.50
 
-Subtotal: 1.00
+Subtotal: 2.50
 Tax: 0.00
-Total: 1.00
+Total: 2.50
 `;
 
 export function InvoiceUploadForm() {
@@ -65,7 +65,7 @@ export function InvoiceUploadForm() {
       if (!response.ok || !data.invoice) {
         throw new Error(data.error?.message ?? "The invoice was not ingested.");
       }
-      router.push(`/invoices/${data.invoice.id}`);
+      router.push(`/workspace?invoiceId=${data.invoice.id}`);
       router.refresh();
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : "The invoice was not ingested.");
@@ -138,6 +138,7 @@ export function InvoiceUploadForm() {
           rows={10}
           placeholder="Paste the invoice text here…"
           aria-label="Invoice text"
+          className="invoice-textarea"
           style={{
             width: "100%",
             background: "var(--panel-2)",
@@ -145,7 +146,6 @@ export function InvoiceUploadForm() {
             borderRadius: 12,
             padding: "12px 14px",
             fontFamily: "var(--font-geist-mono), monospace",
-            fontSize: 11,
             lineHeight: "17px",
             color: "var(--ink)",
             resize: "vertical",

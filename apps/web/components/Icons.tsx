@@ -146,3 +146,20 @@ export function ShieldIcon(props: Props) {
     </svg>
   );
 }
+
+export function LockIcon(props: Props) {
+  return (
+    <svg {...base(props)}>
+      <rect x="5" y="10" width="14" height="10" rx="2" />
+      <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+    </svg>
+  );
+}
+
+export function StopIcon(props: Props) {
+  return (
+    <svg {...base(props)}>
+      <rect x="6" y="6" width="12" height="12" rx="2" />
+    </svg>
+  );
+}

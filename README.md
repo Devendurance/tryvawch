@@ -10,6 +10,7 @@ Vawch reads invoices, finds what doesn't match, gets human approval, pays in tUS
 
 - App: **https://tryvawch.vercel.app**
 - Start the judge path: **https://tryvawch.vercel.app/demo**
+- Split workspace: **https://tryvawch.vercel.app/workspace**
 - Proof of Close: **https://tryvawch.vercel.app/close**
 - Sticker review: **https://tryvawch.vercel.app/stickers/preview.html**
 - Figma screens: **https://www.figma.com/design/HL1Hp5jrCTKRhIadkBWAzK**
@@ -18,11 +19,12 @@ The demo session is a signed httpOnly cookie. No wallet, faucet, or network swit
 
 ## What the demo shows
 
-1. **Desk**: the live invoice inbox, review counts, the 35-leaf close, and the agent crew.
-2. **Invoice**: the document, the extraction receipt with model and hashes, policy checks, and the payment route.
-3. **Approval**: the settled 2-of-2 payment, both signatures, the transaction, and the explorer link.
-4. **Mission Control**: the agent graph, the hashed event log, the run output, and the chat.
-5. **Proof of Close**: the Merkle root, the anchored transaction, record verification, and a live tamper test that fails closed.
+1. **Landing**: the $120M fake vendor story, the proof desk, the eight-agent crew, and the interactive 3D bots.
+2. **Desk**: the demo path, the live invoice inbox, review counts, the 35-leaf close, and the agent crew.
+3. **Invoice**: the document, the extraction receipt with model and hashes, policy checks, and the payment route.
+4. **Workspace**: Ask Vawch on the left, the live agent graph on the right. Duplicates loop to the Chaser. Above the cap, the graph pauses at the locked approval node.
+5. **Approval**: the settled 2-of-2 payment, both signatures, the transaction, and the explorer link.
+6. **Proof of Close**: the Merkle root, the anchored transaction, record verification, and a live tamper test that fails closed.
 
 ## Live proof
 
@@ -41,12 +43,13 @@ An invoice is a claim, not proof. Vawch makes it proof: document → extraction 
 ## Stack
 
 - Node 24, pnpm, TypeScript
-- Next.js 16 App Router, React 19, custom CSS on Geist
+- Next.js 16 App Router, React 19, custom CSS on Geist and Georama
 - Fastify API + worker
 - Postgres (Neon) + Prisma
 - Foundry contracts on QDay Aevum testnet (chain 44005)
 - OpenAI-compatible LLM (DeepSeek by default) for extraction and chat
 - SSE for live agent orchestration
+- Three.js hero, Lenis smooth scroll, hand-painted SVG stickers
 - Playwright, Lighthouse, Vitest, Foundry
 
 ## Documentation

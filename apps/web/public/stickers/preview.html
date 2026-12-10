@@ -68,6 +68,9 @@
         gap: 18px;
         margin-top: 20px;
       }
+      .grid.agents {
+        grid-template-columns: repeat(4, 1fr);
+      }
       .cell {
         background: #fff;
         border: 1px solid var(--line);
@@ -180,8 +183,8 @@
 
       <section>
         <h2>Agent crew</h2>
-        <div class="sub">Clerk, Scout, Auditor, Treasurer, Closer, Orchestrator.</div>
-        <div class="grid">
+        <div class="sub">Clerk, Scout, Auditor, Treasurer, Reconciler, Closer, Chaser, Orchestrator.</div>
+        <div class="grid agents">
           <div class="cell">
             <img src="clerk.svg" alt="Clerk sticker" />
             <div class="name">clerk</div>
@@ -199,8 +202,16 @@
             <div class="name">treasurer</div>
           </div>
           <div class="cell">
+            <img src="reconciler.svg" alt="Reconciler sticker" />
+            <div class="name">reconciler</div>
+          </div>
+          <div class="cell">
             <img src="closer.svg" alt="Closer sticker" />
             <div class="name">closer</div>
+          </div>
+          <div class="cell">
+            <img src="chaser.svg" alt="Chaser sticker" />
+            <div class="name">chaser</div>
           </div>
           <div class="cell">
             <img src="orchestrator.svg" alt="Orchestrator sticker" />
@@ -212,10 +223,11 @@
             src="auditor.svg"
             alt=""
           />
-          <img src="treasurer.svg" alt="" /><img src="closer.svg" alt="" /><img
-            src="orchestrator.svg"
+          <img src="treasurer.svg" alt="" /><img src="reconciler.svg" alt="" /><img
+            src="closer.svg"
             alt=""
           />
+          <img src="chaser.svg" alt="" /><img src="orchestrator.svg" alt="" />
           <span>48px check</span>
         </div>
       </section>

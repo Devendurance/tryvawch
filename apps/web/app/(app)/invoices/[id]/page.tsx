@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Mascot } from "@/components/Mascot";
 import { StatusPill } from "@/components/StatusPill";
+import { Sticker } from "@/components/Sticker";
 import { StagePaymentButton } from "@/components/StagePaymentButton";
 import { api, ApiError } from "@/lib/api";
 import { amount, dateLabel, shortHash, timeLabel } from "@/lib/format";
@@ -43,12 +43,13 @@ export default async function InvoicePage({ params }: { params: Promise<{ id: st
   const receipt = invoice.extractionReceipts?.[0];
   const document = invoice.documents?.[0];
   const intent = invoice.paymentIntents?.[0];
+  const vendor = invoice.vendor;
   const lines = invoice.lines ?? [];
   const checks = [
     {
       label: "Vendor verified",
-      detail: invoice.vendor.status,
-      pass: invoice.vendor.status === "VERIFIED",
+      detail: vendor?.status ?? "Unmatched",
+      pass: vendor?.status === "VERIFIED",
     },
     {
       label: "PO match",
@@ -62,8 +63,8 @@ export default async function InvoicePage({ params }: { params: Promise<{ id: st
     },
     {
       label: "Payout address",
-      detail: shortHash(invoice.vendor.payoutAddress),
-      pass: true,
+      detail: vendor?.payoutAddress ? shortHash(vendor.payoutAddress) : "Missing",
+      pass: Boolean(vendor?.payoutAddress),
     },
   ];
 
@@ -97,8 +98,8 @@ export default async function InvoicePage({ params }: { params: Promise<{ id: st
             <StatusPill status={invoice.status} />
           </div>
           <div style={{ fontSize: 13, color: "var(--soft)", marginTop: 6 }}>
-            {invoice.vendor.name} · due {dateLabel(invoice.dueDate)} ·{" "}
-            {invoice.vendor.legalName ?? invoice.vendor.name}
+            {vendor?.name ?? "Unknown vendor"} · due {dateLabel(invoice.dueDate)} ·{" "}
+            {vendor?.legalName ?? vendor?.name ?? "Vendor not matched"}
           </div>
         </div>
         <div style={{ display: "flex", alignItems: "flex-end", gap: 26, flexWrap: "wrap" }}>
@@ -122,6 +123,9 @@ export default async function InvoicePage({ params }: { params: Promise<{ id: st
           <div style={{ display: "flex", gap: 8 }}>
             <Link href="/desk" className="btn secondary sm">
               Back
+            </Link>
+            <Link href={`/workspace?invoiceId=${invoice.id}`} className="btn secondary sm">
+              Run the crew
             </Link>
             {intent ? (
               <Link href={`/approvals/${intent.id}`} className="btn primary sm">
@@ -171,14 +175,16 @@ export default async function InvoicePage({ params }: { params: Promise<{ id: st
               >
                 <div>
                   <div style={{ fontSize: 20, fontWeight: 600, letterSpacing: "-0.03em" }}>
-                    {invoice.vendor.name}
+                    {vendor?.name ?? "Unknown vendor"}
                   </div>
                   <div style={{ fontSize: 10, color: "#6f6b64", marginTop: 3 }}>
-                    {invoice.vendor.legalName ?? invoice.vendor.name}
-                    {invoice.vendor.taxId ? ` · ${invoice.vendor.taxId}` : ""}
+                    {vendor?.legalName ?? vendor?.name ?? "Vendor not matched"}
+                    {vendor?.taxId ? ` · ${vendor.taxId}` : ""}
                   </div>
                   <div style={{ fontSize: 10, color: "#6f6b64" }}>
-                    Payout {shortHash(invoice.vendor.payoutAddress)}
+                    {vendor?.payoutAddress
+                      ? `Payout ${shortHash(vendor.payoutAddress)}`
+                      : "No payout address"}
                   </div>
                 </div>
                 <div style={{ textAlign: "right" }}>
@@ -265,7 +271,10 @@ export default async function InvoicePage({ params }: { params: Promise<{ id: st
                 </span>
               </div>
               <div style={{ marginTop: 8, fontSize: 9, color: "#8a857d" }}>
-                Pay to {shortHash(invoice.vendor.payoutAddress)} · Aevum 44005
+                {vendor?.payoutAddress
+                  ? `Pay to ${shortHash(vendor.payoutAddress)}`
+                  : "No payout address on file"}{" "}
+                · Aevum 44005
               </div>
             </div>
           </div>
@@ -428,9 +437,11 @@ export default async function InvoicePage({ params }: { params: Promise<{ id: st
                 color: "var(--honey)",
               }}
             >
-              {invoice.status === "NEEDS_REVIEW"
-                ? "This invoice needs a person before it can be staged."
-                : "Policy runs again when the payment is staged. Caps and approvals are evaluated on the live policy version."}
+              {!vendor
+                ? "No vendor matched this invoice. Add or verify the vendor before staging a payment."
+                : invoice.status === "NEEDS_REVIEW"
+                  ? "This invoice needs a person before it can be staged."
+                  : "Policy runs again when the payment is staged. Caps and approvals are evaluated on the live policy version."}
             </div>
           </div>
 
@@ -458,7 +469,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ id: st
               <>
                 <div style={{ display: "flex", flexDirection: "column", gap: 9 }}>
                   <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                    <Mascot color="honey" width={30} height={34} />
+                    <Sticker name="treasurer" size={32} />
                     <div style={{ flex: 1 }}>
                       <div style={{ fontSize: 12 }}>
                         {intent.executionMode === "AUTOPILOT" ? "Autopilot" : "4-eyes approval"}
@@ -513,7 +524,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ id: st
             ) : (
               <>
                 <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                  <Mascot color="honey" width={34} height={40} />
+                  <Sticker name="treasurer" size={36} />
                   <div style={{ flex: 1 }}>
                     <div style={{ fontSize: 12 }}>No intent yet</div>
                     <div style={{ fontSize: 10, color: "var(--muted)" }}>

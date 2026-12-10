@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Mascot } from "@/components/Mascot";
 import { Sticker } from "@/components/Sticker";
 import { StatusPill } from "@/components/StatusPill";
 import { api } from "@/lib/api";
@@ -33,7 +32,7 @@ export default async function MissionControlPage() {
         </div>
         <div className="app-actions">
           {latest ? (
-            <Link href={`/mission-control/${latest.id}`} className="btn primary sm">
+            <Link href={`/workspace?runId=${latest.id}`} className="btn primary sm">
               Open latest run
             </Link>
           ) : null}
@@ -61,7 +60,7 @@ export default async function MissionControlPage() {
                 return (
                   <Link
                     key={run.id}
-                    href={`/mission-control/${run.id}`}
+                    href={`/workspace?runId=${run.id}`}
                     style={{
                       display: "block",
                       padding: "14px 0",
@@ -103,7 +102,7 @@ export default async function MissionControlPage() {
           <div className="stack">
             <div className="card" style={{ padding: "18px 20px" }}>
               <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 10 }}>
-                <Mascot color="clay" width={34} height={40} />
+                <Sticker name="orchestrator" size={38} />
                 <div>
                   <div style={{ fontSize: 12, fontWeight: 600 }}>The crew</div>
                   <div style={{ fontSize: 10, color: "var(--muted)" }}>
@@ -150,7 +149,7 @@ export default async function MissionControlPage() {
                   <span className="v">{dateTimeLabel(latest.startedAt)}</span>
                 </div>
                 <Link
-                  href={`/mission-control/${latest.id}`}
+                  href={`/workspace?runId=${latest.id}`}
                   className="btn secondary sm"
                   style={{ width: "100%", marginTop: 12 }}
                 >

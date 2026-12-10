@@ -61,7 +61,7 @@ export interface Invoice {
   confidence: number | null;
   documentHash?: string;
   createdAt: string;
-  vendor: Vendor;
+  vendor: Vendor | null;
   lines?: InvoiceLine[];
   documents?: InvoiceDocument[];
   extractionReceipts?: ExtractionReceipt[];

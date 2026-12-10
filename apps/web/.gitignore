@@ -4,3 +4,6 @@ tsconfig.tsbuildinfo
 .env*.local
 test-results/
 playwright-report/
+.vercel/
+.vercel
+.env*

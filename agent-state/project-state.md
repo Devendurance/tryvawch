@@ -38,4 +38,9 @@
 - Tamper test recomputes the Merkle root with one flipped bit and compares against the anchor. Real computation, no database change.
 - Live at https://tryvawch.vercel.app. Verified against the live API at 1440 and 390. Typecheck and production build green. Playwright judge-path and mobile tests pass. Lighthouse accessibility 1.0 on the main routes.
 - Design source: `design/ui-canvas.html` and Figma `HL1Hp5jrCTKRhIadkBWAzK`.
-- Sticker sets live in `apps/web/public/stickers/`. Paper trail is wired into the landing and empty states. Agent crew is the alternate set. `preview.html` shows both.
+- Sticker sets live in `apps/web/public/stickers/`. Paper trail is wired into the landing and empty states. Eight agent stickers are used across the desk, invoice, approval, workspace, and landing.
+- Split workspace at `/workspace`: chat plus live agent graph, tool calls, latency, trace hashes, Chaser loop, approval pause, stop button.
+- Landing v2: problem bento with the $120M story, proof desk bento with six steps and eight agents, full-viewport cloud footer.
+- Three.js hero crew with walk, talk, fall and click interactions. SVG fallback for reduced motion and WebGL failure.
+- Georama display type, Lenis smooth scroll, theme-aware scrollbar, CTA invert hover, pixel-art cloud backdrop on the app and footer.
+- Accessibility 1.0 on the main routes in dark and light. Playwright 4 passed. API 30 passed.

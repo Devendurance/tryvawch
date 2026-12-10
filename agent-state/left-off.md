@@ -2,7 +2,7 @@
 
 ## Current task
 
-- Frontend is live at **https://tryvawch.vercel.app**, commit `015d406` plus docs.
+- Frontend is live at **https://tryvawch.vercel.app**. The v2 UX pass adds the split workspace, the landing story sections, the Three.js hero, the cloud backdrop, Georama, Lenis, the custom scrollbar and the eight agent stickers.
 - Design is locked in `design/ui-canvas.html` and Figma `HL1Hp5jrCTKRhIadkBWAzK`.
 - Sticker sets are done: paper trail wired in, agent crew alternate.
 - Lighthouse accessibility is 1.0 on landing, desk, close, mission control, and approval.
@@ -17,7 +17,7 @@
 - Resend inbound email and approval notifications live.
 - CSV and audit exports live.
 - Seven Figma screens captured from the design canvas.
-- Paper trail and agent crew sticker sets generated, previewed, and added to the landing and empty states.
+- Paper trail and eight-agent sticker sets generated, previewed, and added across the app.
 - Next.js app with landing, demo session, desk, invoice, upload, approvals, mission control, close, verify, and settings.
 - Server proxy, signed cookie, SSE, no-wallet path, real verify and tamper test.
 - Typecheck and production build green. Desktop and 390px smoke tests pass.
@@ -25,9 +25,12 @@
 
 ## Next
 
-1. Record the demo video from `docs/demo-frontend.md` (90-second cut in `docs/SUBMISSION.md`).
-2. Verify the submission package and repo are public and clean.
-3. Submit before 11 Dec 08:00 UTC.
+1. Deploy the v2 build to Vercel and verify the workspace, landing, and light theme.
+2. Record the demo video from `docs/demo-frontend.md` (90-second cut in `docs/SUBMISSION.md`).
+3. Clean the two test invoices with no vendor, or label them.
+4. Set the demo approver keys if a fresh no-wallet 2-of-2 is required.
+5. Verify the submission package and repo are public and clean.
+6. Submit before 11 Dec 08:00 UTC.
 
 ## Known issues
 

@@ -9,7 +9,7 @@ import { ThemeToggle } from "./ThemeToggle";
 const ITEMS = [
   { href: "/desk", label: "Desk", Icon: InboxIcon },
   { href: "/approvals", label: "Approve", Icon: CheckIcon },
-  { href: "/mission-control", label: "Agents", Icon: AgentsIcon },
+  { href: "/workspace", label: "Workspace", Icon: AgentsIcon },
   { href: "/close", label: "Proof", Icon: ProofIcon },
   { href: "/settings", label: "Settings", Icon: SettingsIcon },
 ];

@@ -60,7 +60,7 @@ Rules:
 
 ## 3. Typography
 
-Families: Geist for UI and display, Geist Mono for figures, hashes, and meta.
+Families: Geist for UI, Georama for display and the wordmark, Geist Mono for figures, hashes, and meta. The fallback stack is Geist, Georama, system-ui. Never Inter.
 
 | Role       | Weight | Size / line | Tracking          |
 | ---------- | ------ | ----------- | ----------------- |
@@ -191,7 +191,7 @@ Five items: Inbox, Approve, Agents, Proof, Settings.
 
 ## 12. Stickers
 
-Two sets, one hand-painted style from the `make-stickers` generator. No text, logos, borders, shadows, gradients, or backgrounds.
+Two sets, one hand-painted style from the `make-stickers` generator. No text, logos, borders, shadows, gradients, or backgrounds. Every agent has a sticker: Clerk, Scout, Auditor, Treasurer, Reconciler, Closer, Chaser, Orchestrator.
 
 Paper trail, wired into the UI:
 
@@ -202,13 +202,15 @@ Paper trail, wired into the UI:
 - Lockbox
 - Coin stack
 
-Agent crew, alternate set:
+Agent crew:
 
 - Clerk
 - Scout
 - Auditor
 - Treasurer
+- Reconciler
 - Closer
+- Chaser
 - Orchestrator
 
 Palette: warm clay. Cream and sand neutrals, apricot, honey, caramel, peach, rose, tomato, sage, ice, lavender, cocoa. One family per sticker plus one accent.
@@ -251,3 +253,17 @@ Rules that hold across screens:
 - Amounts use tabular figures and a smaller unit label.
 - The rail is 76px on desktop. The mobile dock is 28 radius with 48px targets.
 - Status color is semantic: sage ready or paid, honey review, clay blocked, blue reconciled.
+
+## 15. v2 interaction layer
+
+- Display type: Georama for the hero, app titles, section heads and footer wordmark. Geist stays the UI face. The fallback is Georama, never Inter.
+- Smooth scroll: Lenis, 1.05s, disabled under reduced motion. Internal app panes keep native scroll.
+- Scrollbar: transparent track, clay-to-honey thumb, colors come from the theme tokens.
+- CTAs: `btn invert` goes filled to outline, `btn invert-ghost` goes outline to filled. Both invert on dark and light.
+- Hero: a Three.js crew of five bots. They walk, talk to themselves, fall, get up, and jump when clicked. WebGL failure and reduced motion fall back to the SVG crew. The scene pauses off screen and when the tab is hidden.
+- Dashboard backdrop: `clouds-dark.png` and `clouds-light.png`, a generated pixel-art sky, under a ground gradient so the panels stay readable.
+- Landing: the problem section is a bento with the $120M fake vendor story, the 2026 $1B allegation, the missing proof and the fix. The proof desk is a bento with the six steps, the eight-agent crew, and a split workspace preview.
+- Footer: full viewport, cloud sky, a giant Georama wordmark, real links, status, theme toggle, and a final CTA.
+- Workspace: chat on the left, Mission Control on the right. Each agent card shows status, tool, latency and trace hash. A duplicate or block loops to the Chaser. The approval node is a locked card, and a banner surfaces the pause. The stop button cancels the run.
+- Demo path: a five-step bar on every app screen. Desk, Invoice, Approval, Crew, Proof. No wallet.
+- Motion level: level 2 on the landing, level 1 in the app. One easing, one reveal, no scroll hijacking.

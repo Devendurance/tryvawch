@@ -11,7 +11,9 @@ export type StickerName =
   | "scout"
   | "auditor"
   | "treasurer"
+  | "reconciler"
   | "closer"
+  | "chaser"
   | "orchestrator";
 
 export function Sticker({

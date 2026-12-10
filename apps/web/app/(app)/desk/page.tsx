@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Mascot } from "@/components/Mascot";
 import { Sticker } from "@/components/Sticker";
 import { StatusPill } from "@/components/StatusPill";
 import { PlusIcon, SearchIcon } from "@/components/Icons";
@@ -10,11 +9,11 @@ import type { AgentRun, Invoice, PaymentIntent, ProofLeaf } from "@/lib/types";
 export const dynamic = "force-dynamic";
 
 const AGENTS = [
-  { name: "Clerk", color: "cream", role: "reads the invoice" },
-  { name: "Scout", color: "sage", role: "verifies the vendor" },
-  { name: "Auditor", color: "blue", role: "checks policy" },
-  { name: "Treasurer", color: "honey", role: "stages the intent" },
-  { name: "Closer", color: "lav", role: "builds the close" },
+  { name: "Clerk", sticker: "clerk", role: "reads the invoice" },
+  { name: "Scout", sticker: "scout", role: "verifies the vendor" },
+  { name: "Auditor", sticker: "auditor", role: "checks policy" },
+  { name: "Treasurer", sticker: "treasurer", role: "stages the intent" },
+  { name: "Closer", sticker: "closer", role: "builds the close" },
 ] as const;
 
 function agentStatus(
@@ -201,7 +200,7 @@ export default async function DeskPage() {
                             {dateLabel(invoice.createdAt)}
                           </div>
                         </td>
-                        <td className="col-vendor">{invoice.vendor.name}</td>
+                        <td className="col-vendor">{invoice.vendor?.name ?? "Unknown vendor"}</td>
                         <td>
                           <StatusPill status={invoice.status} />
                         </td>
@@ -312,7 +311,7 @@ export default async function DeskPage() {
                       key={agent.name}
                       style={{ display: "flex", alignItems: "center", gap: 10 }}
                     >
-                      <Mascot color={agent.color} width={28} height={32} />
+                      <Sticker name={agent.sticker} size={30} />
                       <div style={{ flex: 1, minWidth: 0 }}>
                         <div style={{ fontSize: 12 }}>{agent.name}</div>
                         <div style={{ fontSize: 10, color: "var(--muted)" }}>{agent.role}</div>
@@ -328,11 +327,11 @@ export default async function DeskPage() {
                 })}
               </div>
               <Link
-                href={latestRun ? `/mission-control/${latestRun.id}` : "/mission-control"}
+                href="/workspace"
                 className="btn secondary sm"
                 style={{ width: "100%", marginTop: "auto" }}
               >
-                Open Mission Control
+                Open the workspace
               </Link>
             </div>
           </div>

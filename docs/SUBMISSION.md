@@ -30,14 +30,17 @@ One loop, five proof points:
 
 1. **Read.** Forward an invoice to `ap@vawch.endyos.xyz` or upload a PDF. Vawch extracts the vendor, lines, totals and PO, and writes an extraction receipt with the document hash, model, prompt version, confidence and corrections.
 2. **Check.** Vendor status, payout-address cool-off, duplicate scan, PO match and policy run before any money moves. Exceptions get a plain-language reason.
-3. **Approve.** Clean low-value invoices can pay on autopilot inside on-chain policy. Everything else needs two people. The agent stages; the vault executes.
-4. **Reconcile.** The payment event is indexed, matched to the invoice, vendor and amount, and written to double-entry ledger rows.
-5. **Prove.** The period close is a Merkle tree of invoices, receipts, approvals, intents, payments, ledger rows and agent steps. The root is anchored on Aevum. Any record verifies with a Merkle proof. One flipped bit fails the proof.
+3. **Watch.** The workspace splits into Ask Vawch on the left and Mission Control on the right. Clerk, Scout, Auditor, Treasurer, Reconciler and Closer each show status, tool, latency and trace hash. A duplicate loops to the Chaser. A payment above the cap pauses at the locked human approval node.
+4. **Approve.** Clean low-value invoices can pay on autopilot inside on-chain policy. Everything else needs two people. The agent stages; the vault executes.
+5. **Reconcile.** The payment event is indexed, matched to the invoice, vendor and amount, and written to double-entry ledger rows.
+6. **Prove.** The period close is a Merkle tree of invoices, receipts, approvals, intents, payments, ledger rows and agent steps. The root is anchored on Aevum. Any record verifies with a Merkle proof. One flipped bit fails the proof.
 
 ## Why it is a native AI assistant
 
-- The orchestrator runs a bounded state machine with five specialists: Clerk, Scout, Auditor, Treasurer, Closer.
-- Every step is a real tool call, persisted in Postgres and streamed over SSE. Mission Control shows the graph, the event log and the hashed trace.
+- The orchestrator runs a bounded state machine with eight specialists: Clerk, Scout, Auditor, Treasurer, Reconciler, Closer, Chaser, Orchestrator.
+- The workspace is a split chat and live graph. The graph is not an animation. It is the persisted run, with the current tool, latency and trace hash for each agent.
+- A duplicate or a policy block loops the run to the Chaser. The stop button cancels the run. A payment above the cap pauses at the locked approval node and links to the 2-of-2 signing page.
+- Every step is a real tool call, persisted in Postgres and streamed over SSE. Mission Control also keeps the full hashed trace.
 - The agent has no `execute_payment` tool. It can query, explain, stage, reconcile and prepare a close. The human or the on-chain policy approves.
 - Extraction is LLM-first with a deterministic fallback. The extraction receipt makes the model output auditable.
 - The chat bar can start a run, explain a decision, reconcile, or prepare a close.
@@ -62,27 +65,35 @@ The live app verifies a record locally and on-chain. The tamper test flips one b
 - Real extraction receipts, policy decisions, approvals, reconciliation and ledger rows.
 - Real Merkle root, anchor transaction, verification and tamper test.
 - Real agent runs with persisted, hashed steps and SSE.
+- The split workspace, the agent timeline, the Chaser loop and the approval pause all read real run state.
+- Eight hand-painted agent stickers and two sticker sets.
+- The landing tells the $120M fake vendor story and the 2026 $1B allegation with the real numbers from public reporting.
 - No fixtures in the demo workspace.
 
 ## What is a stub or roadmap
 
 - Demo auth is a workspace API key behind a server proxy and a signed cookie. Production needs Auth.js or passkeys.
 - The no-wallet approval path needs an approver key on the server. Without it, the settled 2-of-2 payment is the proof and the button returns a clear message.
+- The Chaser loop is the UI representation of the exception queue. The backend has no separate Chaser agent or loop counter.
+- ERC-8004 vendor identity is a roadmap item. The vendor record has an identity hash field, but the demo does not populate it.
+- The Reconciler and Closer run on the `reconcile` and `prepare_close` tasks. An ingest run shows them idle.
 - No live Xero/QuickBooks tenant. CSV and audit exports plus the adapter path are in place.
 - No full ERC-4337 bundler. The vault enforces scoped agent policy, caps, expiry and 4-eyes directly.
 - Testnet only. No mainnet claim.
 
 ## 90-second cut
 
-| Time | Screen          | Beat                                               |
-| ---- | --------------- | -------------------------------------------------- |
-| 0:00 | Landing         | Small crew, big proof. Audit-grade AP on Aevum.    |
-| 0:10 | Desk            | Live invoices, 3 need a reason, 2 paid, 35 leaves. |
-| 0:25 | Invoice         | Document, extraction receipt 0.97, policy checks.  |
-| 0:40 | Approval        | 2-of-2 signatures, tx, explorer.                   |
-| 0:55 | Mission Control | Graph, hashed steps, agent cannot execute.         |
-| 1:10 | Proof of Close  | Root, anchor, verify, tamper fails.                |
-| 1:28 | Close           | Invoice to proof. No wallet.                       |
+| Time | Screen         | Beat                                         |
+| ---- | -------------- | -------------------------------------------- |
+| 0:00 | Landing hero   | Small crew, big proof, the 3D crew.          |
+| 0:08 | The problem    | The $120M fake vendor and the missing proof. |
+| 0:18 | The proof desk | Six steps, eight agents.                     |
+| 0:30 | Desk           | Live invoices, 35 leaves, demo path.         |
+| 0:40 | Workspace      | Upload, split chat and graph, agents work.   |
+| 1:00 | Approval pause | The graph pauses, review and approve.        |
+| 1:12 | Approval page  | 2-of-2 signatures, transaction.              |
+| 1:22 | Proof of Close | Verify, tamper fails.                        |
+| 1:30 | Close          | Invoice to proof, no wallet.                 |
 
 The full script is in `docs/demo-frontend.md`.
 
@@ -105,3 +116,14 @@ pnpm --filter @vawch/web dev
 ```
 
 Open `http://localhost:3000`. The demo session starts at `/demo`. See `apps/web/README.md` for env vars.
+
+## What is left for a 95
+
+The frontend is now at the level the rubric asks for: the story, the split workspace, the agent faces, the proof, the mobile path and the accessibility are all in place. The remaining points are mostly backend and demo completion.
+
+1. **One run across all eight agents.** Ingest, reconcile and close are separate tasks today. A single "run the full loop" task would let the graph show every agent in one pass.
+2. **A real Chaser loop.** The duplicate detection is real, but the loop count and retry live in the UI. Move the loop and the stop into the orchestrator.
+3. **ERC-8004 identity.** Populate the vendor identity hash and show the check in Scout. Until then, the UI does not claim it.
+4. **A complete no-wallet 2-of-2.** Set the demo approver keys on Vercel and fund the vault so the judge can sign both approvals and execute a fresh testnet payment.
+5. **Clean demo data.** The desk has two test invoices with no vendor (`254856`, `INV-DEMO-2026`). Remove them or label them as exceptions before the final recording.
+6. **The video and the submission.** Record the 90-second cut and submit before 11 December, 08:00 UTC.

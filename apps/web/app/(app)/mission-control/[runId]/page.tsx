@@ -2,8 +2,8 @@ import type { CSSProperties } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChatBox } from "@/components/ChatBox";
-import { Mascot } from "@/components/Mascot";
 import { RunLive } from "@/components/RunLive";
+import { Sticker, type StickerName } from "@/components/Sticker";
 import { StatusPill } from "@/components/StatusPill";
 import { api, ApiError } from "@/lib/api";
 import { dateTimeLabel, shortHash } from "@/lib/format";
@@ -15,6 +15,7 @@ type NodeDef = {
   key: string;
   name: string;
   color: "clay" | "cream" | "sage" | "blue" | "honey" | "lav";
+  sticker: StickerName;
   role: string;
   top: number;
   width: number;
@@ -29,6 +30,7 @@ const NODES: NodeDef[] = [
     key: "orchestrator",
     name: "Orchestrator",
     color: "clay",
+    sticker: "orchestrator",
     role: "run.started",
     top: 44,
     left: "50%",
@@ -39,6 +41,7 @@ const NODES: NodeDef[] = [
     key: "clerk",
     name: "Clerk",
     color: "cream",
+    sticker: "clerk",
     role: "read the invoice",
     top: 232,
     left: 44,
@@ -48,6 +51,7 @@ const NODES: NodeDef[] = [
     key: "scout",
     name: "Scout",
     color: "sage",
+    sticker: "scout",
     role: "verify vendor",
     top: 232,
     left: "50%",
@@ -58,6 +62,7 @@ const NODES: NodeDef[] = [
     key: "auditor",
     name: "Auditor",
     color: "blue",
+    sticker: "auditor",
     role: "check policy",
     top: 232,
     right: 44,
@@ -67,6 +72,7 @@ const NODES: NodeDef[] = [
     key: "treasurer",
     name: "Treasurer",
     color: "honey",
+    sticker: "treasurer",
     role: "stage intent",
     top: 376,
     left: "50%",
@@ -77,6 +83,7 @@ const NODES: NodeDef[] = [
     key: "closer",
     name: "Closer",
     color: "lav",
+    sticker: "closer",
     role: "idle · close period only",
     top: 560,
     left: "50%",
@@ -195,7 +202,7 @@ export default async function RunPage({ params }: { params: Promise<{ runId: str
             return (
               <div className="graph-node" style={style} key={node.key}>
                 <div className="head">
-                  <Mascot color={node.color} width={34} height={node.key === "closer" ? 34 : 40} />
+                  <Sticker name={node.sticker} size={40} />
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div className="name">{node.name}</div>
                     <div className="role">{node.role}</div>

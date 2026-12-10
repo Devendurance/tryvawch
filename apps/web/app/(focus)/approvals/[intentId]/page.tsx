@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ApproveButton, RejectButton } from "@/components/ApprovalActions";
-import { Mascot } from "@/components/Mascot";
 import { StatusPill } from "@/components/StatusPill";
+import { Sticker } from "@/components/Sticker";
 import { ChevronLeftIcon } from "@/components/Icons";
 import { api, ApiError } from "@/lib/api";
 import { amount, dateLabel, shortHash, timeLabel } from "@/lib/format";
@@ -192,7 +192,7 @@ export default async function ApprovalPage({ params }: { params: Promise<{ inten
         <aside className="approval-side">
           <div className="card" style={{ padding: "16px 18px" }}>
             <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-              <Mascot color="honey" width={34} height={40} />
+              <Sticker name="treasurer" size={36} />
               <div style={{ flex: 1 }}>
                 <div style={{ fontSize: 12, fontWeight: 600 }}>Payment route</div>
                 <div style={{ fontSize: 10, color: "var(--muted)" }}>
@@ -267,15 +267,7 @@ export default async function ApprovalPage({ params }: { params: Promise<{ inten
                 ? "This payment is settled and reconciled. The signature and transaction are part of the close proof."
                 : "Approving signs the EIP-712 intent with the demo approver key. Execution is a separate step and needs the required signatures."}
             </div>
-            {!settled ? (
-              <div
-                className="approve-actions"
-                style={{ padding: "14px 0 0", borderTop: 0, background: "transparent" }}
-              >
-                <RejectButton intentId={intent.id} />
-                <ApproveButton intentId={intent.id} />
-              </div>
-            ) : (
+            {settled ? (
               <Link
                 href="/close"
                 className="btn secondary sm"
@@ -283,10 +275,17 @@ export default async function ApprovalPage({ params }: { params: Promise<{ inten
               >
                 See the close proof
               </Link>
-            )}
+            ) : null}
           </div>
         </aside>
       </div>
+
+      {!settled ? (
+        <div className="approve-footer">
+          <RejectButton intentId={intent.id} />
+          <ApproveButton intentId={intent.id} />
+        </div>
+      ) : null}
     </div>
   );
 }
