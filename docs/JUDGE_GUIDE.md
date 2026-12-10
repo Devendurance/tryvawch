@@ -1,0 +1,127 @@
+# Judge guide
+
+Demo link: **https://tryvawch.vercel.app/demo**
+
+Core path: about 5 minutes. No wallet, faucet, or network switch is required.
+
+Vawch is audit-grade accounts payable for stablecoin treasuries. It reads an invoice, checks it against policy, pauses for human approval, pays tUSD8 on QDay Aevum, reconciles the payment, and anchors a Proof of Close that anyone can verify.
+
+## 1. Start with your name
+
+Open the demo link. If this is your first visit, enter your name. That is the only thing the demo asks for. The desk will greet you in your timezone.
+
+Why it matters: the session is personal but wallet-free. You are about to use the same product loop a finance team would use, without installing anything.
+
+## 2. Read the desk
+
+You land on the desk. Look at four things:
+
+- The greeting and the workspace name.
+- The stat row: awaiting review, scheduled, paid this month, proof leaves.
+- The invoice inbox. `INV-DEMO-2028` is the invoice to follow.
+- The Proof of Close card and the eight-agent crew.
+
+Why it matters: the desk is the AP inbox. The stat row is the month. The proof card is the close. The crew shows which agents have worked and which are waiting.
+
+## 3. Open the invoice
+
+Click `INV-DEMO-2028`.
+
+Look at:
+
+- The document itself, including the vendor, invoice number, PO, and total.
+- The extraction receipt: model, prompt version, document hash, response hash, confidence, corrections.
+- The policy checks: vendor verified, PO match, extraction confidence, payout address, duplicate scan.
+- The payment route: a 2-of-2 EIP-712 intent, already staged.
+
+Why it matters: the document is the claim. The extraction receipt is the proof that Vawch read the document and what it read. The policy checks are the controls. The payment route is the authorization object, not a payment yet.
+
+## 4. Run the crew
+
+Open **Workspace** from the left rail or the demo path.
+
+Select `INV-DEMO-2028` under “Run on” and click **Run the crew**.
+
+Watch the graph:
+
+- Orchestrator starts the bounded sequence.
+- Clerk extracts the invoice and keeps the receipt.
+- Scout checks the vendor identity, address history, and duplicates.
+- Auditor matches the PO and applies policy.
+- Treasurer prepares the EIP-712 intent.
+- Reconciler and Closer wait for the payment.
+- The graph pauses at the human approval node.
+
+Why it matters: the AI can read, explain, and stage. It cannot execute a payment. The pause is the control that makes the rest auditable.
+
+## 5. Approve the payment
+
+In the paused graph, click **Review and approve**.
+
+Read the amount, payee, policy, route, evidence, and signatures. Then click **Approve payment**.
+
+The demo uses two configured approver keys to sign the EIP-712 intent, then the relayer executes the 2-of-2 on Aevum. Wait for the transaction. The page will show the signatures, the transaction hash, the block, and the explorer link.
+
+Why it matters: this is the 4-eyes moment. Two independent approvals are required. The transaction is real testnet tUSD8. The vault pays the vendor. The AI never holds or sends the funds.
+
+This demo approval is one-shot. After it executes, the page shows “Payment complete” and the transaction remains as proof. The vault has enough tUSD8 for the first execution. If the demo is refilled, the same flow can be staged again.
+
+## 6. Verify the close
+
+Open **Proof** from the left rail or the demo path.
+
+You will see the December close: 35 leaves, the Merkle root, the registry, the metadata hash, and the anchor transaction.
+
+Click **Verify record**. Vawch recomputes the leaf, folds the sibling hashes into the root, and checks the root locally and on-chain.
+
+Click **Tamper test**. Vawch flips one leaf hash, recomputes the root, and shows that it no longer matches the anchor. Restore the leaf and the proof is valid again.
+
+Why it matters: the close is a cryptographic commitment to the whole period. A changed invoice, approval, payment, or ledger row changes the root. The proof fails closed.
+
+## Optional: your own wallet workspace
+
+Open **Wallet** from the desk header or settings.
+
+Click **Connect wallet**. The demo supports injected EVM wallets such as MetaMask, Rabby, or Coinbase Wallet. Sign the login message. You can add QDay Aevum testnet when the wallet asks.
+
+You now have a separate workspace keyed to your wallet address. The judge demo data is not shared. Add a vendor, upload an invoice, run the crew, and sign the approval with your wallet.
+
+Important: the connected wallet is an approver, not the payer. The vault holds the tUSD8 and pays the vendor. Your wallet signs the EIP-712 approval. The relayer submits the transaction. Your wallet does not need tUSD8 or gas for this flow.
+
+On mobile Safari, use a wallet browser or wait for the WalletConnect follow-up. Injected wallets need a browser that exposes `window.ethereum`.
+
+## What is real and what is demo
+
+Real:
+
+- QDay Aevum testnet, chain 44005.
+- tUSD8 balances and transfers.
+- The 2-of-2 signatures and the payment transaction.
+- The Merkle root, the anchor transaction, and the verification.
+
+Demo:
+
+- The shared example invoices and the 35-leaf close.
+- The `INV-DEMO-2028` intent at 1.50 tUSD8.
+- The vendor payout `0x2222…2222`, which is a demo address.
+- The one-shot approval, unless the vault is refilled.
+
+No mainnet funds. No customer funds. No fake transactions.
+
+## Troubleshooting
+
+- “Demo signing is not configured”: the server approver keys are missing. This is fixed on the live deployment.
+- “The vault holds less than this payment needs”: the demo vault is out of tUSD8. Send tUSD8 to the vault address in `docs/FUNDING.md`.
+- “The vendor payee is still being allowed”: the payee allowlist transaction is confirming. Wait a minute and retry.
+- “The vault approver transaction is still confirming”: the wallet approver transaction is confirming. Wait a minute and retry.
+- Wallet not found: the browser does not expose an injected wallet. Use MetaMask, Rabby, or Coinbase Wallet, or use the wallet-free demo.
+
+## Exact links
+
+- Demo entry: `https://tryvawch.vercel.app/demo`
+- Desk: `https://tryvawch.vercel.app/desk`
+- Invoice: `https://tryvawch.vercel.app/invoices/cmxhi7xxy00buea4ya50ocp45`
+- Approval: `https://tryvawch.vercel.app/approvals/cmxhi8hgv00c1ea4yomtogvno`
+- Workspace: `https://tryvawch.vercel.app/workspace`
+- Proof of Close: `https://tryvawch.vercel.app/close`
+- Wallet: `https://tryvawch.vercel.app/wallet`

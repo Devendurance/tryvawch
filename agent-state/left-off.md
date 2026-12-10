@@ -9,7 +9,8 @@
 - Demo state: 2.00 tUSD8 in the vault, `INV-DEMO-2028` at 1.50 pending with 0 approvals, latest waiting run `cmxhkfuy1000reafi5fvai7yl`.
 - A real wallet-signed 2-of-2 test settled at `0x5497a8c60bb33907a23a637a050c19e3e1e1d4247fd134b479e60776c1c7ea3d`.
 - Final commits `25feafc` and `4be36b0`. CI green on api and contracts.
-- Next: record the demo video and finish the submission.
+- Judge guide is in `docs/JUDGE_GUIDE.md`. Funding addresses are in `docs/FUNDING.md`.
+- Next: optionally publish the guide at `/judge`, fund the vault, record the demo video, and finish the submission.
 
 ## Done
 

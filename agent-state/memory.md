@@ -50,3 +50,8 @@
 - Wallet workspaces are separate by `Workspace.walletAddress`. The API `authenticate` accepts either the demo API key or a wallet token.
 - The web API client (`lib/api.ts`) reads the session on every call. Never use the demo API key in a wallet workspace.
 - The demo 2-of-2 needs both `VAWCH_DEMO_APPROVER_KEY` and `VAWCH_DEMO_APPROVER_KEY_2` on Vercel. The vault needs the payee in `allowedPayees` and the policy hash to match.
+- A connected wallet is an approver, not the payer. The vault holds the tUSD8 and pays the vendor. The relayer submits the transaction. The wallet signs the EIP-712 intent and needs no tUSD8 or gas.
+- Funding: send tUSD8 to the vault `0xCE3E9A05aD5344a961198e9878E2EfBaD17ec4AC`, tQDAY to the relayer `0x9Dc2405EEeeF9C0d7dF44C44171F7F5571bAB7e5` or the deployer `0x63Ba2757bBe1849C7042912A2b1A038E5C064F32`. See `docs/FUNDING.md`.
+- There is no official tUSD8 swap on Aevum testnet. QDay Swap is mainnet. The official testnet faucet is `https://faucet.qday.info/en`; the on-chain faucet was paused on 10 December 2026.
+- Chat can list invoices, explain one, stage a payment intent, reconcile, and prepare a close. It cannot upload an invoice, add a receipt, approve, or execute. Those stay on the desk and approval pages.
+- Judge guide: `docs/JUDGE_GUIDE.md`. Demo link: `https://tryvawch.vercel.app/demo`.
