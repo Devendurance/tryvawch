@@ -7,7 +7,8 @@
 - Web: invoice 404 handling, workspace scroll and button fixes, full-loop wiring, complete workspace E2E.
 - Brand: mark, app icon, favicon, wordmark, lockup, construction, OG, hero, guide, stickers, clouds. Wired into the app.
 - Local verification: API 30 passed, Playwright 6 passed, typecheck and production build green.
-- Next: commit and push, deploy to Vercel, verify the live build.
+- Deployed to Vercel. Live checks: friendly 404 on a missing invoice, workspace `full_loop` on INV-DEMO-2026 returns 9 steps, Review status, Chaser loop. Live run `cmxgxe8b7006rea4yh7uhsh8m`. Approval run `cmxgx7chn0061ea4y8a1r1fdh` waits with Reconciler and Closer.
+- Next: record the demo video and finish the submission package.
 
 ## Done
 
@@ -27,13 +28,11 @@
 
 ## Next
 
-1. Commit and push the backend, web, and brand work.
-2. Deploy to Vercel and verify the live invoice 404, workspace full loop, Chaser, and favicon.
-3. Record the demo video from `docs/demo-frontend.md` (90-second cut in `docs/SUBMISSION.md`).
-4. Clean the two test invoices with no vendor, or label them.
-5. Set the demo approver keys if a fresh no-wallet 2-of-2 is required.
-6. Verify the submission package and repo are public and clean.
-7. Submit before 11 Dec 08:00 UTC.
+1. Record the demo video from `docs/demo-frontend.md` (90-second cut in `docs/SUBMISSION.md`).
+2. Clean the two test invoices with no vendor, or label them.
+3. Set the demo approver keys if a fresh no-wallet 2-of-2 is required.
+4. Verify the submission package and repo are public and clean.
+5. Submit before 11 Dec 08:00 UTC.
 
 ## Known issues
 
