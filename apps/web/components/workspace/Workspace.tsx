@@ -216,6 +216,18 @@ export function Workspace({
         throw new Error(data.error?.message ?? "The run could not start.");
       }
       setRunId(data.runId);
+      setRun({
+        id: data.runId,
+        task,
+        status: "QUEUED",
+        input: invoiceId ? { invoiceId } : {},
+        output: null,
+        error: null,
+        startedAt: null,
+        finishedAt: null,
+        createdAt: new Date().toISOString(),
+        steps: [],
+      });
       setTab("agents");
       setMessages((current) => [
         ...current,

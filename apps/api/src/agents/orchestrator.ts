@@ -1,11 +1,6 @@
 import { prisma } from "@vawch/db";
 import { emit, resetStepCounter } from "./steps.js";
-import {
-  closePeriod,
-  createIntentForInvoice,
-  explainInvoice,
-  reconcile,
-} from "./tools.js";
+import { closePeriod, createIntentForInvoice, explainInvoice, reconcile } from "./tools.js";
 
 export async function createRun(input: {
   workspaceId: string;
@@ -24,7 +19,7 @@ export async function createRun(input: {
 
 export async function runTask(runId: string): Promise<void> {
   const run = await prisma.agentRun.findUnique({ where: { id: runId } });
-  if (!run) return;
+  if (!run || run.status === "CANCELLED") return;
 
   resetStepCounter(runId);
   await prisma.agentRun.update({
@@ -69,6 +64,12 @@ export async function runTask(runId: string): Promise<void> {
       : waitingForApproval
         ? "WAITING_FOR_APPROVAL"
         : "COMPLETED";
+    if (
+      (await prisma.agentRun.findUnique({ where: { id: runId }, select: { status: true } }))
+        ?.status === "CANCELLED"
+    ) {
+      return;
+    }
     await prisma.agentRun.update({
       where: { id: runId },
       data: {
@@ -89,6 +90,12 @@ export async function runTask(runId: string): Promise<void> {
     });
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
+    if (
+      (await prisma.agentRun.findUnique({ where: { id: runId }, select: { status: true } }))
+        ?.status === "CANCELLED"
+    ) {
+      return;
+    }
     await prisma.agentRun.update({
       where: { id: runId },
       data: { status: "FAILED", error: message, finishedAt: new Date() },
@@ -103,7 +110,12 @@ export async function runTask(runId: string): Promise<void> {
 }
 
 async function runIngest(runId: string, workspaceId: string, invoiceId: string) {
-  await emit({ runId, agent: "clerk", type: "agent.spawned", payload: { task: "read the invoice" } });
+  await emit({
+    runId,
+    agent: "clerk",
+    type: "agent.spawned",
+    payload: { task: "read the invoice" },
+  });
   const invoice = await prisma.invoice.findFirst({
     where: { id: invoiceId, workspaceId },
     include: { vendor: true, lines: true, extractionReceipts: { take: 1 } },
@@ -123,7 +135,12 @@ async function runIngest(runId: string, workspaceId: string, invoiceId: string) 
     },
   });
 
-  await emit({ runId, agent: "scout", type: "agent.spawned", payload: { task: "verify vendor and duplicate" } });
+  await emit({
+    runId,
+    agent: "scout",
+    type: "agent.spawned",
+    payload: { task: "verify vendor and duplicate" },
+  });
   const payability = invoice.vendorId
     ? await import("../services/vendors.js").then((module) =>
         module.getVendorPayability(workspaceId, invoice.vendorId as string),
@@ -148,7 +165,12 @@ async function runIngest(runId: string, workspaceId: string, invoiceId: string) 
     payload: { payability, duplicate },
   });
 
-  await emit({ runId, agent: "auditor", type: "agent.spawned", payload: { task: "match and apply policy" } });
+  await emit({
+    runId,
+    agent: "auditor",
+    type: "agent.spawned",
+    payload: { task: "match and apply policy" },
+  });
   const policy = await import("../services/policy.js").then((module) =>
     module.evaluatePolicy({
       workspaceId,
@@ -194,7 +216,12 @@ async function runIngest(runId: string, workspaceId: string, invoiceId: string) 
     };
   }
 
-  await emit({ runId, agent: "treasurer", type: "agent.spawned", payload: { task: "prepare payment" } });
+  await emit({
+    runId,
+    agent: "treasurer",
+    type: "agent.spawned",
+    payload: { task: "prepare payment" },
+  });
   const { intent } = await createIntentForInvoice(workspaceId, invoice.id);
   await emit({
     runId,
@@ -217,7 +244,12 @@ async function runIngest(runId: string, workspaceId: string, invoiceId: string) 
 }
 
 async function runExplain(runId: string, workspaceId: string, invoiceId: string) {
-  await emit({ runId, agent: "auditor", type: "agent.spawned", payload: { task: "explain exception" } });
+  await emit({
+    runId,
+    agent: "auditor",
+    type: "agent.spawned",
+    payload: { task: "explain exception" },
+  });
   const explanation = await explainInvoice(workspaceId, invoiceId);
   await emit({
     runId,
@@ -239,9 +271,7 @@ async function runExplain(runId: string, workspaceId: string, invoiceId: string)
       toolName: "route_exception",
       payload: {
         loop: 1,
-        reason:
-          explanation.duplicate.reason ??
-          explanation.policy.reasons.join(" "),
+        reason: explanation.duplicate.reason ?? explanation.policy.reasons.join(" "),
         status: "waiting_for_person",
         existingInvoiceId: explanation.duplicate.existingInvoiceId ?? null,
       },
@@ -256,7 +286,12 @@ async function runExplain(runId: string, workspaceId: string, invoiceId: string)
 }
 
 async function runReconcile(runId: string, workspaceId: string) {
-  await emit({ runId, agent: "reconciler", type: "agent.spawned", payload: { task: "match payments" } });
+  await emit({
+    runId,
+    agent: "reconciler",
+    type: "agent.spawned",
+    payload: { task: "match payments" },
+  });
   const result = await reconcile(workspaceId);
   await emit({
     runId,
@@ -293,11 +328,7 @@ async function waitForPayment(intentId: string, timeoutMs: number) {
   return null;
 }
 
-async function runInspectClose(
-  runId: string,
-  workspaceId: string,
-  periodId: string,
-) {
+async function runInspectClose(runId: string, workspaceId: string, periodId: string) {
   await emit({
     runId,
     agent: "closer",

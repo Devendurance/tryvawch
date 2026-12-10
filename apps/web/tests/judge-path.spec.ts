@@ -23,7 +23,13 @@ test("judge path works without a wallet", async ({ page }) => {
   await expect(page.getByText("2 of 2")).toBeVisible();
   await expect(page.getByText("Payment complete")).toBeVisible();
 
-  await page.goto("/mission-control/cmxhjqr230078ea37ej7ph9i7");
+  const latestRunId = await page.evaluate(async () => {
+    const response = await fetch("/api/vawch/agent-runs");
+    const data = (await response.json()) as { runs: Array<{ id: string }> };
+    return data.runs[0]?.id ?? "";
+  });
+  expect(latestRunId).toBeTruthy();
+  await page.goto(`/mission-control/${latestRunId}`);
   await expect(page.getByRole("heading", { name: "Mission Control" })).toBeVisible();
   await expect(page.getByText("Event log")).toBeVisible();
   await expect(page.getByText("Run output")).toBeVisible();
