@@ -72,6 +72,14 @@ export function SearchIcon(props: Props) {
   );
 }
 
+export function PaperclipIcon(props: Props) {
+  return (
+    <svg {...base(props)}>
+      <path d="M8.4 12.6l5.6-5.6a3.1 3.1 0 014.4 4.4l-7.4 7.4a5 5 0 01-7.1-7.1l7.1-7.1" />
+    </svg>
+  );
+}
+
 export function PlusIcon(props: Props) {
   return (
     <svg {...base(props)}>

@@ -1,6 +1,7 @@
 import { prisma } from "@vawch/db";
 import { emit, resetStepCounter } from "./steps.js";
 import { closePeriod, createIntentForInvoice, explainInvoice, reconcile } from "./tools.js";
+import { recordGoodsReceipt } from "../services/goods-receipts.js";
 
 export async function createRun(input: {
   workspaceId: string;
@@ -51,6 +52,14 @@ export async function runTask(runId: string): Promise<void> {
           run.workspaceId,
           String(input.invoiceId ?? ""),
           input.periodId ? String(input.periodId) : undefined,
+        );
+        break;
+      case "goods_receipt":
+        output = await runGoodsReceipt(
+          runId,
+          run.workspaceId,
+          String(input.poNumber ?? ""),
+          input.amount ? String(input.amount) : undefined,
         );
         break;
       default:
@@ -107,6 +116,39 @@ export async function runTask(runId: string): Promise<void> {
       payload: { error: message },
     });
   }
+}
+
+async function runGoodsReceipt(
+  runId: string,
+  workspaceId: string,
+  poNumber: string,
+  amount?: string,
+) {
+  await emit({
+    runId,
+    agent: "auditor",
+    type: "agent.spawned",
+    payload: { task: "record the goods receipt" },
+  });
+  const result = await recordGoodsReceipt({ workspaceId, poNumber, amount });
+  await emit({
+    runId,
+    agent: "auditor",
+    type: "step.completed",
+    toolName: "record_goods_receipt",
+    payload: {
+      receiptId: result.receipt.id,
+      poNumber: result.po.poNumber,
+      amount: result.receipt.amount,
+      receivedAt: result.receipt.receivedAt.toISOString(),
+    },
+  });
+  return {
+    receiptId: result.receipt.id,
+    poNumber: result.po.poNumber,
+    amount: result.receipt.amount,
+    status: "recorded",
+  };
 }
 
 async function runIngest(runId: string, workspaceId: string, invoiceId: string) {
@@ -184,12 +226,29 @@ async function runIngest(runId: string, workspaceId: string, invoiceId: string) 
       poReference: invoice.poReference,
     }),
   );
+  const goodsReceipt = invoice.poReference
+    ? await prisma.goodsReceipt.findFirst({
+        where: {
+          workspaceId,
+          purchaseOrder: { poNumber: invoice.poReference },
+        },
+        orderBy: { receivedAt: "desc" },
+      })
+    : null;
   await emit({
     runId,
     agent: "auditor",
     type: "step.completed",
     toolName: "evaluate_policy",
-    payload: policy,
+    payload: {
+      ...policy,
+      goodsReceipt: goodsReceipt
+        ? {
+            amount: goodsReceipt.amount,
+            receivedAt: goodsReceipt.receivedAt.toISOString(),
+          }
+        : null,
+    },
   });
 
   if (policy.decision === "block" || duplicate.duplicate) {

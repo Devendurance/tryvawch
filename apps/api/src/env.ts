@@ -40,6 +40,11 @@ const EnvSchema = z.object({
   RELAYER_PRIVATE_KEY: z.string().optional(),
   AGENT_PRIVATE_KEY: z.string().optional(),
   VAULT_OWNER_PRIVATE_KEY: z.string().optional(),
+  TREASURY_PRIVATE_KEY: z.string().optional(),
+  DEMO_TREASURY_ADDRESS: z
+    .string()
+    .regex(/^0x[a-fA-F0-9]{40}$/)
+    .optional(),
 });
 
 export const env = EnvSchema.parse(process.env);

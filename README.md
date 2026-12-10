@@ -24,8 +24,8 @@ The demo session is a signed httpOnly cookie. No wallet, faucet, or network swit
 1. **Landing**: the $120M fake vendor story, the proof desk, the eight-agent crew, and the interactive 3D bots.
 2. **Desk**: the demo path, the live invoice inbox, review counts, the 35-leaf close, and the agent crew.
 3. **Invoice**: the document, the extraction receipt with model and hashes, policy checks, and the payment route.
-4. **Workspace**: Ask Vawch on the left, the live agent graph on the right. Duplicates loop to the Chaser. Above the cap, the graph pauses at the locked approval node.
-5. **Approval**: the settled 2-of-2 payment, both signatures, the transaction, and the explorer link.
+4. **Workspace**: Ask Vawch on the left, the live agent graph on the right. Attach an invoice in the chat to ingest it, or record a goods receipt. Duplicates loop to the Chaser. Above the cap, the graph pauses at the locked approval node.
+5. **Approval**: the settled 2-of-2 payment, both signatures, the transaction, and the explorer link. After it settles, the demo treasury returns the amount to the vault and **Run the demo again** stages the next cycle.
 6. **Proof of Close**: the Merkle root, the anchored transaction, record verification, and a live tamper test that fails closed.
 7. **Wallet mode**: connect an injected wallet to get a fresh workspace. Add a vendor, upload an invoice, run the crew, and sign the 2-of-2 with the connected wallet.
 

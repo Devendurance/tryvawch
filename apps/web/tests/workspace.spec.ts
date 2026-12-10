@@ -9,6 +9,24 @@ async function selectInvoice(page: Page, invoiceNumber: string) {
   await select.selectOption(value);
 }
 
+async function selectDemoInvoice(page: Page) {
+  const select = page.getByLabel("Invoice to run");
+  const options = select.locator("option");
+  const count = await options.count();
+  for (let index = 0; index < count; index += 1) {
+    const option = options.nth(index);
+    const text = await option.textContent();
+    if (text?.includes("INV-DEMO-")) {
+      const value = await option.getAttribute("value");
+      if (value) {
+        await select.selectOption(value);
+        return;
+      }
+    }
+  }
+  throw new Error("No demo invoice found");
+}
+
 async function runCrew(page: Page) {
   await page.getByRole("button", { name: /Run the crew/i }).click();
 }
@@ -30,7 +48,7 @@ test("workspace runs the crew, pauses, loops, scrolls and chats", async ({ page 
   ).toBe("84px");
 
   // Start a run that pauses at the human approval node.
-  await selectInvoice(page, "INV-DEMO-2028");
+  await selectDemoInvoice(page);
   await runCrew(page);
   await expect(page.getByText("The graph is paused.")).toBeVisible({ timeout: 20_000 });
   const approve = page.getByRole("link", { name: "Review and approve" }).first();
@@ -52,7 +70,7 @@ test("workspace runs the crew, pauses, loops, scrolls and chats", async ({ page 
   await expect(page.getByText(/cancelled/i).first()).toBeVisible({ timeout: 15_000 });
 
   // Restore a waiting run for the demo.
-  await selectInvoice(page, "INV-DEMO-2028");
+  await selectDemoInvoice(page);
   await runCrew(page);
   await expect(page.getByText("The graph is paused.")).toBeVisible({ timeout: 20_000 });
 
@@ -82,7 +100,7 @@ test("workspace runs the crew, pauses, loops, scrolls and chats", async ({ page 
   });
 
   // Leave the demo on a waiting approval run.
-  await selectInvoice(page, "INV-DEMO-2028");
+  await selectDemoInvoice(page);
   await runCrew(page);
   await expect(page.getByText("The graph is paused.")).toBeVisible({ timeout: 20_000 });
 });
@@ -95,11 +113,23 @@ test.describe("workspace mobile", () => {
     await expect(page.getByRole("tab", { name: "Ask Vawch" })).toBeVisible();
     await expect(page.getByRole("tab", { name: "Mission Control" })).toBeVisible();
     expect(
-      await page.locator(".chat-bar input").evaluate((el) => getComputedStyle(el).fontSize),
+      await page
+        .getByRole("textbox", { name: "Ask Vawch" })
+        .evaluate((el) => getComputedStyle(el).fontSize),
     ).toBe("16px");
     await page.getByRole("tab", { name: "Mission Control" }).click();
     await expect(page.locator(".agent-timeline")).toBeVisible();
     await expect(page.getByText("Human approval")).toBeVisible();
     await expect(page.getByRole("navigation", { name: "Mobile navigation" })).toBeVisible();
   });
+});
+
+test("goods receipt from chat lands in Mission Control", async ({ page }) => {
+  await openDemo(page, "/workspace", "Ada");
+  await page.getByRole("button", { name: "Record a goods receipt for PO-1043" }).click();
+  await expect(page.locator(".workspace-message.agent").last()).toContainText(
+    /Recording a goods receipt/i,
+    { timeout: 15_000 },
+  );
+  await expect(page.getByText(/receipt 1\.50/i).first()).toBeVisible({ timeout: 20_000 });
 });

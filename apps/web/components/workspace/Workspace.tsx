@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { LockIcon, SearchIcon, SendIcon, StopIcon } from "@/components/Icons";
+import { LockIcon, PaperclipIcon, SendIcon, StopIcon } from "@/components/Icons";
 import { Sticker, type StickerName } from "@/components/Sticker";
 import { StatusPill } from "@/components/StatusPill";
 import { amount, shortHash, statusLabel } from "@/lib/format";
@@ -69,6 +70,7 @@ const QUICK = [
   "Explain INV-EMAIL-002",
   "What is waiting for approval?",
   "Reconcile the confirmed payments",
+  "Record a goods receipt for PO-1043",
   "Prepare the 2026-12 close",
 ];
 
@@ -123,6 +125,7 @@ export function Workspace({
   initialInvoiceId?: string;
   invoices: InvoiceOption[];
 }) {
+  const router = useRouter();
   const [runId, setRunId] = useState<string | null>(initialRunId);
   const [run, setRun] = useState<AgentRun | null>(null);
   const [refresh, setRefresh] = useState(0);
@@ -136,6 +139,7 @@ export function Workspace({
   const [sending, setSending] = useState(false);
   const [starting, setStarting] = useState(false);
   const [stopping, setStopping] = useState(false);
+  const [attaching, setAttaching] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [tab, setTab] = useState<"chat" | "agents">("chat");
   const [selectedInvoice, setSelectedInvoice] = useState(
@@ -146,6 +150,7 @@ export function Workspace({
   );
   const startedRef = useRef(false);
   const messagesRef = useRef<HTMLDivElement>(null);
+  const fileRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (!runId) return;
@@ -240,6 +245,47 @@ export function Workspace({
       setError(caught instanceof Error ? caught.message : "The run could not start.");
     } finally {
       setStarting(false);
+    }
+  }
+
+  async function attachInvoice(file: File) {
+    setAttaching(true);
+    setError(null);
+    setMessages((current) => [...current, { role: "user", text: `Uploaded ${file.name}` }]);
+    try {
+      const form = new FormData();
+      form.append("file", file);
+      const response = await fetch("/api/vawch/invoices", {
+        method: "POST",
+        body: form,
+      });
+      const data = (await response.json()) as {
+        invoice?: { id: string; invoiceNumber: string };
+        error?: { message?: string };
+      };
+      if (!response.ok || !data.invoice) {
+        throw new Error(data.error?.message ?? "The invoice was not ingested.");
+      }
+      const invoice = data.invoice;
+      setMessages((current) => [
+        ...current,
+        {
+          role: "agent",
+          text: `Ingested ${invoice.invoiceNumber}. The extraction receipt is written. I'm running the crew now.`,
+        },
+      ]);
+      router.refresh();
+      await startRun("full_loop", invoice.id);
+    } catch (caught) {
+      setMessages((current) => [
+        ...current,
+        {
+          role: "error",
+          text: caught instanceof Error ? caught.message : "The invoice was not ingested.",
+        },
+      ]);
+    } finally {
+      setAttaching(false);
     }
   }
 
@@ -403,7 +449,17 @@ export function Workspace({
     }
     if (key === "auditor") {
       const decision = payload.decision as string | undefined;
-      return decision ? `Policy: ${decision}` : null;
+      const goodsReceipt = payload.goodsReceipt as { amount?: string } | null | undefined;
+      const receiptAmount = payload.amount as string | undefined;
+      const poNumber = payload.poNumber as string | undefined;
+      if (receiptAmount && poNumber && !decision) {
+        return `Goods receipt ${amount(receiptAmount)} · ${poNumber}`;
+      }
+      const base = decision ? `Policy: ${decision}` : null;
+      if (goodsReceipt?.amount) {
+        return `${base ?? "Policy"} · receipt ${amount(goodsReceipt.amount)}`;
+      }
+      return base;
     }
     if (key === "treasurer") {
       const status = payload.status as string | undefined;
@@ -542,7 +598,28 @@ export function Workspace({
               </div>
             ) : null}
             <div className="chat-bar">
-              <SearchIcon size={15} />
+              <input
+                ref={fileRef}
+                type="file"
+                accept=".pdf,.png,.jpg,.jpeg,.csv,.txt,text/plain,application/pdf,image/*"
+                aria-label="Attach an invoice"
+                style={{ display: "none" }}
+                onChange={(event) => {
+                  const file = event.target.files?.[0];
+                  if (file) void attachInvoice(file);
+                  event.target.value = "";
+                }}
+              />
+              <button
+                type="button"
+                className="chat-attach"
+                onClick={() => fileRef.current?.click()}
+                disabled={attaching}
+                aria-label="Attach an invoice"
+                title="Attach an invoice"
+              >
+                <PaperclipIcon size={15} />
+              </button>
               <input
                 value={input}
                 onChange={(event) => setInput(event.target.value)}
@@ -567,7 +644,8 @@ export function Workspace({
               </button>
             </div>
             <div className="workspace-compose-note">
-              The agent can query, explain and stage. It cannot execute a payment.
+              The agent can query, explain, stage, ingest a file and record a goods receipt. It
+              cannot execute a payment.
             </div>
           </div>
         </section>

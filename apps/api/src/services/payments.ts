@@ -4,6 +4,7 @@ import { ErrorCodes, VawchError, type PaymentIntentTypedData } from "@vawch/shar
 import { env } from "../env.js";
 import { resumeFullLoop } from "../agents/resume.js";
 import { agentAccount, aevum, publicClient, relayerAccount, walletFor } from "./chain.js";
+import { enqueueJob } from "./jobs.js";
 import { vaultAddress } from "./intents.js";
 
 export const vaultAbi = parseAbi([
@@ -223,6 +224,13 @@ export async function executeIntent(intentId: string) {
   }
 
   if (receipt.status === "success") {
+    if (payment) {
+      await enqueueJob({
+        workspaceId: intent.workspaceId,
+        type: "DEMO_RECYCLE",
+        payload: { paymentId: payment.id },
+      }).catch(() => undefined);
+    }
     void resumeFullLoop({
       workspaceId: intent.workspaceId,
       invoiceId: intent.invoiceId,

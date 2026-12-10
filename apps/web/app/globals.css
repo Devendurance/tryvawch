@@ -2965,3 +2965,21 @@ html {
 .vendor-form .start-input {
   margin-bottom: 6px;
 }
+
+.chat-attach {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  flex: none;
+  transition: color 160ms var(--ease), background-color 160ms var(--ease);
+}
+.chat-attach:hover:not(:disabled) {
+  color: var(--ink);
+  background: rgba(127, 127, 127, 0.1);
+}
+.chat-attach:disabled {
+  opacity: 0.5;
+}

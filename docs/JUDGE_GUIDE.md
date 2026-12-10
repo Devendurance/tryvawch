@@ -18,14 +18,14 @@ You land on the desk. Look at four things:
 
 - The greeting and the workspace name.
 - The stat row: awaiting review, scheduled, paid this month, proof leaves.
-- The invoice inbox. `INV-DEMO-2028` is the invoice to follow.
+- The invoice inbox. The current `INV-DEMO-` invoice is the one to follow.
 - The Proof of Close card and the eight-agent crew.
 
 Why it matters: the desk is the AP inbox. The stat row is the month. The proof card is the close. The crew shows which agents have worked and which are waiting.
 
 ## 3. Open the invoice
 
-Click `INV-DEMO-2028`.
+Click the current `INV-DEMO-` invoice.
 
 Look at:
 
@@ -40,7 +40,7 @@ Why it matters: the document is the claim. The extraction receipt is the proof t
 
 Open **Workspace** from the left rail or the demo path.
 
-Select `INV-DEMO-2028` under “Run on” and click **Run the crew**.
+Select the current `INV-DEMO-` invoice under “Run on” and click **Run the crew**.
 
 Watch the graph:
 
@@ -64,7 +64,7 @@ The demo uses two configured approver keys to sign the EIP-712 intent, then the 
 
 Why it matters: this is the 4-eyes moment. Two independent approvals are required. The transaction is real testnet tUSD8. The vault pays the vendor. The AI never holds or sends the funds.
 
-This demo approval is one-shot. After it executes, the page shows “Payment complete” and the transaction remains as proof. The vault has enough tUSD8 for the first execution. If the demo is refilled, the same flow can be staged again.
+After it settles, the demo treasury returns the same amount to the vault. The page shows “Payment complete” and then offers **Run the demo again**, which stages a new demo cycle. That is how the demo stays repeatable without asking you to fund it.
 
 ## 6. Verify the close
 
@@ -77,6 +77,16 @@ Click **Verify record**. Vawch recomputes the leaf, folds the sibling hashes int
 Click **Tamper test**. Vawch flips one leaf hash, recomputes the root, and shows that it no longer matches the anchor. Restore the leaf and the proof is valid again.
 
 Why it matters: the close is a cryptographic commitment to the whole period. A changed invoice, approval, payment, or ledger row changes the root. The proof fails closed.
+
+## Chat can act, not just answer
+
+The workspace chat is not read-only.
+
+- Click the paperclip in the composer and attach an invoice. Vawch sends it through the same ingestion pipeline, writes the extraction receipt, and starts the full loop in Mission Control.
+- Type `Record a goods receipt for PO-1043`, or click the prompt. The Auditor logs the goods receipt and the run appears in Mission Control.
+- The chat can list invoices, explain a block, stage a payment intent, reconcile, and prepare a close.
+
+The chat cannot approve or execute a payment. That stays on the approval page, with the 4-eyes signatures.
 
 ## Optional: your own wallet workspace
 
@@ -102,9 +112,9 @@ Real:
 Demo:
 
 - The shared example invoices and the 35-leaf close.
-- The `INV-DEMO-2028` intent at 1.50 tUSD8.
-- The vendor payout `0x2222…2222`, which is a demo address.
-- The one-shot approval, unless the vault is refilled.
+- The current `INV-DEMO-` intent at the amount shown on the approval page.
+- The demo treasury payout, which returns each payment to the vault.
+- The shared demo workspace and the 35-leaf close.
 
 No mainnet funds. No customer funds. No fake transactions.
 
@@ -120,8 +130,8 @@ No mainnet funds. No customer funds. No fake transactions.
 
 - Demo entry: `https://tryvawch.vercel.app/demo`
 - Desk: `https://tryvawch.vercel.app/desk`
-- Invoice: `https://tryvawch.vercel.app/invoices/cmxhi7xxy00buea4ya50ocp45`
-- Approval: `https://tryvawch.vercel.app/approvals/cmxhi8hgv00c1ea4yomtogvno`
+- Invoice: `https://tryvawch.vercel.app/demo/invoice`
+- Approval: `https://tryvawch.vercel.app/demo/approval`
 - Workspace: `https://tryvawch.vercel.app/workspace`
 - Proof of Close: `https://tryvawch.vercel.app/close`
 - Wallet: `https://tryvawch.vercel.app/wallet`

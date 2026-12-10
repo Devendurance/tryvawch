@@ -2,15 +2,13 @@
 
 ## Current task
 
-- Wallet mode, the first-visit name gate, the timezone greeting, and the two-key demo approval are built, deployed, and verified live.
-- Local verification: API 33 passed, Playwright 6 passed, typecheck and production builds green.
-- The full wallet flow ran end to end: connect, fresh workspace, add vendor, upload invoice, run the crew, sign with the wallet, execute a real 2-of-2, return the test funds, remove the test approver.
-- Live checks: first visit asks for a name, the desk greets in the selected timezone, the 1.50 approval has the Approve payment button with no signing error, the invoice shows Open payment, the workspace pauses at 12 steps, and the close shows 35 leaves.
-- Demo state: 2.00 tUSD8 in the vault, `INV-DEMO-2028` at 1.50 pending with 0 approvals, latest waiting run `cmxhkfuy1000reafi5fvai7yl`.
-- A real wallet-signed 2-of-2 test settled at `0x5497a8c60bb33907a23a637a050c19e3e1e1d4247fd134b479e60776c1c7ea3d`.
-- Final commits `25feafc` and `4be36b0`. CI green on api and contracts.
-- Judge guide is in `docs/JUDGE_GUIDE.md`. Funding addresses are in `docs/FUNDING.md`.
-- Next: optionally publish the guide at `/judge`, fund the vault, record the demo video, and finish the submission.
+- Demo recycling, chat invoice attachment, and the goods receipt command are built and verified locally.
+- The demo vendor payout is the treasury. The worker returns each demo payment to the vault. The settled approval page offers **Run the demo again** and stages a new cycle.
+- Current demo cycle: `INV-DEMO-CYCLE-MXHOLDH7` at 1.25 tUSD8, vault 2.00, treasury 0.00. `/demo/invoice` and `/demo/approval` are stable redirects.
+- Chat: the paperclip ingests an invoice and starts the full loop. The goods receipt command creates a receipt and an Auditor run. Both land in Mission Control.
+- Local verification: 7 Playwright tests passed, including the goods receipt command. API typecheck/build green.
+- A real demo 2-of-2 settled at `0xa36021a1866d52e4ebe38c5fdc34d6f2f6126b3f419c60ca23cfcecd788c0ea4`. The worker recycled 1.75 back to the vault.
+- Next: deploy the web build, verify the live reset, paperclip and goods receipt, then record the video and submit.
 
 ## Done
 

@@ -5,8 +5,8 @@ import { usePathname } from "next/navigation";
 
 const STEPS = [
   { href: "/desk", label: "Desk", n: "01" },
-  { href: "/invoices/cmxhi7xxy00buea4ya50ocp45", label: "Invoice", n: "02" },
-  { href: "/approvals/cmxgjpcyn000zeaazr2ehvlpu", label: "Approval", n: "03" },
+  { href: "/demo/invoice", label: "Invoice", n: "02" },
+  { href: "/demo/approval", label: "Approval", n: "03" },
   { href: "/workspace", label: "Crew", n: "04" },
   { href: "/close", label: "Proof", n: "05" },
 ];

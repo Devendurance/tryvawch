@@ -60,3 +60,6 @@
 - Wallet panel at `/wallet`: injected wallet connect, EIP-712 wallet approval, disconnect back to demo. `WalletPanel.tsx`, `/api/auth/wallet`, `/api/auth/disconnect`.
 - Vendor form at `/vendors/new` with identity hash computed by the API and on-chain payee allowlisting.
 - Close and desk proof cards are workspace-scoped through `/close/latest`; no hardcoded demo records in wallet workspaces.
+- Demo recycling: the Northwind payout is a controlled treasury, the worker returns each demo payment to the vault, and the settled approval page stages a new cycle with **Run the demo again**.
+- Chat actions: the workspace paperclip ingests an invoice and starts the full loop, and the goods receipt command records a PO receipt in Mission Control.
+- Business model: the demo treasury is a testnet faucet. Production customers fund their own vault, and Vawch earns from a workspace subscription or a per-payment fee.

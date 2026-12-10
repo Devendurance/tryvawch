@@ -1,6 +1,6 @@
 import type { FastifyInstance } from "fastify";
 import { prisma } from "@vawch/db";
-import { ErrorCodes, VawchError, type AgentEvent } from "@vawch/shared";
+import { ErrorCodes, VawchError, parseUsd8, type AgentEvent } from "@vawch/shared";
 import { authenticate } from "../auth.js";
 import { env } from "../env.js";
 import { hasLlm, llmText } from "../services/llm.js";
@@ -8,7 +8,14 @@ import { createRun, runTask } from "../agents/orchestrator.js";
 import { subscribe } from "../agents/events.js";
 import { listInvoices } from "../agents/tools.js";
 
-const TASKS = new Set(["ingest_invoice", "explain_invoice", "reconcile", "prepare_close", "full_loop"]);
+const TASKS = new Set([
+  "ingest_invoice",
+  "explain_invoice",
+  "reconcile",
+  "prepare_close",
+  "full_loop",
+  "goods_receipt",
+]);
 
 function stepToEvent(step: {
   runId: string;
@@ -33,8 +40,7 @@ export async function agentRoutes(app: FastifyInstance): Promise<void> {
   app.post("/agent-runs", async (request, reply) => {
     const workspace = await authenticate(request);
     const body = request.body as
-      | { task?: string; invoiceId?: string; periodId?: string }
-      | undefined;
+      { task?: string; invoiceId?: string; periodId?: string } | undefined;
     if (!body?.task || !TASKS.has(body.task)) {
       throw new VawchError(ErrorCodes.INVALID_INPUT, "A valid task is required", 400);
     }
@@ -129,6 +135,40 @@ export async function agentRoutes(app: FastifyInstance): Promise<void> {
     const invoiceId = message.match(/[a-z0-9]{20,}/i)?.[0];
     const periodId = message.match(/\b(20\d{2}-\d{2})\b/)?.[1];
 
+    const receiptMatch =
+      message.match(
+        /(?:goods\s+)?receipt\s+(?:for\s+)?(PO[-\s]?\d+)(?:\s+(?:amount\s+)?([\d,]+(?:\.\d{1,6})?))?/i,
+      ) ??
+      message.match(
+        /(?:received|delivered)\s+([\d,]+(?:\.\d{1,6})?)\s+(?:against|for)\s+(PO[-\s]?\d+)/i,
+      );
+    if (receiptMatch) {
+      const first = receiptMatch[1] ?? "";
+      const second = receiptMatch[2] ?? "";
+      const amountRaw = /^[\d,]+/.test(first) ? first : second;
+      const poRaw = /^[\d,]+/.test(first) ? second : first;
+      const poNumber = poRaw.toUpperCase().replace(/\s+/g, "-").replace(/^PO-?/, "PO-");
+      const po = await prisma.purchaseOrder.findUnique({
+        where: {
+          workspaceId_poNumber: { workspaceId: workspace.id, poNumber },
+        },
+      });
+      if (!po) {
+        return { reply: `I could not find ${poNumber} in this workspace.` };
+      }
+      const amount = amountRaw ? parseUsd8(amountRaw.replace(/,/g, "")).toString() : undefined;
+      const run = await createRun({
+        workspaceId: workspace.id,
+        task: "goods_receipt",
+        input: { poNumber, amount },
+      });
+      void runTask(run.id);
+      return {
+        reply: `Recording a goods receipt for ${poNumber}. The Auditor is logging it now.`,
+        runId: run.id,
+      };
+    }
+
     if (lower.includes("close") && periodId) {
       const run = await createRun({
         workspaceId: workspace.id,
@@ -169,7 +209,10 @@ export async function agentRoutes(app: FastifyInstance): Promise<void> {
         input: { invoiceId },
       });
       void runTask(run.id);
-      return { reply: "Preparing a payment intent. I’ll pause if it needs approval.", runId: run.id };
+      return {
+        reply: "Preparing a payment intent. I’ll pause if it needs approval.",
+        runId: run.id,
+      };
     }
 
     if (lower.includes("list") || lower.includes("invoice")) {

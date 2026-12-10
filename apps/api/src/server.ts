@@ -13,6 +13,7 @@ import { exportRoutes } from "./routes/exports.js";
 import { webhookRoutes } from "./routes/webhooks.js";
 import { notificationRoutes } from "./routes/notifications.js";
 import { authRoutes } from "./routes/auth.js";
+import { demoRoutes } from "./routes/demo.js";
 
 export async function buildServer(): Promise<FastifyInstance> {
   const app = Fastify({
@@ -25,6 +26,10 @@ export async function buildServer(): Promise<FastifyInstance> {
   app.addContentTypeParser("application/json", { parseAs: "string" }, (request, body, done) => {
     const raw = typeof body === "string" ? body : body.toString("utf8");
     (request as FastifyRequest & { rawBody?: string }).rawBody = raw;
+    if (raw.trim().length === 0) {
+      done(null, {});
+      return;
+    }
     try {
       done(null, JSON.parse(raw));
     } catch (error) {
@@ -40,6 +45,7 @@ export async function buildServer(): Promise<FastifyInstance> {
   registerErrorHandler(app);
   await app.register(healthRoutes);
   await app.register(authRoutes);
+  await app.register(demoRoutes);
   await app.register(invoiceRoutes);
   await app.register(vendorRoutes);
   await app.register(paymentRoutes);

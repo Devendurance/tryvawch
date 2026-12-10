@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ApproveButton, RejectButton } from "@/components/ApprovalActions";
+import { DemoResetButton } from "@/components/DemoResetButton";
 import { StatusPill } from "@/components/StatusPill";
 import { Sticker } from "@/components/Sticker";
 import { ChevronLeftIcon } from "@/components/Icons";
@@ -274,13 +275,16 @@ export default async function ApprovalPage({ params }: { params: Promise<{ inten
                   : "Approving signs the EIP-712 intent with both configured demo approvers, then executes the 2-of-2."}
             </div>
             {settled ? (
-              <Link
-                href="/close"
-                className="btn secondary sm"
-                style={{ width: "100%", marginTop: 12 }}
-              >
-                See the close proof
-              </Link>
+              <>
+                <Link
+                  href="/close"
+                  className="btn secondary sm"
+                  style={{ width: "100%", marginTop: 12 }}
+                >
+                  See the close proof
+                </Link>
+                {!walletMode ? <DemoResetButton /> : null}
+              </>
             ) : null}
           </div>
         </aside>

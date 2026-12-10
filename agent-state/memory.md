@@ -50,6 +50,11 @@
 - Wallet workspaces are separate by `Workspace.walletAddress`. The API `authenticate` accepts either the demo API key or a wallet token.
 - The web API client (`lib/api.ts`) reads the session on every call. Never use the demo API key in a wallet workspace.
 - The demo 2-of-2 needs both `VAWCH_DEMO_APPROVER_KEY` and `VAWCH_DEMO_APPROVER_KEY_2` on Vercel. The vault needs the payee in `allowedPayees` and the policy hash to match.
+- Demo recycling: the Northwind payout is the treasury `0x6BB5097b8d39933F3Bb9871b8E04f831b33298d2`. The worker handles `DEMO_RECYCLE` and returns each demo payment to the vault. The approval page offers `Run the demo again`, which calls `POST /demo/cycle` and stages a new invoice, PO, intent and full loop.
+- The current demo cycle is `INV-DEMO-CYCLE-MXHOLDH7` at 1.25 tUSD8. The demo path invoice and approval links are stable redirects at `/demo/invoice` and `/demo/approval`.
+- The demo cycle uses the shared on-chain policy hash and a fresh PO per cycle. The treasury needs tQDAY for the return transfer, not tUSD8.
+- Chat actions: the paperclip uploads an invoice through the same ingestion pipeline and starts the full loop. `goods_receipt` records a goods receipt for a PO and shows an Auditor run. Chat cannot approve or execute.
+- Business model: the demo treasury is a testnet faucet, not revenue. Production customers fund their own vault; Vawch earns from SaaS subscription or per-payment fees.
 - A connected wallet is an approver, not the payer. The vault holds the tUSD8 and pays the vendor. The relayer submits the transaction. The wallet signs the EIP-712 intent and needs no tUSD8 or gas.
 - Funding: send tUSD8 to the vault `0xCE3E9A05aD5344a961198e9878E2EfBaD17ec4AC`, tQDAY to the relayer `0x9Dc2405EEeeF9C0d7dF44C44171F7F5571bAB7e5` or the deployer `0x63Ba2757bBe1849C7042912A2b1A038E5C064F32`. See `docs/FUNDING.md`.
 - There is no official tUSD8 swap on Aevum testnet. QDay Swap is mainnet. The official testnet faucet is `https://faucet.qday.info/en`; the on-chain faucet was paused on 10 December 2026.
