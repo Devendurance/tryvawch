@@ -9,6 +9,7 @@
 - Local verification: API 30 passed, Playwright 6 passed, typecheck and production build green.
 - Deployed to Vercel. Live checks: friendly 404 on a missing invoice, workspace `full_loop` with 12 steps and the approval pause, desk crew shows all 8 agents. Latest approval run `cmxgxjxw3009bea4y644s7v68`.
 - Demo data cleaned: removed the two unknown-vendor invoices and their test runs, plus the duplicate E2E runs. The desk and the run picker now show only real vendor invoices.
+- Final commit `633bd73`. CI green on the api and contracts jobs.
 - Next: record the demo video and finish the submission package.
 
 ## Done
