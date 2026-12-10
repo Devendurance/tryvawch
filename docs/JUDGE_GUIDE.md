@@ -34,7 +34,7 @@ Look at:
 - The policy checks: vendor verified, PO match, extraction confidence, payout address, duplicate scan.
 - The payment route: a 2-of-2 EIP-712 intent, already staged.
 
-Why it matters: the document is the claim. The extraction receipt is the proof that Vawch read the document and what it read. The policy checks are the controls. The payment route is the authorization object, not a payment yet.
+Why it matters: the document is the claim. The extraction receipt is the proof that Vawch read the document and what it read. The policy checks are the controls. The payment route is the authorization object, not a payment yet. The payee comes from the vendor record, never from the invoice text, so a fake payout address inside the document cannot change where the money goes.
 
 ## 4. Run the crew
 
@@ -92,9 +92,9 @@ The chat cannot approve or execute a payment. That stays on the approval page, w
 
 Open **Settings**, then **Read the ERC-8004 registry**, or go to `/registry`.
 
-Agent 1 is a real agent on the shared IdentityRegistry at `0xF45E…636Be`. Vawch reads the owner, the payout wallet and the registration URI directly from QDay Aevum. If the agent wallet matches a vendor payout in the workspace, the page says so.
+Agent #1878 is Vawch's own registration on the shared IdentityRegistry at `0xF45E…636Be`. The page reads the owner, payout wallet and registration URI directly from QDay Aevum. The registration file is live at `/agent.json`. You can look up agent 1 or 2 as well; they are other agents in the same registry.
 
-Why it matters: this is the portable agent identity layer. The local vendor hash checks the legal name, tax ID and payout address. The registry check adds the on-chain agent owner and wallet. Registration and reputation are roadmap; the read path is live.
+Why it matters: this is the portable agent identity layer. The local vendor hash checks the legal name, tax ID and payout address. The registry check adds the on-chain agent owner and wallet. Vawch registering its own agent is a real write, not a name-drop. Reputation and validation are roadmap; registration and reads are live.
 
 ## Optional: your own wallet workspace
 

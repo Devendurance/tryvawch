@@ -48,21 +48,23 @@ One loop, five proof points:
 
 ## On-chain proof
 
-| Item                 | Value                                                                                                                  |
-| -------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Vault                | [`0xCE3E…c4AC`](https://explorer-test.qday.info/address/0xCE3E9A05aD5344a961198e9878E2EfBaD17ec4AC)                    |
-| Close registry       | [`0x6e7B…c222`](https://explorer-test.qday.info/address/0x6e7B14707804f5EACf25050ED9beF5feE171c222)                    |
-| Vendor registry      | [`0xBd6b…6FBF`](https://explorer-test.qday.info/address/0xBd6b4784541efe8c4fd7149D271b8a15aD426fBF)                    |
-| Autopilot payment    | [`0x06bb…945a`](https://explorer-test.qday.info/tx/0x06bb2272d9e8f60dce143a798153b91dc9e4fe72afe7c70ffeec26f1c0cb945a) |
-| 2-of-2 payment       | [`0x4a0b…ab03`](https://explorer-test.qday.info/tx/0x4a0bf29b73cf1d41f3fb34040b7bce4cebd9c642076fd9a79ef93bb2f8c5ab03) |
-| Wallet-signed 2-of-2 | [`0x5497…ea3d`](https://explorer-test.qday.info/tx/0x5497a8c60bb33907a23a637a050c19e3e1e1d4247fd134b479e60776c1c7ea3d) |
-| Demo cycle payment   | [`0xa360…0ea4`](https://explorer-test.qday.info/tx/0xa36021a1866d52e4ebe38c5fdc34d6f2f6126b3f419c60ca23cfcecd788c0ea4) |
-| Treasury recycle     | [`0xba0d…82ac`](https://explorer-test.qday.info/tx/0xba0dab44f424c2df0d6b454e2bf74d97eb91d0e2f553daea7439431d1ef682ac) |
-| Over-cap revert      | [`0x1141…b8e5`](https://explorer-test.qday.info/tx/0x1141f98b2c16088ee23c9a3dc845b7e7739f7f060a495b18e1cc34867f05b8e5) |
-| Close root           | `0x56ef20e802bf47cd5666906cc34050ff4028aebfe481650a809f2137f2509f47`                                                   |
-| Leaves               | 35                                                                                                                     |
-| Anchor tx            | [`0x2e4b…6561`](https://explorer-test.qday.info/tx/0x2e4bdc165163c8efcffac5e04e89b56f3175f6393c27a79bdebe5729c3766561) |
-| Chain                | QDay Aevum testnet, 44005                                                                                              |
+| Item                 | Value                                                                                                                               |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| Vault                | [`0xCE3E…c4AC`](https://explorer-test.qday.info/address/0xCE3E9A05aD5344a961198e9878E2EfBaD17ec4AC)                                 |
+| Close registry       | [`0x6e7B…c222`](https://explorer-test.qday.info/address/0x6e7B14707804f5EACf25050ED9beF5feE171c222)                                 |
+| Vendor registry      | [`0xBd6b…6FBF`](https://explorer-test.qday.info/address/0xBd6b4784541efe8c4fd7149D271b8a15aD426fBF)                                 |
+| ERC-8004 registry    | [`0xF45E…636Be`](https://explorer-test.qday.info/address/0xF45E7f39Caba1d2055f613970575a7e7069636Be)                                |
+| ERC-8004 agent       | Agent #1878, [`0x49cd…36d8`](https://explorer-test.qday.info/tx/0x49cd4dd2d497e977eff460ff821d5f2f3368abcf3941f92c99139996308c36d8) |
+| Autopilot payment    | [`0x06bb…945a`](https://explorer-test.qday.info/tx/0x06bb2272d9e8f60dce143a798153b91dc9e4fe72afe7c70ffeec26f1c0cb945a)              |
+| 2-of-2 payment       | [`0x4a0b…ab03`](https://explorer-test.qday.info/tx/0x4a0bf29b73cf1d41f3fb34040b7bce4cebd9c642076fd9a79ef93bb2f8c5ab03)              |
+| Wallet-signed 2-of-2 | [`0x5497…ea3d`](https://explorer-test.qday.info/tx/0x5497a8c60bb33907a23a637a050c19e3e1e1d4247fd134b479e60776c1c7ea3d)              |
+| Demo cycle payment   | [`0xa360…0ea4`](https://explorer-test.qday.info/tx/0xa36021a1866d52e4ebe38c5fdc34d6f2f6126b3f419c60ca23cfcecd788c0ea4)              |
+| Treasury recycle     | [`0xba0d…82ac`](https://explorer-test.qday.info/tx/0xba0dab44f424c2df0d6b454e2bf74d97eb91d0e2f553daea7439431d1ef682ac)              |
+| Over-cap revert      | [`0x1141…b8e5`](https://explorer-test.qday.info/tx/0x1141f98b2c16088ee23c9a3dc845b7e7739f7f060a495b18e1cc34867f05b8e5)              |
+| Close root           | `0x56ef20e802bf47cd5666906cc34050ff4028aebfe481650a809f2137f2509f47`                                                                |
+| Leaves               | 35                                                                                                                                  |
+| Anchor tx            | [`0x2e4b…6561`](https://explorer-test.qday.info/tx/0x2e4bdc165163c8efcffac5e04e89b56f3175f6393c27a79bdebe5729c3766561)              |
+| Chain                | QDay Aevum testnet, 44005                                                                                                           |
 
 The over-cap revert is a real failed transaction. The vault rejected a 1,000.000001 tUSD8 intent before the signature check, which is the policy boundary the demo is meant to prove. The treasury recycle proves the demo can run again without new funding.
 
@@ -76,6 +78,7 @@ The live app verifies a record locally and on-chain. The tamper test flips one b
 - Real Merkle root, anchor transaction, verification and tamper test.
 - Real agent runs with persisted, hashed steps and SSE.
 - Read-only integration with the shared ERC-8004 IdentityRegistry at `0xF45E7f39Caba1d2055f613970575a7e7069636Be`. `/registry` reads an agent's owner, payout wallet and URI on-chain.
+- Vawch is registered as ERC-8004 agent #1878 on the shared IdentityRegistry, with a live registration file at `/agent.json`.
 - The split workspace, the agent timeline, the Chaser loop and the approval pause all read real run state.
 - Eight hand-painted agent stickers and two sticker sets.
 - The landing tells the $120M fake vendor story and the 2026 $1B allegation with the real numbers from public reporting.
@@ -98,6 +101,8 @@ The rubric asks for edge handling, so the demo shows it, not just the happy path
 - Each intent has a nonce and a one-hour expiry. The vault rejects replay and expired intents.
 - The worker retries failed jobs up to three times with backoff. The payment path waits for the receipt before it marks a payment confirmed.
 - The vault enforces the per-transaction cap, daily cap, payee allowlist, policy hash and 2-of-2 signatures. The agent has no execution tool.
+- The payment destination comes from the vendor record, never from the invoice text. A malicious instruction or a fake payout address inside a document cannot change the payee. The vendor payout is allowlisted on-chain, and a payout change has a 48-hour cool-off.
+- The extraction prompt treats every document as untrusted, and the model output is schema-validated before it is stored.
 - The close is deterministic: canonical JSON SHA-256 leaves, sorted-pair keccak256 nodes, anchored root.
 - The threat model is in `docs/security.md`: assets, actors, trust boundaries, failure modes and mitigations.
 
@@ -105,7 +110,7 @@ The rubric asks for edge handling, so the demo shows it, not just the happy path
 
 - Demo auth is a signed cookie behind a server proxy. Production needs Auth.js or passkeys.
 - Wallet mode is injected EVM only. WalletConnect is a follow-up; the no-wallet path covers mobile judges.
-- ERC-8004 shared registry registration and reputation are roadmap. The read path is live at `/registry`: owner, agent wallet and URI from the shared registry at `0xF45E…636Be`. The local vendor identity hash is live too: a SHA-256 of legal name, tax ID, and payout address, compared on every vendor check.
+- ERC-8004 registration is live: Vawch is agent #1878 on the shared IdentityRegistry, with `/registry` reading owner, wallet and URI. Reputation and validation are roadmap. The local vendor identity hash is live too: a SHA-256 of legal name, tax ID, and payout address, compared on every vendor check.
 - Image OCR is roadmap. PDF text, CSV, plain text and JSON invoices are supported.
 - No live Xero/QuickBooks tenant. CSV and audit exports plus the adapter path are in place.
 - No full ERC-4337 bundler. The vault enforces the agent policy, caps, expiry and 4-eyes directly.

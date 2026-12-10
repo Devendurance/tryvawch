@@ -38,8 +38,9 @@ export function FailureSection() {
             <h2>It fails closed.</h2>
           </div>
           <p className="section-lede">
-            A payment demo only shows the happy path. The controls show what Vawch refuses. Each of
-            these cases is live in the demo, not a slide.
+            A payment demo only shows the happy path. The controls show what Vawch refuses. The
+            payment destination comes from the vendor record, never from the invoice text, so a
+            malicious instruction inside a document cannot change the payee.
           </p>
         </div>
 

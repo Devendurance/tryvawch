@@ -54,7 +54,8 @@
 - The current demo cycle is `INV-DEMO-CYCLE-MXHOLDH7` at 1.25 tUSD8. The demo path invoice and approval links are stable redirects at `/demo/invoice` and `/demo/approval`.
 - The demo cycle uses the shared on-chain policy hash and a fresh PO per cycle. The treasury needs tQDAY for the return transfer, not tUSD8.
 - Chat actions: the paperclip uploads an invoice through the same ingestion pipeline and starts the full loop. `goods_receipt` records a goods receipt for a PO and shows an Auditor run. Chat cannot approve or execute.
-- Shared ERC-8004 IdentityRegistry at `0xF45E7f39Caba1d2055f613970575a7e7069636Be`, version 2.0.0, name AgentIdentity, symbol AGENT. `/registry` reads `ownerOf`, `getAgentWallet` and `tokenURI`; the web route is `/api/vawch/registry/agents/:id`. Registration and reputation are roadmap.
+- Shared ERC-8004 IdentityRegistry at `0xF45E7f39Caba1d2055f613970575a7e7069636Be`, version 2.0.0, name AgentIdentity, symbol AGENT. `/registry` reads `ownerOf`, `getAgentWallet` and `tokenURI`; the web route is `/api/vawch/registry/agents/:id`.
+- Vawch is registered as ERC-8004 agent #1878 on the shared registry, owner `0x63Ba...`, registration tx `0x49cd4dd2d497e977eff460ff821d5f2f3368abcf3941f92c99139996308c36d8`, agent URI `https://tryvawch.vercel.app/agent.json`. Reputation and validation are roadmap.
 - Business model: the demo treasury is a testnet faucet, not revenue. Production customers fund their own vault; Vawch earns from SaaS subscription or per-payment fees.
 - A connected wallet is an approver, not the payer. The vault holds the tUSD8 and pays the vendor. The relayer submits the transaction. The wallet signs the EIP-712 intent and needs no tUSD8 or gas.
 - Funding: send tUSD8 to the vault `0xCE3E9A05aD5344a961198e9878E2EfBaD17ec4AC`, tQDAY to the relayer `0x9Dc2405EEeeF9C0d7dF44C44171F7F5571bAB7e5` or the deployer `0x63Ba2757bBe1849C7042912A2b1A038E5C064F32`. See `docs/FUNDING.md`.

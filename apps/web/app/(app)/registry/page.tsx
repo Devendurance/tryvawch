@@ -32,7 +32,7 @@ export default async function RegistryPage() {
             </h1>
           </div>
           <div className="soft" style={{ fontSize: 12, marginTop: 6 }}>
-            The shared IdentityRegistry at 0xF45E…636Be on QDay Aevum.
+            Vawch is agent #1878. Read the shared IdentityRegistry at 0xF45E…636Be on QDay Aevum.
           </div>
         </div>
         <Link href="/settings" className="btn secondary sm">

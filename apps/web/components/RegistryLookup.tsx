@@ -21,7 +21,7 @@ type Vendor = {
 };
 
 export function RegistryLookup({ vendors }: { vendors: Vendor[] }) {
-  const [agentId, setAgentId] = useState("1");
+  const [agentId, setAgentId] = useState("1878");
   const [agent, setAgent] = useState<Agent | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -45,7 +45,7 @@ export function RegistryLookup({ vendors }: { vendors: Vendor[] }) {
   }
 
   useEffect(() => {
-    void load("1");
+    void load("1878");
   }, []);
 
   function submit(event: FormEvent) {
@@ -174,9 +174,13 @@ export function RegistryLookup({ vendors }: { vendors: Vendor[] }) {
         <div style={{ fontSize: 14, fontWeight: 600, marginBottom: 8 }}>Why this matters</div>
         <div style={{ fontSize: 12, lineHeight: "19px", color: "var(--soft)" }}>
           ERC-8004 gives an agent a portable on-chain identity: an NFT owner, a payout wallet and a
-          registration URI. Vawch reads the shared registry so a vendor's agent identity can be
-          checked before a payment. The vendor identity hash is a separate local check on the legal
-          name, tax id and payout address.
+          registration URI. Vawch is registered as agent #1878 with a live registration file at{" "}
+          <a href="/agent.json" target="_blank" rel="noreferrer" style={{ color: "var(--ink)" }}>
+            /agent.json
+          </a>
+          . The page reads the shared registry so a vendor's agent identity can be checked before a
+          payment. The vendor identity hash is a separate local check on the legal name, tax id and
+          payout address.
         </div>
       </div>
     </div>

@@ -1,0 +1,25 @@
+{
+  "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
+  "name": "Vawch",
+  "description": "Audit-grade accounts payable for stablecoin treasuries. Vawch reads invoices, checks policy, stages a 2-of-2 tUSD8 payment, reconciles the books, and anchors a tamper-evident Proof of Close on QDay Aevum.",
+  "image": "https://tryvawch.vercel.app/brand/app-icon-1024.png",
+  "services": [
+    {
+      "name": "web",
+      "endpoint": "https://tryvawch.vercel.app"
+    },
+    {
+      "name": "API",
+      "endpoint": "https://vawch-api.endyos.xyz"
+    }
+  ],
+  "x402Support": false,
+  "active": true,
+  "registrations": [
+    {
+      "agentId": 1878,
+      "agentRegistry": "eip155:44005:0xF45E7f39Caba1d2055f613970575a7e7069636Be"
+    }
+  ],
+  "supportedTrust": ["reputation"]
+}
