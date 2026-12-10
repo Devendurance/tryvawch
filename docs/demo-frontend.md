@@ -30,13 +30,13 @@ Show: the six step cards, the eight agent stickers, the split workspace preview.
 
 Click **Open the demo**.
 
-Say: "This is the live demo workspace. The desk greets you in your timezone. The demo path runs across the top. Three invoices need a reason, two payments are confirmed, and the December close has 35 leaves."
+Say: "This is the live demo workspace. The desk greets you in your timezone. The demo path runs across the top. Three invoices need a reason, the month's payments are confirmed, and the December close has 35 leaves."
 
 Show: the demo path, the stat row, the invoice table, the Proof of Close card, the agent crew.
 
 ## 1:00 Workspace
 
-Open **/workspace**. Select **INV-EMAIL-002** or upload the sample invoice from `/invoices/new`.
+Open **/workspace**. Select the current **INV-DEMO-** invoice, attach an invoice with the paperclip, or upload the sample from `/invoices/new`.
 
 Say: "This is the split workspace. Ask on the left, watch the crew on the right. Clerk extracts, Scout checks the vendor and duplicates, Auditor applies policy, Treasurer stages the intent."
 
@@ -48,9 +48,9 @@ Show: the Chaser card on a duplicate, or the approval banner on the sample invoi
 
 ## 1:25 Approval
 
-Say: "This is the 2-of-2 payment. Both signatures are in. The transaction is confirmed at block 5,307,795."
+Say: "This is the 2-of-2 payment. Both signatures are in. I click approve, the vault executes, and the treasury returns the amount so the next judge can run it again."
 
-Click **Open on explorer** for one second, then go back.
+Wait for the transaction. Click **Open on explorer** for one second, then go back.
 
 Say: "The same payment is reconciled to the invoice and the ledger."
 

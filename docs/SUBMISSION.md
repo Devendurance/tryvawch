@@ -44,18 +44,27 @@ One loop, five proof points:
 - Every step is a real tool call, persisted in Postgres and streamed over SSE. Mission Control also keeps the full hashed trace.
 - The agent has no `execute_payment` tool. It can query, explain, stage, reconcile and prepare a close. The human or the on-chain policy approves.
 - Extraction is LLM-first with a deterministic fallback. The extraction receipt makes the model output auditable.
-- The chat bar can start a run, explain a decision, reconcile, or prepare a close.
+- The chat bar can start a run, explain a decision, attach an invoice, record a goods receipt, reconcile, or prepare a close. The actions land in Mission Control.
 
 ## On-chain proof
 
-| Item              | Value                                                                |
-| ----------------- | -------------------------------------------------------------------- |
-| Autopilot payment | `0x06bb2272d9e8f60dce143a798153b91dc9e4fe72afe7c70ffeec26f1c0cb945a` |
-| 2-of-2 payment    | `0x4a0bf29b73cf1d41f3fb34040b7bce4cebd9c642076fd9a79ef93bb2f8c5ab03` |
-| Close root        | `0x56ef20e802bf47cd5666906cc34050ff4028aebfe481650a809f2137f2509f47` |
-| Leaves            | 35                                                                   |
-| Anchor tx         | `0x2e4bdc165163c8efcffac5e04e89b56f3175f6393c27a79bdebe5729c3766561` |
-| Chain             | QDay Aevum testnet, 44005                                            |
+| Item                 | Value                                                                                                                  |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Vault                | [`0xCE3E…c4AC`](https://explorer-test.qday.info/address/0xCE3E9A05aD5344a961198e9878E2EfBaD17ec4AC)                    |
+| Close registry       | [`0x6e7B…c222`](https://explorer-test.qday.info/address/0x6e7B14707804f5EACf25050ED9beF5feE171c222)                    |
+| Vendor registry      | [`0xBd6b…6FBF`](https://explorer-test.qday.info/address/0xBd6b4784541efe8c4fd7149D271b8a15aD426fBF)                    |
+| Autopilot payment    | [`0x06bb…945a`](https://explorer-test.qday.info/tx/0x06bb2272d9e8f60dce143a798153b91dc9e4fe72afe7c70ffeec26f1c0cb945a) |
+| 2-of-2 payment       | [`0x4a0b…ab03`](https://explorer-test.qday.info/tx/0x4a0bf29b73cf1d41f3fb34040b7bce4cebd9c642076fd9a79ef93bb2f8c5ab03) |
+| Wallet-signed 2-of-2 | [`0x5497…ea3d`](https://explorer-test.qday.info/tx/0x5497a8c60bb33907a23a637a050c19e3e1e1d4247fd134b479e60776c1c7ea3d) |
+| Demo cycle payment   | [`0xa360…0ea4`](https://explorer-test.qday.info/tx/0xa36021a1866d52e4ebe38c5fdc34d6f2f6126b3f419c60ca23cfcecd788c0ea4) |
+| Treasury recycle     | [`0xba0d…82ac`](https://explorer-test.qday.info/tx/0xba0dab44f424c2df0d6b454e2bf74d97eb91d0e2f553daea7439431d1ef682ac) |
+| Over-cap revert      | [`0x1141…b8e5`](https://explorer-test.qday.info/tx/0x1141f98b2c16088ee23c9a3dc845b7e7739f7f060a495b18e1cc34867f05b8e5) |
+| Close root           | `0x56ef20e802bf47cd5666906cc34050ff4028aebfe481650a809f2137f2509f47`                                                   |
+| Leaves               | 35                                                                                                                     |
+| Anchor tx            | [`0x2e4b…6561`](https://explorer-test.qday.info/tx/0x2e4bdc165163c8efcffac5e04e89b56f3175f6393c27a79bdebe5729c3766561) |
+| Chain                | QDay Aevum testnet, 44005                                                                                              |
+
+The over-cap revert is a real failed transaction. The vault rejected a 1,000.000001 tUSD8 intent before the signature check, which is the policy boundary the demo is meant to prove. The treasury recycle proves the demo can run again without new funding.
 
 The live app verifies a record locally and on-chain. The tamper test flips one bit in the leaf, recomputes the root from the six siblings, and shows the anchor reject it.
 
@@ -69,18 +78,42 @@ The live app verifies a record locally and on-chain. The tamper test flips one b
 - The split workspace, the agent timeline, the Chaser loop and the approval pause all read real run state.
 - Eight hand-painted agent stickers and two sticker sets.
 - The landing tells the $120M fake vendor story and the 2026 $1B allegation with the real numbers from public reporting.
-- No fixtures in the demo workspace.
+- No fake transactions. The demo uses real ingested invoices and real testnet payments.
+
+## Failure cases
+
+The rubric asks for edge handling, so the demo shows it, not just the happy path.
+
+- **Duplicate invoice.** The Scout finds the same vendor and amount inside the 90-day window. The run loops to the Chaser with `waiting_for_person` and stops before staging. No payment.
+- **Unknown vendor or unverified vendor.** Policy blocks before an intent exists. The desk shows the reason.
+- **Over-cap payment.** The vault rejects the intent on-chain before the signature check. Real revert: [`0x1141…b8e5`](https://explorer-test.qday.info/tx/0x1141f98b2c16088ee23c9a3dc845b7e7739f7f060a495b18e1cc34867f05b8e5).
+- **Payout address change.** The new address enters a 48-hour cool-off. Payments are paused until it activates.
+- **Tampered close.** The verifier recomputes the leaf and the root, sees the anchor mismatch, and fails closed. The UI tamper test shows it live.
+- **Wallet not an approver.** The vault rejects the signature with `NotApprover`; the UI waits for the approver transaction instead of pretending it is ready.
 
 ## What is a stub or roadmap
 
-- Demo auth is a workspace API key behind a server proxy and a signed cookie. Production needs Auth.js or passkeys.
-- The no-wallet approval path needs an approver key on the server. Without it, the settled 2-of-2 payment is the proof and the button returns a clear message.
-- The Chaser loop is the UI representation of the exception queue. The backend has no separate Chaser agent or loop counter.
-- ERC-8004 vendor identity is a roadmap item. The vendor record has an identity hash field, but the demo does not populate it.
-- The Reconciler and Closer run on the `reconcile` and `prepare_close` tasks. An ingest run shows them idle.
+- Demo auth is a signed cookie behind a server proxy. Production needs Auth.js or passkeys.
+- Wallet mode is injected EVM only. WalletConnect is a follow-up; the no-wallet path covers mobile judges.
+- ERC-8004 shared registry registration is roadmap. The vendor identity hash is live: a SHA-256 of legal name, tax ID, and payout address, compared on every vendor check.
+- Image OCR is roadmap. PDF text, CSV, plain text and JSON invoices are supported.
 - No live Xero/QuickBooks tenant. CSV and audit exports plus the adapter path are in place.
-- No full ERC-4337 bundler. The vault enforces scoped agent policy, caps, expiry and 4-eyes directly.
+- No full ERC-4337 bundler. The vault enforces the agent policy, caps, expiry and 4-eyes directly.
+- The demo treasury recycling is demo-only. Production customers fund their own vault, and per-workspace vaults are the production path.
+- No customer pilots yet. The design partner program is the next step.
 - Testnet only. No mainnet claim.
+
+## Business model and distribution
+
+Who pays: finance and operations teams at stablecoin-native businesses with 10 to 100 vendor payments a month. That includes crypto-native startups, agencies, funds, market makers, import/export SMEs, and DAOs with real vendor spend.
+
+Pricing: $99 per month for one workspace up to 100 invoices, $299 per month for 500 invoices and three seats, $999 per month for multi-entity and ERP sync. Teams that prefer usage pricing pay 10 bps per payment with a $49 monthly minimum. Design partners get the first close audit free.
+
+First 10 customers: the QDay Aevum builder cohort, crypto-native agencies in the QDay community, and three to five import/export SMEs introduced through the same network. The wedge is a free 30-minute close audit. A team uploads last month's invoices and gets a duplicate and overpayment report plus a verifiable close. That is a concrete reason to pay, and it produces the first case study.
+
+Why now: stablecoin settlement is growing, fake vendor and invoice fraud is a real $120M+ problem, and the audit trail is still spreadsheets and screenshots.
+
+Mainnet path: QDay mainnet is targeted for Q1 2027. Vawch deploys the vault and close registry, switches to mainnet tUSD8, adds Auth.js and passkeys, connects Xero and QuickBooks, and runs an external security review. The demo treasury is not part of the production model.
 
 ## 90-second cut
 

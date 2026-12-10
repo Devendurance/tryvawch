@@ -34,6 +34,9 @@ The demo session is a signed httpOnly cookie. No wallet, faucet, or network swit
 - API: https://vawch-api.endyos.xyz/health
 - Autopilot payment: [`0x06bb…945a`](https://explorer-test.qday.info/tx/0x06bb2272d9e8f60dce143a798153b91dc9e4fe72afe7c70ffeec26f1c0cb945a) (block 5,307,650)
 - 2-of-2 payment: [`0x4a0b…ab03`](https://explorer-test.qday.info/tx/0x4a0bf29b73cf1d41f3fb34040b7bce4cebd9c642076fd9a79ef93bb2f8c5ab03) (block 5,307,795)
+- Wallet-signed 2-of-2: [`0x5497…ea3d`](https://explorer-test.qday.info/tx/0x5497a8c60bb33907a23a637a050c19e3e1e1d4247fd134b479e60776c1c7ea3d)
+- Demo cycle payment: [`0xa360…0ea4`](https://explorer-test.qday.info/tx/0xa36021a1866d52e4ebe38c5fdc34d6f2f6126b3f419c60ca23cfcecd788c0ea4), recycled to the vault at [`0xba0d…82ac`](https://explorer-test.qday.info/tx/0xba0dab44f424c2df0d6b454e2bf74d97eb91d0e2f553daea7439431d1ef682ac)
+- Over-cap revert: [`0x1141…b8e5`](https://explorer-test.qday.info/tx/0x1141f98b2c16088ee23c9a3dc845b7e7739f7f060a495b18e1cc34867f05b8e5)
 - Close anchor: [`0x2e4b…6561`](https://explorer-test.qday.info/tx/0x2e4bdc165163c8efcffac5e04e89b56f3175f6393c27a79bdebe5729c3766561) — 35 leaves, root `0x56ef…9f47`
 - Verify: https://vawch-api.endyos.xyz/verify/cmxgjmfnj0006eafjww0h4vlx
 - Inbound email: `ap@vawch.endyos.xyz` → `INV-EMAIL-002` ingested at 0.97 confidence
@@ -42,6 +45,23 @@ The demo session is a signed httpOnly cookie. No wallet, faucet, or network swit
 ## Why
 
 An invoice is a claim, not proof. Vawch makes it proof: document → extraction receipt → vendor check → policy → approval → payment → reconciliation → on-chain close.
+
+```mermaid
+flowchart LR
+  A[Invoice input<br/>email, upload, chat] --> B[Clerk<br/>extraction receipt]
+  B --> C[Scout<br/>vendor identity + duplicates]
+  C --> D[Auditor<br/>PO, receipt, policy]
+  D --> E[Treasurer<br/>EIP-712 intent]
+  E --> F{2-of-2<br/>approval}
+  F --> G[VawchVault<br/>tUSD8 payment]
+  G --> H[Reconciler<br/>payment to ledger]
+  H --> I[Closer<br/>Merkle close]
+  I --> J[CloseRegistry<br/>anchored root]
+  K[Chat] -.-> B
+  K -.-> D
+```
+
+The vault holds the money. The agent stages. The humans and the on-chain policy approve. The close proof is the audit artifact.
 
 ## Stack
 

@@ -9,6 +9,10 @@
 - Local verification: 7 Playwright tests passed, including the goods receipt command. API typecheck/build green.
 - A real demo 2-of-2 settled at `0xa36021a1866d52e4ebe38c5fdc34d6f2f6126b3f419c60ca23cfcecd788c0ea4`. The worker recycled 1.75 back to the vault.
 - Next: deploy the web build, verify the live reset, paperclip and goods receipt, then record the video and submit.
+- The proof table now includes the over-cap revert `0x1141f98b...b8e5`, the wallet 2-of-2 `0x5497...ea3d`, the demo cycle payment `0xa360...0ea4`, and the treasury recycle `0xba0d...82ac`.
+- The submission now has failure cases, a business model, distribution, and a mainnet path.
+- The competitive assessment is in `docs/COMPETITIVE_ASSESSMENT.md`. Estimated 84 now, 87 with a strong video. Likely top 3 in Native AI Assistants, top-10 overall dark horse, not a top-5 lock on originality.
+- The biggest draw-back is the missing demo video. The second is that the payment mechanism is a complete AP layer, not a new primitive. Lead with the Proof of Close and the reconciliation gap.
 
 ## Done
 

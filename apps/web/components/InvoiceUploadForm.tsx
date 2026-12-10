@@ -81,7 +81,7 @@ export function InvoiceUploadForm() {
           Upload an invoice
         </div>
         <div style={{ fontSize: 12, color: "var(--soft)", marginTop: 4 }}>
-          PDF, image, CSV or plain text. Vawch extracts the fields and writes a receipt.
+          PDF, CSV or plain text. Vawch extracts the fields and writes a receipt.
         </div>
 
         <label
@@ -98,7 +98,7 @@ export function InvoiceUploadForm() {
           <input
             ref={fileRef}
             type="file"
-            accept=".pdf,.png,.jpg,.jpeg,.csv,.txt,text/plain,application/pdf,image/*"
+            accept=".pdf,.csv,.txt,text/plain,application/pdf"
             aria-label="Invoice file"
             onChange={(event) => {
               const file = event.target.files?.[0];

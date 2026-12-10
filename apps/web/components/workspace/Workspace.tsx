@@ -601,7 +601,7 @@ export function Workspace({
               <input
                 ref={fileRef}
                 type="file"
-                accept=".pdf,.png,.jpg,.jpeg,.csv,.txt,text/plain,application/pdf,image/*"
+                accept=".pdf,.csv,.txt,text/plain,application/pdf"
                 aria-label="Attach an invoice"
                 style={{ display: "none" }}
                 onChange={(event) => {
