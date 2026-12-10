@@ -2,10 +2,12 @@
 
 ## Current task
 
-- Frontend is built and verified at `apps/web`, commit `3c905cb`.
+- Frontend is live at **https://tryvawch.vercel.app**, commit `015d406` plus docs.
 - Design is locked in `design/ui-canvas.html` and Figma `HL1Hp5jrCTKRhIadkBWAzK`.
 - Sticker sets are done: paper trail wired in, agent crew alternate.
-- Next is the judge demo polish, video, and DoraHacks submission.
+- Lighthouse accessibility is 1.0 on landing, desk, close, mission control, and approval.
+- Playwright judge-path and mobile tests pass.
+- Next is the demo video and the DoraHacks submission.
 
 ## Done
 
@@ -23,11 +25,10 @@
 
 ## Next
 
-1. Run Lighthouse accessibility and fix any misses.
-2. Add Playwright coverage for the judge path.
-3. Deploy the web app to Vercel and set env vars.
-4. Record the demo video and write the submission copy.
-5. Submit before 11 Dec 08:00 UTC.
+1. Record the demo video from `docs/demo-frontend.md`.
+2. Write the DoraHacks submission copy.
+3. Verify the submission package and repo are public and clean.
+4. Submit before 11 Dec 08:00 UTC.
 
 ## Known issues
 

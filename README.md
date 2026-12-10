@@ -4,7 +4,25 @@
 
 Vawch reads invoices, finds what doesn't match, gets human approval, pays in tUSD8 on QDay Aevum, reconciles the payment to the books, and anchors a tamper-evident close proof on-chain.
 
-> Status: **backend complete and live on Aevum testnet**. Both autopilot and 2-of-2 4-eyes payments are confirmed, reconciliation is `MATCHED`, and the Proof of Close is anchored and verifiable on-chain. The frontend is next.
+> Status: **backend and frontend live**. The demo runs without a wallet on Vercel. Both autopilot and 2-of-2 4-eyes payments are confirmed, reconciliation is `MATCHED`, and the Proof of Close is anchored and verifiable on-chain.
+
+## Live demo
+
+- App: **https://tryvawch.vercel.app**
+- Start the judge path: **https://tryvawch.vercel.app/demo**
+- Proof of Close: **https://tryvawch.vercel.app/close**
+- Sticker review: **https://tryvawch.vercel.app/stickers/preview.html**
+- Figma screens: **https://www.figma.com/design/HL1Hp5jrCTKRhIadkBWAzK**
+
+The demo session is a signed httpOnly cookie. No wallet, faucet, or network switch. The API key stays on the server.
+
+## What the demo shows
+
+1. **Desk**: the live invoice inbox, review counts, the 35-leaf close, and the agent crew.
+2. **Invoice**: the document, the extraction receipt with model and hashes, policy checks, and the payment route.
+3. **Approval**: the settled 2-of-2 payment, both signatures, the transaction, and the explorer link.
+4. **Mission Control**: the agent graph, the hashed event log, the run output, and the chat.
+5. **Proof of Close**: the Merkle root, the anchored transaction, record verification, and a live tamper test that fails closed.
 
 ## Live proof
 
@@ -23,14 +41,18 @@ An invoice is a claim, not proof. Vawch makes it proof: document → extraction 
 ## Stack
 
 - Node 24, pnpm, TypeScript
+- Next.js 16 App Router, React 19, custom CSS on Geist
 - Fastify API + worker
 - Postgres (Neon) + Prisma
 - Foundry contracts on QDay Aevum testnet (chain 44005)
 - OpenAI-compatible LLM (DeepSeek by default) for extraction and chat
 - SSE for live agent orchestration
+- Playwright, Lighthouse, Vitest, Foundry
 
 ## Documentation
 
+- [Frontend plan](docs/FRONTEND_PLAN.md)
+- [Design system](DESIGN.md)
 - [Project decisions](docs/PROJECT.md)
 - [Backend specification](docs/BACKEND_SPEC.md)
 - [Architecture](docs/architecture.md)

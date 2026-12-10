@@ -6,23 +6,23 @@
 
 ## Live endpoints
 
-| Item | URL |
-|---|---|
-| API | https://vawch-api.endyos.xyz |
-| Health | https://vawch-api.endyos.xyz/health |
-| Repo | https://github.com/Devendurance/tryvawch |
-| Explorer | https://explorer-test.qday.info |
+| Item     | URL                                      |
+| -------- | ---------------------------------------- |
+| API      | https://vawch-api.endyos.xyz             |
+| Health   | https://vawch-api.endyos.xyz/health      |
+| Repo     | https://github.com/Devendurance/tryvawch |
+| Explorer | https://explorer-test.qday.info          |
 
 Auth for the demo workspace: `Authorization: Bearer demo-key`.
 
 ## Contracts
 
-| Contract | Address | Deploy tx |
-|---|---|---|
-| VawchVault | `0xCE3E9A05aD5344a961198e9878E2EfBaD17ec4AC` | `0x963a9c3ebd8573a305195ad4d056db5b73f6dcc40912853a3208ac27f8f8cc72` |
+| Contract                   | Address                                      | Deploy tx                                                            |
+| -------------------------- | -------------------------------------------- | -------------------------------------------------------------------- |
+| VawchVault                 | `0xCE3E9A05aD5344a961198e9878E2EfBaD17ec4AC` | `0x963a9c3ebd8573a305195ad4d056db5b73f6dcc40912853a3208ac27f8f8cc72` |
 | VawchCloseRegistry (final) | `0x6e7B14707804f5EACf25050ED9beF5feE171c222` | `0x2e2806620d009fbed3e50092459d57317111daa012749bdba1ce2dc79c3916f5` |
-| VawchVendorRegistry | `0xBd6b4784541efe8c4fd7149D271b8a15aD426fBF` | `0x9a54a3b6b29b1e2ecb4a2e46fe9f9cc78be9061f933aedf6b81e16c847ad54ab` |
-| tUSD8 | `0x456569838f1d43009A91ebA4263147Afd7233483` | — |
+| VawchVendorRegistry        | `0xBd6b4784541efe8c4fd7149D271b8a15aD426fBF` | `0x9a54a3b6b29b1e2ecb4a2e46fe9f9cc78be9061f933aedf6b81e16c847ad54ab` |
+| tUSD8                      | `0x456569838f1d43009A91ebA4263147Afd7233483` | —                                                                    |
 
 Deploy block: `5307201`.
 
@@ -77,19 +77,22 @@ Restoring the amount returns `valid: true` again.
 
 ## Verification
 
-| Check | Result |
-|---|---|
-| API/shared tests | 28 passed |
-| Foundry tests | 21 passed |
-| Typecheck | Green |
-| Build | Green |
-| Real invoice → LLM extraction | `deepseek-chat`, confidence 0.97, source `llm` |
-| Real autopilot payment | Confirmed, block 5307650 |
-| Real 4-eyes payment | Confirmed, block 5307795 |
-| Indexer | 1 event, 1,000-block chunk |
-| Reconciliation | `MATCHED` |
-| Proof of Close | On-chain verify true |
-| Tamper test | False, then true after restore |
+| Check                         | Result                                                 |
+| ----------------------------- | ------------------------------------------------------ |
+| API/shared tests              | 28 passed                                              |
+| Foundry tests                 | 21 passed                                              |
+| Typecheck                     | Green                                                  |
+| Build                         | Green                                                  |
+| Real invoice → LLM extraction | `deepseek-chat`, confidence 0.97, source `llm`         |
+| Real autopilot payment        | Confirmed, block 5307650                               |
+| Real 4-eyes payment           | Confirmed, block 5307795                               |
+| Indexer                       | 1 event, 1,000-block chunk                             |
+| Reconciliation                | `MATCHED`                                              |
+| Proof of Close                | On-chain verify true                                   |
+| Tamper test                   | False, then true after restore                         |
+| Frontend                      | Live at https://tryvawch.vercel.app                    |
+| Playwright judge path         | 2 passed (desktop + 390px)                             |
+| Lighthouse accessibility      | 1.0 on landing, desk, close, mission control, approval |
 
 ## Backend deliverables
 
@@ -108,13 +111,26 @@ Restoring the amount returns `valid: true` again.
 - Outbound approval notifications: `POST /notifications/approval/:intentId`.
 - `GET /exports/ledger.csv` and `GET /exports/audit.json`.
 
+## Frontend deliverables
+
+- Next.js 16 App Router at `apps/web`, live at https://tryvawch.vercel.app.
+- Landing, demo entry, desk, invoice, upload, approvals, approval detail, mission control list and graph, close, verify, settings.
+- Server-side API proxy with JSON, multipart, and SSE. The API key never reaches the browser.
+- HMAC-signed httpOnly demo cookie, 8 hours. No wallet for the judge path.
+- Real extraction receipt, policy checks, 2-of-2 signatures, transaction, reconciliation, and close.
+- Live verify and tamper test: recompute the Merkle root with one flipped bit, compare against the anchor.
+- Dark default, light switch, mobile dock, reduced-motion support.
+- Paper trail and agent crew sticker sets in `apps/web/public/stickers/`, preview at `/stickers/preview.html`.
+- Design source: `design/ui-canvas.html`, Figma `HL1Hp5jrCTKRhIadkBWAzK`, rules in `DESIGN.md`.
+- Tests: Playwright judge path and mobile, Lighthouse 1.0 accessibility, typecheck and production build green.
+
 ## Known limitations / frontend handoff
 
-- Demo auth is a workspace API key; the frontend will use a server-side proxy + demo session cookie, with Auth.js/passkey documented for production.
+- Demo auth is a workspace API key behind a server proxy and a signed demo cookie. Production needs Auth.js or passkeys.
+- The no-wallet approval path needs `VAWCH_DEMO_APPROVER_KEY` on the server. Without it, the approval button returns a clear 501 and the settled 2-of-2 payment remains the proof.
 - Live Xero/QuickBooks tenant requires an OAuth app and tenant authorization; CSV/audit exports and the adapter path are in place.
 - Full ERC-4337 bundler is not wired; the vault enforces scoped agent policy, caps, expiry, and 4-eyes directly.
 - Testnet only.
-- Frontend is not started; it can now be planned against the live API and SSE contract.
 - Key rotation: `scripts/rotate-keys.mjs` + `docs/key-rotation.md`; mainnet checklist: `docs/mainnet-readiness.md`.
 
 ## Post-hackathon key hygiene

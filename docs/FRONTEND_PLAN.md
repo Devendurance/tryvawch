@@ -1,6 +1,6 @@
 # Vawch Frontend Plan
 
-Status: design locked, build next. The seven screens live in `design/ui-canvas.html` and the Figma file `HL1Hp5jrCTKRhIadkBWAzK`.
+Status: live at **https://tryvawch.vercel.app**. The seven screens live in `design/ui-canvas.html` and the Figma file `HL1Hp5jrCTKRhIadkBWAzK`. The demo script is in `docs/demo-frontend.md`.
 
 ## 1. Goal
 
@@ -40,22 +40,22 @@ The frontend carries 25 rubric points: 15 for UX and presentation, 10 for the de
 
 ## 4. Route map
 
-| Route | Purpose |
-|---|---|
-| `/` | Landing and demo entry |
-| `/demo` | No-wallet judge mode and guided tour |
-| `/inbox` | Invoice inbox, upload, email address, filters |
-| `/invoices/[id]` | Invoice detail, extraction receipt, exception reasons |
-| `/approvals` | Approval queue |
-| `/approvals/[intentId]` | Mobile-first 4-eyes approval |
-| `/payments` | Payment intents and execution status |
-| `/payments/[id]` | Transaction detail and explorer proof |
-| `/mission-control` | Agent runs list |
-| `/mission-control/[runId]` | Live agent graph, event log, chat |
-| `/reconciliation` | Matched and unmatched payments, ledger entries |
-| `/close` | Period close, Merkle root, anchor transaction |
-| `/verify/[recordId]` | Record verification and tamper test |
-| `/settings` | Policy, vendors, roles, autopilot, integrations |
+| Route                      | Purpose                                               |
+| -------------------------- | ----------------------------------------------------- |
+| `/`                        | Landing and demo entry                                |
+| `/demo`                    | No-wallet judge mode and guided tour                  |
+| `/inbox`                   | Invoice inbox, upload, email address, filters         |
+| `/invoices/[id]`           | Invoice detail, extraction receipt, exception reasons |
+| `/approvals`               | Approval queue                                        |
+| `/approvals/[intentId]`    | Mobile-first 4-eyes approval                          |
+| `/payments`                | Payment intents and execution status                  |
+| `/payments/[id]`           | Transaction detail and explorer proof                 |
+| `/mission-control`         | Agent runs list                                       |
+| `/mission-control/[runId]` | Live agent graph, event log, chat                     |
+| `/reconciliation`          | Matched and unmatched payments, ledger entries        |
+| `/close`                   | Period close, Merkle root, anchor transaction         |
+| `/verify/[recordId]`       | Record verification and tamper test                   |
+| `/settings`                | Policy, vendors, roles, autopilot, integrations       |
 
 ## 5. Core flows
 
@@ -296,14 +296,14 @@ apps/web/
 
 ## 13. Milestones
 
-| Milestone | Scope | Estimate |
-|---|---|---|
-| M1 | Scaffold, design tokens, session proxy, app shell, inbox and upload | 4h |
-| M2 | Invoice detail, extraction receipt, exception cards, approval flow | 4h |
-| M3 | Mission Control SSE, agent graph, event log, chat | 3h |
-| M4 | Payments, reconciliation, close, verify, settings | 3h |
-| M5 | Responsive, accessibility, demo mode, polish | 2h |
-| M6 | Demo video, submission copy, final checks | 2h |
+| Milestone | Scope                                                               | Estimate |
+| --------- | ------------------------------------------------------------------- | -------- |
+| M1        | Scaffold, design tokens, session proxy, app shell, inbox and upload | 4h       |
+| M2        | Invoice detail, extraction receipt, exception cards, approval flow  | 4h       |
+| M3        | Mission Control SSE, agent graph, event log, chat                   | 3h       |
+| M4        | Payments, reconciliation, close, verify, settings                   | 3h       |
+| M5        | Responsive, accessibility, demo mode, polish                        | 2h       |
+| M6        | Demo video, submission copy, final checks                           | 2h       |
 
 Total frontend estimate: 18 hours, leaving buffer for the deadline.
 

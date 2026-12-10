@@ -36,6 +36,6 @@
 - Dark theme is default. Light theme is a cookie-backed switch.
 - No-wallet approval path exists behind `VAWCH_DEMO_APPROVER_KEY`. It signs EIP-712 and executes only when configured.
 - Tamper test recomputes the Merkle root with one flipped bit and compares against the anchor. Real computation, no database change.
-- Verified against the live API at 1440 and 390. Typecheck and production build green at commit `3c905cb`.
+- Live at https://tryvawch.vercel.app. Verified against the live API at 1440 and 390. Typecheck and production build green. Playwright judge-path and mobile tests pass. Lighthouse accessibility 1.0 on the main routes.
 - Design source: `design/ui-canvas.html` and Figma `HL1Hp5jrCTKRhIadkBWAzK`.
 - Sticker sets live in `apps/web/public/stickers/`. Paper trail is wired into the landing and empty states. Agent crew is the alternate set. `preview.html` shows both.
