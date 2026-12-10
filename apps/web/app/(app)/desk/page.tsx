@@ -13,7 +13,10 @@ const AGENTS = [
   { name: "Scout", sticker: "scout", role: "verifies the vendor" },
   { name: "Auditor", sticker: "auditor", role: "checks policy" },
   { name: "Treasurer", sticker: "treasurer", role: "stages the intent" },
+  { name: "Reconciler", sticker: "reconciler", role: "matches the payment" },
   { name: "Closer", sticker: "closer", role: "builds the close" },
+  { name: "Chaser", sticker: "chaser", role: "loops the exception" },
+  { name: "Orchestrator", sticker: "orchestrator", role: "runs the sequence" },
 ] as const;
 
 function agentStatus(
@@ -28,6 +31,12 @@ function agentStatus(
     return { label: "Waiting", tone: "honey" };
   }
   const last = own[own.length - 1];
+  if (last.status.includes("waiting")) {
+    return { label: "Waiting", tone: "honey" };
+  }
+  if (last.status.includes("started") || last.status.includes("running")) {
+    return { label: "Working", tone: "honey" };
+  }
   if (last.status.includes("completed") || last.status.includes("spawned")) {
     return { label: "Done", tone: "sage" };
   }
@@ -301,7 +310,7 @@ export default async function DeskPage() {
                 }}
               >
                 <div style={{ fontSize: 14, fontWeight: 600 }}>Agent crew</div>
-                <span className="meta muted">5 agents</span>
+                <span className="meta muted">8 agents</span>
               </div>
               <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
                 {AGENTS.map((agent) => {

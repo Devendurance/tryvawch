@@ -117,13 +117,13 @@ pnpm --filter @vawch/web dev
 
 Open `http://localhost:3000`. The demo session starts at `/demo`. See `apps/web/README.md` for env vars.
 
-## What is left for a 95
+## The final pass
 
-The frontend is now at the level the rubric asks for: the story, the split workspace, the agent faces, the proof, the mobile path and the accessibility are all in place. The remaining points are mostly backend and demo completion.
+The frontend and the backend now meet the rubric: one run covers all eight agents, the Chaser is a real persisted loop, vendor identity is checked, and the demo desk is clean. What remains is the recording and the submission.
 
-1. **One run across all eight agents.** Ingest, reconcile and close are separate tasks today. A single "run the full loop" task would let the graph show every agent in one pass.
-2. **A real Chaser loop.** The duplicate detection is real, but the loop count and retry live in the UI. Move the loop and the stop into the orchestrator.
-3. **ERC-8004 identity.** Populate the vendor identity hash and show the check in Scout. Until then, the UI does not claim it.
-4. **A complete no-wallet 2-of-2.** Set the demo approver keys on Vercel and fund the vault so the judge can sign both approvals and execute a fresh testnet payment.
-5. **Clean demo data.** The desk has two test invoices with no vendor (`254856`, `INV-DEMO-2026`). Remove them or label them as exceptions before the final recording.
+1. **One run across all eight agents. Done.** `full_loop` runs Clerk, Scout, Auditor and Treasurer, then resumes Reconciler and Closer after payment execution.
+2. **A real Chaser loop. Done.** Duplicates and exceptions persist `chaser.loop` with a loop count and `waiting_for_person`.
+3. **Vendor identity. Done.** The deterministic identity hash is compared in Scout and shown in the workspace. ERC-8004 registration is still roadmap.
+4. **A complete no-wallet 2-of-2. Optional.** Set the demo approver keys on Vercel and fund the vault so a judge can sign both approvals and execute a fresh testnet payment.
+5. **Clean demo data. Done.** The two unknown-vendor test invoices were removed.
 6. **The video and the submission.** Record the 90-second cut and submit before 11 December, 08:00 UTC.

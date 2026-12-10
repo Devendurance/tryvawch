@@ -7,7 +7,8 @@
 - Web: invoice 404 handling, workspace scroll and button fixes, full-loop wiring, complete workspace E2E.
 - Brand: mark, app icon, favicon, wordmark, lockup, construction, OG, hero, guide, stickers, clouds. Wired into the app.
 - Local verification: API 30 passed, Playwright 6 passed, typecheck and production build green.
-- Deployed to Vercel. Live checks: friendly 404 on a missing invoice, workspace `full_loop` on INV-DEMO-2026 returns 9 steps, Review status, Chaser loop. Live run `cmxgxe8b7006rea4yh7uhsh8m`. Approval run `cmxgx7chn0061ea4y8a1r1fdh` waits with Reconciler and Closer.
+- Deployed to Vercel. Live checks: friendly 404 on a missing invoice, workspace `full_loop` with 12 steps and the approval pause, desk crew shows all 8 agents. Latest approval run `cmxgxjxw3009bea4y644s7v68`.
+- Demo data cleaned: removed the two unknown-vendor invoices and their test runs, plus the duplicate E2E runs. The desk and the run picker now show only real vendor invoices.
 - Next: record the demo video and finish the submission package.
 
 ## Done
@@ -29,10 +30,9 @@
 ## Next
 
 1. Record the demo video from `docs/demo-frontend.md` (90-second cut in `docs/SUBMISSION.md`).
-2. Clean the two test invoices with no vendor, or label them.
-3. Set the demo approver keys if a fresh no-wallet 2-of-2 is required.
-4. Verify the submission package and repo are public and clean.
-5. Submit before 11 Dec 08:00 UTC.
+2. Set the demo approver keys if a fresh no-wallet 2-of-2 is required.
+3. Verify the submission package and repo are public and clean.
+4. Submit before 11 Dec 08:00 UTC.
 
 ## Known issues
 
