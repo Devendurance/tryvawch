@@ -2,6 +2,7 @@ import { parseAbi, recoverTypedDataAddress, type Address, type Hex } from "viem"
 import { prisma } from "@vawch/db";
 import { ErrorCodes, VawchError, type PaymentIntentTypedData } from "@vawch/shared";
 import { env } from "../env.js";
+import { resumeFullLoop } from "../agents/resume.js";
 import { agentAccount, aevum, publicClient, relayerAccount, walletFor } from "./chain.js";
 import { vaultAddress } from "./intents.js";
 
@@ -219,6 +220,14 @@ export async function executeIntent(intentId: string) {
       error instanceof Error ? error.message : "Could not record the payment.",
       500,
     );
+  }
+
+  if (receipt.status === "success") {
+    void resumeFullLoop({
+      workspaceId: intent.workspaceId,
+      invoiceId: intent.invoiceId,
+      intentId: intent.id,
+    }).catch(() => undefined);
   }
 
   return {

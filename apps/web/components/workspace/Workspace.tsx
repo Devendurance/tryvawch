@@ -101,6 +101,9 @@ function agentState(
   if (step.status.includes("completed")) {
     return { label: "Done", tone: "sage", card: "" };
   }
+  if (step.status.includes("waiting")) {
+    return { label: "Waiting", tone: "honey", card: "waiting" };
+  }
   if (step.status.includes("spawned")) {
     return {
       label: run?.status === "RUNNING" ? "Working" : "Done",
@@ -238,7 +241,7 @@ export function Workspace({
         text: "New invoice received. Reading it now. The crew is working on the right.",
       },
     ]);
-    void startRun("ingest_invoice", initialInvoiceId);
+    void startRun("full_loop", initialInvoiceId);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [initialInvoiceId]);
 
@@ -316,9 +319,18 @@ export function Workspace({
     scoutStep?.input as { duplicate?: { duplicate?: boolean; reason?: string } } | null | undefined
   )?.duplicate;
   const policy = auditorStep?.input as { decision?: string; reasons?: string[] } | null | undefined;
-  const hasException = duplicate?.duplicate === true || policy?.decision === "block";
+  const chaserStep = stepFor(steps, "chaser");
+  const hasException =
+    Boolean(chaserStep) ||
+    duplicate?.duplicate === true ||
+    policy?.decision === "block";
+  const chaserLoop =
+    (chaserStep?.input as { loop?: number } | null)?.loop ?? 1;
   const exceptionReason =
-    duplicate?.reason ?? policy?.reasons?.join(" ") ?? "A person needs to review this.";
+    (chaserStep?.input as { reason?: string } | null)?.reason ??
+    duplicate?.reason ??
+    policy?.reasons?.join(" ") ??
+    "A person needs to review this.";
   const duration =
     run?.startedAt && run?.finishedAt
       ? `${(
@@ -341,6 +353,49 @@ export function Workspace({
         card: run.status === "RUNNING" ? "active" : "",
       }
     : { label: "Idle", tone: "neutral" as const, card: "" };
+
+  const agentDetail = (key: string, step: AgentStep | undefined) => {
+    const payload = step?.input as Record<string, unknown> | null | undefined;
+    if (!payload) return null;
+    if (step?.status.includes("waiting")) {
+      return (payload.reason as string | undefined) ?? "Waiting";
+    }
+    if (key === "scout") {
+      const payability = payload.payability as
+        | {
+            identity?: {
+              verified?: boolean;
+              source?: string;
+              reason?: string;
+            };
+          }
+        | undefined;
+      if (payability?.identity) {
+        return payability.identity.verified
+          ? `Identity ${payability.identity.source} · verified`
+          : `Identity ${payability.identity.source} · ${payability.identity.reason}`;
+      }
+      const dup = payload.duplicate as { duplicate?: boolean } | undefined;
+      return dup?.duplicate ? "Duplicate found" : "Vendor and duplicate checked";
+    }
+    if (key === "auditor") {
+      const decision = payload.decision as string | undefined;
+      return decision ? `Policy: ${decision}` : null;
+    }
+    if (key === "treasurer") {
+      const status = payload.status as string | undefined;
+      return status ? `Intent: ${status}` : null;
+    }
+    if (key === "reconciler") {
+      const matched = payload.matched as number | undefined;
+      return matched !== undefined ? `${matched} matched` : null;
+    }
+    if (key === "closer") {
+      const root = payload.root as string | undefined;
+      return root ? `Root ${shortHash(root)}` : null;
+    }
+    return null;
+  };
 
   const renderAgent = (agent: (typeof AGENTS)[number]) => {
     const step = stepFor(steps, agent.key);
@@ -369,6 +424,9 @@ export function Workspace({
           <div className="agent-trace">
             {step ? shortHash(step.hash, 10, 6) : "waiting for a step"}
           </div>
+          {agentDetail(agent.key, step) ? (
+            <div className="agent-detail">{agentDetail(agent.key, step)}</div>
+          ) : null}
         </div>
       </div>
     );
@@ -432,7 +490,7 @@ export function Workspace({
             </span>
           </div>
 
-          <div className="workspace-messages" ref={messagesRef}>
+          <div className="workspace-messages" ref={messagesRef} data-lenis-prevent>
             {messages.map((message, index) => (
               <div className={`workspace-message ${message.role}`} key={`${message.role}-${index}`}>
                 {message.text}
@@ -507,7 +565,7 @@ export function Workspace({
             </div>
             <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
               {run ? <StatusPill status={run.status} /> : null}
-              {run && ["QUEUED", "RUNNING", "WAITING_FOR_APPROVAL"].includes(run.status) ? (
+              {run && ["QUEUED", "RUNNING", "WAITING_FOR_APPROVAL", "WAITING_FOR_REVIEW"].includes(run.status) ? (
                 <button
                   type="button"
                   className="btn ghost sm"
@@ -550,14 +608,14 @@ export function Workspace({
             <button
               type="button"
               className="btn primary sm"
-              onClick={() => void startRun("ingest_invoice", selectedInvoice)}
+              onClick={() => void startRun("full_loop", selectedInvoice)}
               disabled={!selectedInvoice || starting}
             >
               {starting ? "Starting…" : "Run the crew"}
             </button>
           </div>
 
-          <div className="agent-timeline">
+          <div className="agent-timeline" data-lenis-prevent>
             <div className="agent-row">
               <div className="agent-rail">
                 <span className="agent-dot">
@@ -602,14 +660,14 @@ export function Workspace({
                         Exception queue. The run loops back to a person.
                       </div>
                     </div>
-                    <span className="pill clay">Loop 1</span>
+                    <span className="pill clay">Loop {chaserLoop}</span>
                   </div>
                   <div className="agent-role" style={{ marginTop: 6 }}>
                     {exceptionReason}
                   </div>
                   <div className="agent-meta">
                     <span>Needs a person</span>
-                    {run && ["QUEUED", "RUNNING", "WAITING_FOR_APPROVAL"].includes(run.status) ? (
+                    {run && ["QUEUED", "RUNNING", "WAITING_FOR_APPROVAL", "WAITING_FOR_REVIEW"].includes(run.status) ? (
                       <button
                         type="button"
                         className="agent-stop"

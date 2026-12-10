@@ -4,7 +4,7 @@ import { ApproveButton, RejectButton } from "@/components/ApprovalActions";
 import { StatusPill } from "@/components/StatusPill";
 import { Sticker } from "@/components/Sticker";
 import { ChevronLeftIcon } from "@/components/Icons";
-import { api, ApiError } from "@/lib/api";
+import { api } from "@/lib/api";
 import { amount, dateLabel, shortHash, timeLabel } from "@/lib/format";
 import type { PaymentIntent } from "@/lib/types";
 
@@ -19,7 +19,8 @@ export default async function ApprovalPage({ params }: { params: Promise<{ inten
     const data = await api.intentFull(intentId);
     intent = data.intent;
   } catch (caught) {
-    if (caught instanceof ApiError && caught.status === 404) notFound();
+    const status = (caught as { status?: number } | null)?.status;
+    if (status === 404) notFound();
     throw caught;
   }
 

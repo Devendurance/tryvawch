@@ -13,6 +13,7 @@ Vawch reads invoices, finds what doesn't match, gets human approval, pays in tUS
 - Split workspace: **https://tryvawch.vercel.app/workspace**
 - Proof of Close: **https://tryvawch.vercel.app/close**
 - Sticker review: **https://tryvawch.vercel.app/stickers/preview.html**
+- Brand system: **https://tryvawch.vercel.app/brand/guide.html**
 - Figma screens: **https://www.figma.com/design/HL1Hp5jrCTKRhIadkBWAzK**
 
 The demo session is a signed httpOnly cookie. No wallet, faucet, or network switch. The API key stays on the server.

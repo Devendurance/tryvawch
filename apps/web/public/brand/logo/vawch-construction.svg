@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 560" role="img" aria-labelledby="vawch-construction-title">
+<title id="vawch-construction-title">Vawch mark construction</title>
+<style>
+  .label { font-family: Geist, system-ui, sans-serif; font-size: 13px; fill: #A8A49B; }
+  .label b { fill: #F4F1EA; font-weight: 600; }
+  .num { font-family: Geist Mono, monospace; font-size: 9px; font-weight: 500; fill: #1B0F09; }
+  .title { font-family: Georama, Geist, sans-serif; font-size: 26px; fill: #F4F1EA; font-weight: 600; letter-spacing: -.03em; }
+</style>
+<rect width="980" height="560" fill="#0D0E11"/>
+<text class="title" x="48" y="66">The paper face</text>
+<defs>
+  <linearGradient id="vawch-construction-bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#8A9AFF"/><stop offset=".55" stop-color="#5468FF"/><stop offset="1" stop-color="#2F43B8"/>
+  </linearGradient>
+  <clipPath id="vawch-construction-clip"><rect width="256" height="256" rx="58"/></clipPath>
+</defs>
+<g transform="translate(48 120)">
+  <rect width="256" height="256" rx="58" fill="url(#vawch-construction-bg)"/>
+  <g clip-path="url(#vawch-construction-clip)"><path d="M 0 88 C 52 48 104 112 160 78 C 200 54 228 62 256 48 L 256 0 L 0 0 Z" fill="#8A9AFF" opacity=".38"/></g>
+  <g transform="translate(128 128) scale(0.72) translate(-128 -128) rotate(-4 128 128)">
+    <path d="M 62 38 C 96 32 150 32 178 38 L 204 64 L 204 198 C 204 214 192 224 176 224 L 74 224 C 58 224 46 214 46 198 L 46 64 C 46 48 52 41 62 38 Z" fill="#F4E9D6"/>
+    <path d="M 178 38 L 204 64 L 178 64 Z" fill="#E4D5BC"/>
+    <ellipse cx="98" cy="138" rx="12" ry="15" fill="#141A33"/>
+    <ellipse cx="158" cy="138" rx="12" ry="15" fill="#141A33"/>
+    <ellipse cx="102" cy="133" rx="3.4" ry="3.4" fill="#FFF8EA"/>
+    <ellipse cx="162" cy="133" rx="3.4" ry="3.4" fill="#FFF8EA"/>
+    <circle cx="186" cy="190" r="22" fill="#D98A63"/>
+    <circle cx="186" cy="190" r="14" fill="none" stroke="#8E4426" stroke-opacity=".45" stroke-width="2"/>
+    <path d="M 176 190 L 183 197 L 196 182" fill="none" stroke="#8E4426" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</g>
+<g>
+  <circle cx="292" cy="140" r="11" fill="#D98A63"/><text class="num" x="292" y="140" text-anchor="middle" dominant-baseline="central">01</text>
+  <circle cx="100" cy="310" r="11" fill="#D98A63"/><text class="num" x="100" y="310" text-anchor="middle" dominant-baseline="central">02</text>
+  <circle cx="250" cy="170" r="11" fill="#D98A63"/><text class="num" x="250" y="170" text-anchor="middle" dominant-baseline="central">03</text>
+  <circle cx="250" cy="245" r="11" fill="#D98A63"/><text class="num" x="250" y="245" text-anchor="middle" dominant-baseline="central">04</text>
+  <circle cx="250" cy="310" r="11" fill="#D98A63"/><text class="num" x="250" y="310" text-anchor="middle" dominant-baseline="central">05</text>
+</g>
+<g>
+  <circle cx="380" cy="160" r="10" fill="#D98A63"/><text class="num" x="380" y="160" text-anchor="middle" dominant-baseline="central">01</text>
+  <text class="label" x="400" y="160"><tspan style="fill:#F4F1EA;font-weight:600">Blue square</tspan> = the vault</text>
+  <circle cx="380" cy="220" r="10" fill="#D98A63"/><text class="num" x="380" y="220" text-anchor="middle" dominant-baseline="central">02</text>
+  <text class="label" x="400" y="220"><tspan style="fill:#F4F1EA;font-weight:600">Paper</tspan> = the invoice</text>
+  <circle cx="380" cy="280" r="10" fill="#D98A63"/><text class="num" x="380" y="280" text-anchor="middle" dominant-baseline="central">03</text>
+  <text class="label" x="400" y="280"><tspan style="fill:#F4F1EA;font-weight:600">Fold</tspan> = the extraction</text>
+  <circle cx="380" cy="340" r="10" fill="#D98A63"/><text class="num" x="380" y="340" text-anchor="middle" dominant-baseline="central">04</text>
+  <text class="label" x="400" y="340"><tspan style="fill:#F4F1EA;font-weight:600">Two eyes</tspan> = the 4-eyes approval</text>
+  <circle cx="380" cy="400" r="10" fill="#D98A63"/><text class="num" x="380" y="400" text-anchor="middle" dominant-baseline="central">05</text>
+  <text class="label" x="400" y="400"><tspan style="fill:#F4F1EA;font-weight:600">Wax seal</tspan> = the proof of close</text>
+</g>
+<text class="label" x="48" y="522">The smallest true thing: an invoice is a claim. Vawch makes it proof.</text>
+</svg>

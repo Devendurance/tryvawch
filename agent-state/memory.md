@@ -35,3 +35,8 @@
 - Update `agent-state/` at checkpoints.
 - Skills canonical store is `~/.agents/skills`. The portable repo is `~/.cache/endy-skillset`.
 - `make-stickers` has one fixed hand-painted SVG style. Do not change the generator.
+- Local API tests need `DATABASE_URL`: `set -a; . ~/.config/vawch/neon.env; set +a`.
+- Brand mark: cream paper face on vault blue, ink eyes, clay wax seal lower right. Keep it upright. Wordmark is Georama 600, normal width, not the condensed default.
+- Brand assets live in `brand/` and are copied into `apps/web/public/brand/` plus `app/icon.svg` and `app/apple-icon.png`.
+- Lenis intercepts inner-pane wheel events. Any nested scroll area needs `data-lenis-prevent`.
+- Inner scroll panes also need `min-height: 0` on their grid/flex parents.

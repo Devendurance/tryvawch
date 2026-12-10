@@ -1,14 +1,8 @@
 import Link from "next/link";
+import { BrandMark } from "./BrandMark";
 
 export function Mark({ size = 32 }: { size?: number }) {
-  return (
-    <span className="mark" style={{ width: size, height: size }} aria-hidden="true">
-      <span className="mark-eyes">
-        <i />
-        <i />
-      </span>
-    </span>
-  );
+  return <BrandMark size={size} />;
 }
 
 export function Brand({ href = "/" }: { href?: string }) {

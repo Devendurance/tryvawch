@@ -8,7 +8,7 @@ import { createRun, runTask } from "../agents/orchestrator.js";
 import { subscribe } from "../agents/events.js";
 import { listInvoices } from "../agents/tools.js";
 
-const TASKS = new Set(["ingest_invoice", "explain_invoice", "reconcile", "prepare_close"]);
+const TASKS = new Set(["ingest_invoice", "explain_invoice", "reconcile", "prepare_close", "full_loop"]);
 
 function stepToEvent(step: {
   runId: string;

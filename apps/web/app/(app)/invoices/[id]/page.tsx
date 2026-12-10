@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { StatusPill } from "@/components/StatusPill";
 import { Sticker } from "@/components/Sticker";
 import { StagePaymentButton } from "@/components/StagePaymentButton";
-import { api, ApiError } from "@/lib/api";
+import { api } from "@/lib/api";
 import { amount, dateLabel, shortHash, timeLabel } from "@/lib/format";
 import type { Invoice } from "@/lib/types";
 
@@ -36,7 +36,8 @@ export default async function InvoicePage({ params }: { params: Promise<{ id: st
     const data = await api.invoice(id);
     invoice = data.invoice;
   } catch (caught) {
-    if (caught instanceof ApiError && caught.status === 404) notFound();
+    const status = (caught as { status?: number } | null)?.status;
+    if (status === 404) notFound();
     throw caught;
   }
 

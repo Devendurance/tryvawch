@@ -58,6 +58,7 @@ const STATUS: Record<string, { label: string; tone: Tone }> = {
   COMPLETED: { label: "Completed", tone: "sage" },
   RUNNING: { label: "Running", tone: "blue" },
   WAITING_FOR_APPROVAL: { label: "Waiting", tone: "honey" },
+  WAITING_FOR_REVIEW: { label: "Review", tone: "honey" },
   ANCHORED: { label: "Anchored", tone: "sage" },
   PENDING: { label: "Pending", tone: "honey" },
   VERIFIED: { label: "Verified", tone: "sage" },

@@ -1,9 +1,11 @@
 import { prisma } from "@vawch/db";
 import { ErrorCodes, VawchError } from "@vawch/shared";
+import { verifyVendorIdentity, type VendorIdentity } from "./identity.js";
 
 export interface VendorPayability {
   payable: boolean;
   reason?: string;
+  identity?: VendorIdentity;
 }
 
 export async function getVendorPayability(
@@ -21,9 +23,20 @@ export async function getVendorPayability(
     },
   });
 
-  if (!vendor) return { payable: false, reason: "Vendor not found." };
+  if (!vendor) {
+    return {
+      payable: false,
+      reason: "Vendor not found.",
+      identity: verifyVendorIdentity(null),
+    };
+  }
+  const identity = verifyVendorIdentity(vendor);
   if (vendor.status !== "VERIFIED") {
-    return { payable: false, reason: "Vendor is not verified yet." };
+    return {
+      payable: false,
+      reason: "Vendor is not verified yet.",
+      identity,
+    };
   }
 
   const pending = vendor.addressHistory[0];
@@ -32,15 +45,17 @@ export async function getVendorPayability(
       return {
         payable: false,
         reason: `Payout address change is in its 48-hour cool-off until ${pending.activateAfter.toISOString()}.`,
+        identity,
       };
     }
     return {
       payable: false,
       reason: "A payout address change is ready to activate. Activate it before paying.",
+      identity,
     };
   }
 
-  return { payable: true };
+  return { payable: true, identity };
 }
 
 export async function verifyVendor(workspaceId: string, vendorId: string) {

@@ -7,6 +7,16 @@ function hash(value: string): string {
   return createHash("sha256").update(value).digest("hex");
 }
 
+function vendorIdentity(
+  legalName: string | null,
+  name: string,
+  taxId: string | null,
+  payoutAddress: string,
+): string {
+  const material = `${legalName ?? name}|${taxId ?? ""}|${payoutAddress.toLowerCase()}`;
+  return `0x${createHash("sha256").update(material).digest("hex")}`;
+}
+
 async function main() {
   const workspace = await prisma.workspace.upsert({
     where: { slug: "demo" },
@@ -45,6 +55,12 @@ async function main() {
       legalName: "Acme Cloud Pte Ltd",
       taxId: "202312345K",
       payoutAddress: "0x1111111111111111111111111111111111111111",
+      identityHash: vendorIdentity(
+        "Acme Cloud Pte Ltd",
+        "Acme Cloud",
+        "202312345K",
+        "0x1111111111111111111111111111111111111111",
+      ),
       status: "VERIFIED" as const,
       verifiedAt: new Date(),
     },
@@ -53,6 +69,12 @@ async function main() {
       legalName: "Northwind Hosting LLC",
       taxId: "US-88-1234567",
       payoutAddress: "0x2222222222222222222222222222222222222222",
+      identityHash: vendorIdentity(
+        "Northwind Hosting LLC",
+        "Northwind Hosting",
+        "US-88-1234567",
+        "0x2222222222222222222222222222222222222222",
+      ),
       status: "VERIFIED" as const,
       verifiedAt: new Date(),
     },
@@ -61,6 +83,12 @@ async function main() {
       legalName: null,
       taxId: null,
       payoutAddress: "0x3333333333333333333333333333333333333333",
+      identityHash: vendorIdentity(
+        null,
+        "Suspicious Supply Co",
+        null,
+        "0x3333333333333333333333333333333333333333",
+      ),
       status: "PENDING" as const,
       verifiedAt: null,
     },
@@ -69,7 +97,7 @@ async function main() {
   for (const vendor of vendors) {
     await prisma.vendor.upsert({
       where: { workspaceId_name: { workspaceId: workspace.id, name: vendor.name } },
-      update: {},
+      update: { identityHash: vendor.identityHash },
       create: { workspaceId: workspace.id, ...vendor },
     });
   }

@@ -2594,3 +2594,127 @@ html {
     gap: 3px;
   }
 }
+
+/* not found */
+.not-found-page {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding: 28px 56px 48px;
+}
+.not-found-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.not-found-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+  max-width: 520px;
+  margin: 0 auto;
+}
+.not-found-card h1 {
+  font-family: var(--font-georama), var(--font-geist), sans-serif;
+  font-size: clamp(36px, 5vw, 56px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-weight: 600;
+}
+.not-found-card p {
+  color: var(--soft);
+  font-size: 14px;
+  line-height: 22px;
+  max-width: 420px;
+}
+.not-found-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 10px;
+}
+@media (max-width: 640px) {
+  .not-found-page {
+    padding: 20px 20px 40px;
+  }
+}
+
+/* workspace stability and scroll */
+.agent-timeline {
+  min-width: 0;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--clay) transparent;
+  scrollbar-gutter: stable;
+}
+.agent-card-head > div:first-child {
+  flex: 1;
+  min-width: 0;
+}
+.agent-card-head .pill {
+  flex: none;
+  min-width: 64px;
+  justify-content: center;
+}
+.agent-meta span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.workspace-run-head .btn {
+  min-width: 112px;
+  justify-content: center;
+}
+.workspace-controls .btn {
+  min-width: 124px;
+  justify-content: center;
+}
+.approval-banner .btn {
+  min-width: 168px;
+  justify-content: center;
+}
+.workspace-compose .btn {
+  min-width: 84px;
+  justify-content: center;
+}
+.approve-footer .btn {
+  min-width: 120px;
+  justify-content: center;
+}
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  background-clip: padding-box;
+}
+
+.agent-detail {
+  font-size: 9px;
+  line-height: 14px;
+  color: var(--soft);
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  border-radius: 30%;
+  background: linear-gradient(145deg, #8a9aff, #5468ff 55%, #2f43b8);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 8px 20px rgba(48, 66, 180, 0.28);
+  overflow: hidden;
+  flex: none;
+}
+.brand-mark svg {
+  display: block;
+}

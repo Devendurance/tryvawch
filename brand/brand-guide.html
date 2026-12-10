@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vawch · Brand system</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Georama:wght@400;500;600;700&display=swap');
+:root{
+  --ground:#0d0e11; --panel:#15161a; --panel2:#1b1c21; --panel3:#212228;
+  --ink:#f4f1ea; --soft:#a8a49b; --muted:#8a857d;
+  --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.14);
+  --vault:#5468ff; --vault-light:#8a9aff; --vault-deep:#2f43b8;
+  --paper:#f4e9d6; --paper-deep:#e4d5bc; --clay:#d98a63; --clay-deep:#8e4426;
+  --sage:#a9c49a; --honey:#e8c47a; --lav:#b9a7e8; --sky:#6f8a9e; --cloud:#d9d5c6;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scrollbar-color:var(--clay) transparent;scrollbar-width:thin}
+::-webkit-scrollbar{width:12px;height:12px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--clay),var(--honey));border-radius:999px;border:3px solid transparent;background-clip:padding-box}
+body{background:var(--ground);color:var(--ink);font-family:Geist,system-ui,sans-serif;font-size:16px;line-height:24px;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.mono{font-family:'Geist Mono',ui-monospace,monospace;font-size:12px;line-height:18px;letter-spacing:0}
+.meta{font-size:11px;line-height:16px;letter-spacing:.12em;text-transform:uppercase;font-weight:500}
+.muted{color:var(--muted)}.soft{color:var(--soft)}
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:14px 40px;background:color-mix(in srgb,var(--ground) 88%,transparent);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.brandline{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.03em}
+.brandline img{width:28px;height:28px;border-radius:9px}
+.topnav{display:flex;gap:20px;font-size:11px;color:var(--soft)}
+.topnav a:hover{color:var(--ink)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 48px}
+.hero{position:relative;min-height:92vh;display:flex;align-items:center;padding:72px 0 48px;overflow:hidden;background-image:linear-gradient(180deg,var(--ground) 0%,color-mix(in srgb,var(--ground) 58%,transparent) 46%,color-mix(in srgb,var(--ground) 26%,transparent) 100%),url('clouds/clouds-dark.png');background-size:cover;background-position:center}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:center;width:100%}
+.eyebrow{color:var(--clay);display:flex;align-items:center;gap:8px}
+.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:currentColor}
+.hero h1{font-family:Georama,Geist,sans-serif;font-size:clamp(56px,7vw,96px);line-height:.92;letter-spacing:-.05em;font-weight:600;margin:18px 0}
+.hero p{color:var(--soft);max-width:460px;font-size:17px;line-height:27px}
+.hero-lockup{width:min(680px,100%);margin:26px 0 8px}
+.hero-icon{width:min(300px,100%);margin-left:auto;filter:drop-shadow(0 28px 50px rgba(0,0,0,.35))}
+.hero-caption{margin-top:14px;text-align:right}
+section{padding:96px 0;border-top:1px solid var(--line)}
+.section-head{display:grid;grid-template-columns:1fr .8fr;gap:40px;align-items:end;margin-bottom:40px}
+.section-num{font-family:'Geist Mono',monospace;font-size:11px;color:var(--clay);letter-spacing:.12em}
+h2{font-family:Georama,Geist,sans-serif;font-size:clamp(36px,4vw,56px);line-height:.98;letter-spacing:-.04em;font-weight:600;margin-top:10px}
+.section-lede{color:var(--soft);font-size:14px;line-height:24px;max-width:400px;justify-self:end}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:24px;min-width:0}
+.card h3{font-size:18px;line-height:24px;letter-spacing:-.02em;font-weight:600;margin:12px 0 4px}
+.card p{font-size:12px;line-height:19px;color:var(--soft)}
+.span-3{grid-column:span 3}.span-4{grid-column:span 4}.span-5{grid-column:span 5}.span-6{grid-column:span 6}.span-7{grid-column:span 7}.span-8{grid-column:span 8}.span-12{grid-column:span 12}
+.logo-tile{display:flex;align-items:center;justify-content:center;min-height:220px;background:var(--panel2);border-radius:18px;padding:24px}
+.logo-tile img{max-height:160px;width:auto}
+.logo-tile.cream{background:var(--paper)}
+.logo-tile.blue{background:linear-gradient(145deg,#8a9aff,#5468ff 55%,#2f43b8)}
+.logo-tile img.app{max-height:180px;border-radius:24px;box-shadow:0 20px 40px rgba(0,0,0,.25)}
+.construction{width:100%;border-radius:20px;border:1px solid var(--line);overflow:hidden}
+.wordmark-large{width:100%;max-width:900px}
+.clearspace{position:relative;display:flex;align-items:center;justify-content:center;padding:44px;border:1px dashed rgba(217,138,99,.5);border-radius:20px;background:var(--panel2)}
+.clearspace img{width:min(520px,100%)}
+.clearspace .marker{position:absolute;inset:22px;border:1px dashed rgba(217,138,99,.22);border-radius:14px;pointer-events:none}
+.sizes{display:flex;align-items:flex-end;gap:28px;flex-wrap:wrap;margin-top:18px}
+.sizes img{width:auto}
+.swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.swatch{border-radius:18px;padding:18px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid var(--line)}
+.swatch .name{font-size:12px;font-weight:600}
+.swatch .hex{font-family:'Geist Mono',monospace;font-size:10px;opacity:.75}
+.swatch .role{font-size:10px;line-height:14px;opacity:.75}
+.type-spec{display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:start}
+.type-display{font-family:Georama,Geist,sans-serif;font-size:clamp(56px,7vw,96px);line-height:.9;letter-spacing:-.05em;font-weight:600}
+.type-rows{display:flex;flex-direction:column}
+.type-row{display:flex;justify-content:space-between;gap:20px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}
+.type-row span:last-child{color:var(--muted);font-family:'Geist Mono',monospace;font-size:10px;white-space:nowrap}
+.crew{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.crew-card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px;display:flex;align-items:center;gap:12px}
+.crew-card img{width:44px;height:44px;object-fit:contain}
+.crew-card .name{font-size:12px;font-weight:600}
+.crew-card .role{font-size:10px;line-height:14px;color:var(--muted);margin-top:2px}
+.paper-trail{display:flex;gap:14px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.paper-trail img{width:56px;height:56px;object-fit:contain}
+.cloud-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cloud-card{border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--panel)}
+.cloud-card img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.cloud-card .cap{padding:12px 16px;font-size:11px;color:var(--soft);display:flex;justify-content:space-between;gap:10px}
+.ui-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:12px 18px;font-size:13px;line-height:18px;font-weight:500;white-space:nowrap;border:0;cursor:pointer;font-family:inherit}
+.btn.primary{background:var(--ink);color:var(--ground)}
+.btn.clay{background:var(--clay);color:#1b0f09}
+.btn.secondary{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line2)}
+.btn.invert{background:var(--ink);color:var(--ground);box-shadow:inset 0 0 0 1px var(--ink)}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 10px;font-size:11px;line-height:16px;font-weight:500}
+.pill .dot{width:6px;height:6px;border-radius:50%;background:currentColor}
+.pill.sage{background:rgba(169,196,154,.12);color:var(--sage)}
+.pill.honey{background:rgba(232,196,122,.12);color:var(--honey)}
+.pill.clay{background:rgba(217,138,99,.12);color:var(--clay)}
+.pill.blue{background:rgba(109,134,255,.12);color:var(--blue)}
+.usage{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.usage-card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px;text-align:center}
+.usage-card img{height:90px;width:auto;margin:0 auto 12px}
+.usage-card .dont{position:relative;display:inline-block}
+.usage-card .dont::after{content:"";position:absolute;inset:-6px;background:linear-gradient(to bottom right,transparent 47%,#e2654f 47%,#e2654f 53%,transparent 53%)}
+.usage-card h4{font-size:12px;font-weight:600;margin-bottom:4px}
+.usage-card p{font-size:11px;line-height:16px;color:var(--muted)}
+.note-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:start}
+.note-grid img{width:100%;border-radius:20px;border:1px solid var(--line)}
+.note h3{font-family:Georama,Geist,sans-serif;font-size:26px;line-height:32px;letter-spacing:-.03em;margin-bottom:12px}
+.note p{font-size:13px;line-height:22px;color:var(--soft);margin-bottom:12px}
+.note .smallest{font-family:Georama,Geist,sans-serif;font-size:22px;line-height:28px;letter-spacing:-.02em;color:var(--ink);margin-top:20px}
+.footer{position:relative;padding:80px 0 32px;border-top:1px solid var(--line);overflow:hidden;background-image:linear-gradient(180deg,var(--ground) 0%,color-mix(in srgb,var(--ground) 50%,transparent) 45%,color-mix(in srgb,var(--ground) 24%,transparent) 100%),url('clouds/clouds-dark.png');background-size:cover;background-position:center}
+.footer-lockup{width:min(620px,100%);margin-bottom:32px}
+.footer-word{font-family:Georama,Geist,sans-serif;font-size:clamp(90px,18vw,240px);line-height:.72;letter-spacing:-.07em;font-weight:600;opacity:.94}
+.footer-bottom{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:36px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;font-size:11px;color:var(--soft);background:rgba(13,14,17,.55);backdrop-filter:blur(10px)}
+.footer-bottom a:hover{color:var(--ink)}
+@media(max-width:900px){
+  .topbar{padding:12px 20px}.topnav{display:none}
+  .wrap{padding:0 20px}
+  .hero{min-height:auto;padding:48px 0 32px}
+  .hero-grid,.section-head,.type-spec,.note-grid,.cloud-grid{grid-template-columns:1fr;gap:24px}
+  .section-lede{justify-self:start}
+  .span-3,.span-4,.span-5,.span-6,.span-7,.span-8{grid-column:span 12}
+  .swatches{grid-template-columns:repeat(2,1fr)}
+  .crew{grid-template-columns:repeat(2,1fr)}
+  .usage{grid-template-columns:1fr}
+  .hero-icon{margin:0 auto}
+  .hero-caption{text-align:center}
+  section{padding:64px 0}
+}
+@media(max-width:560px){
+  .swatches,.crew{grid-template-columns:1fr}
+  .sizes{gap:16px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brandline" href="#top"><img src="logo/vawch-app-icon.svg" alt="">Vawch <span class="meta muted" style="font-weight:400">Brand system</span></a>
+  <nav class="topnav">
+    <a href="#mark">Mark</a><a href="#wordmark">Wordmark</a><a href="#color">Color</a><a href="#type">Type</a><a href="#crew">Crew</a><a href="#cloud">Cloud</a><a href="#ui">UI</a><a href="#usage">Usage</a><a href="#note">Note</a>
+  </nav>
+  <span class="mono muted">2026</span>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="meta eyebrow"><span class="dot"></span>Brand system · Vawch</div>
+        <img class="hero-lockup" src="logo/vawch-lockup.svg" alt="Vawch lockup">
+        <h1>Small crew.<br>Big proof.</h1>
+        <p>Audit-grade accounts payable for stablecoin treasuries. The paper has a face. The face has proof.</p>
+      </div>
+      <div>
+        <img class="hero-icon" src="logo/vawch-app-icon.svg" alt="Vawch app icon">
+        <div class="hero-caption meta muted">App icon · favicon · 1024</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="mark">
+  <div class="wrap">
+    <div class="section-head">
+      <div><div class="section-num">01 / MARK</div><h2>The paper face.</h2></div>
+      <p class="section-lede">A sheet of paper that can prove itself. The invoice is the character. The eyes are the approval. The seal is the close.</p>
+    </div>
+    <div class="grid">
+      <div class="card span-4"><div class="logo-tile blue"><img class="app" src="logo/vawch-app-icon.svg" alt="Vawch app icon"></div><h3>App icon</h3><p>The vault. Blue, rounded, with the paper face centered and a soft seal.</p></div>
+      <div class="card span-4"><div class="logo-tile"><img src="logo/vawch-mark.svg" alt="Vawch mark"></div><h3>Primary mark</h3><p>Cream paper, ink eyes, clay seal. Use on dark grounds.</p></div>
+      <div class="card span-4"><div class="logo-tile cream"><img src="logo/vawch-mark-mono.svg" alt="Vawch mono mark"></div><h3>Mono</h3><p>One-color cutout for light grounds, print and stamps.</p></div>
+    </div>
+    <div class="grid" style="margin-top:14px">
+      <div class="card span-12"><img class="construction" src="logo/vawch-construction.svg" alt="Vawch mark construction"><div style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:14px"><span class="meta muted">Construction</span><a class="mono" href="logo/vawch-construction.svg" download>Download SVG ↓</a></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="wordmark">
+  <div class="wrap">
+    <div class="section-head">
+      <div><div class="section-num">02 / WORDMARK</div><h2>Vawch, set wide.</h2></div>
+      <p class="section-lede">Georama 600 at normal width. Bold enough to carry the proof, wide enough to feel like a desk, not a bank.</p>
+    </div>
+    <img class="wordmark-large" src="logo/vawch-wordmark-cream.svg" alt="Vawch wordmark">
+    <div class="grid" style="margin-top:28px">
+      <div class="card span-7"><div class="logo-tile" style="min-height:200px"><img src="logo/vawch-lockup.svg" alt="Vawch lockup" style="max-height:150px"></div><h3>Horizontal lockup</h3><p>Mark left, wordmark right. Optical height matched to the paper face.</p></div>
+      <div class="card span-5"><div class="clearspace"><span class="marker"></span><img src="logo/vawch-lockup.svg" alt="Vawch clear space"></div><h3>Clear space</h3><p>Keep the height of the wax seal free on every side. Never place text inside it.</p></div>
+    </div>
+    <div class="sizes">
+      <div><img src="logo/vawch-mark.svg" width="64" alt="Mark 64"><div class="meta muted" style="margin-top:8px">Mark · 64</div></div>
+      <div><img src="logo/vawch-mark.svg" width="40" alt="Mark 40"><div class="meta muted" style="margin-top:8px">Mark · 40</div></div>
+      <div><img src="logo/vawch-mark.svg" width="24" alt="Mark 24"><div class="meta muted" style="margin-top:8px">Minimum · 24</div></div>
+      <div><img src="logo/vawch-lockup.svg" width="220" alt="Lockup 220"><div class="meta muted" style="margin-top:8px">Lockup · 220</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="color">
+  <div class="wrap">
+    <div class="section-head">
+      <div><div class="section-num">03 / COLOR</div><h2>The vault, the paper, the seal.</h2></div>
+      <p class="section-lede">One blue for the vault. One cream for the paper. One clay for the proof. Everything else is a status or a crew color.</p>
+    </div>
+    <div class="swatches">
+      <div class="swatch" style="background:#5468ff;color:#fff"><div class="name">Vault blue</div><div class="hex">#5468FF</div><div class="role">Primary brand, app icon, links</div></div>
+      <div class="swatch" style="background:#f4e9d6;color:#16171a"><div class="name">Paper cream</div><div class="hex">#F4E9D6</div><div class="role">Mark, cards, light ground</div></div>
+      <div class="swatch" style="background:#16171a;color:#f4f1ea;border-color:rgba(255,255,255,.16)"><div class="name">Ink</div><div class="hex">#16171A</div><div class="role">Type, eyes, dark ground</div></div>
+      <div class="swatch" style="background:#d98a63;color:#1b0f09"><div class="name">Clay seal</div><div class="hex">#D98A63</div><div class="role">Proof, attention, one accent</div></div>
+      <div class="swatch" style="background:#a9c49a;color:#1b0f09"><div class="name">Sage</div><div class="hex">#A9C49A</div><div class="role">Ready, paid, verified</div></div>
+      <div class="swatch" style="background:#e8c47a;color:#1b0f09"><div class="name">Honey</div><div class="hex">#E8C47A</div><div class="role">Review, waiting, treasurer</div></div>
+      <div class="swatch" style="background:#b9a7e8;color:#1b0f09"><div class="name">Lavender</div><div class="hex">#B9A7E8</div><div class="role">Closer, secondary accent</div></div>
+      <div class="swatch" style="background:linear-gradient(145deg,#6f8a9e,#d9d5c6);color:#16171a"><div class="name">Cloud</div><div class="hex">#6F8A9E → #D9D5C6</div><div class="role">Dashboard and footer sky</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="type">
+  <div class="wrap">
+    <div class="section-head">
+      <div><div class="section-num">04 / TYPE</div><h2>Georama for the promise. Geist for the work.</h2></div>
+      <p class="section-lede">Display is wide and warm. The interface is quiet and exact. Figures and hashes are mono, tabular, never decorative.</p>
+    </div>
+    <div class="type-spec">
+      <div><div class="type-display">Small crew.<br>Big proof.</div><p class="soft" style="margin-top:18px;max-width:440px">Georama 600, 96/88, tracking -0.05em. Use for the hero, section heads, app titles and the footer wordmark.</p></div>
+      <div class="type-rows">
+        <div class="type-row"><span style="font-family:Georama,sans-serif;font-size:24px;font-weight:600">Good evening, Endurance</span><span>Georama 600 · 34/38</span></div>
+        <div class="type-row"><span style="font-size:16px">Every invoice, approval and payment in one quiet desk.</span><span>Geist 400 · 16/24</span></div>
+        <div class="type-row"><span style="font-size:14px;color:var(--soft)">Vendor verified. PO matched. Two approvers required.</span><span>Geist 400 · 14/22</span></div>
+        <div class="type-row"><span class="meta muted">Working · 3 tools</span><span>Geist 500 · 11/16 · 0.12em</span></div>
+        <div class="type-row"><span class="mono">0x56ef20e8…9f47 · 35 leaves</span><span>Geist Mono 400 · 12/18</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="crew">
+  <div class="wrap">
+    <div class="section-head">
+      <div><div class="section-num">05 / CREW</div><h2>Eight specialists. One bounded run.</h2></div>
+      <p class="section-lede">The agents are people-shaped, not robot-shaped. Each one has a face, a color and one prop. They are decorative in the marketing, real in the run.</p>
+    </div>
+    <div class="crew">
+      <div class="crew-card"><img src="stickers/clerk.svg" alt=""><div><div class="name">Clerk</div><div class="role">Reads the invoice, keeps the receipt.</div></div></div>
+      <div class="crew-card"><img src="stickers/scout.svg" alt=""><div><div class="name">Scout</div><div class="role">Vendor, identity, address history.</div></div></div>
+      <div class="crew-card"><img src="stickers/auditor.svg" alt=""><div><div class="name">Auditor</div><div class="role">PO, receipt, policy.</div></div></div>
+      <div class="crew-card"><img src="stickers/treasurer.svg" alt=""><div><div class="name">Treasurer</div><div class="role">Intent and approval route.</div></div></div>
+      <div class="crew-card"><img src="stickers/reconciler.svg" alt=""><div><div class="name">Reconciler</div><div class="role">Payment to ledger.</div></div></div>
+      <div class="crew-card"><img src="stickers/closer.svg" alt=""><div><div class="name">Closer</div><div class="role">Merkle tree and anchor.</div></div></div>
+      <div class="crew-card"><img src="stickers/chaser.svg" alt=""><div><div class="name">Chaser</div><div class="role">Exception queue and loop.</div></div></div>
+      <div class="crew-card"><img src="stickers/orchestrator.svg" alt=""><div><div class="name">Orchestrator</div><div class="role">Runs the sequence.</div></div></div>
+    </div>
+    <div class="paper-trail">
+      <span class="meta muted" style="margin-right:8px">Paper trail</span>
+      <img src="stickers/invoice.svg" alt="Invoice sticker"><img src="stickers/paper-plane.svg" alt="Paper plane sticker"><img src="stickers/wax-seal.svg" alt="Wax seal sticker"><img src="stickers/magnifier.svg" alt="Magnifier sticker"><img src="stickers/lockbox.svg" alt="Lockbox sticker"><img src="stickers/coin-stack.svg" alt="Coin stack sticker">
+    </div>
+  </div>
+</section>
+
+<section id="cloud">
+  <div class="wrap">
+    <div class="section-head">
+      <div><div class="section-num">06 / CLOUD</div><h2>The calm above the desk.</h2></div>
+      <p class="section-lede">A pixel-art sky for the dashboard and the footer. Dark at night, cream at dawn. The panels stay opaque, the sky stays quiet.</p>
+    </div>
+    <div class="cloud-grid">
+      <div class="cloud-card"><img src="clouds/clouds-dark.png" alt="Dark pixel-art clouds"><div class="cap"><span>Night sky</span><span class="mono">clouds-dark.png</span></div></div>
+      <div class="cloud-card"><img src="clouds/clouds-light.png" alt="Light pixel-art clouds"><div class="cap"><span>Dawn sky</span><span class="mono">clouds-light.png</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="ui">
+  <div class="wrap">
+    <div class="section-head">
+      <div><div class="section-num">07 / UI</div><h2>The same tokens, quieter.</h2></div>
+      <p class="section-lede">The app uses the mark's colors and the guide's type. One accent per screen. Hairlines, not shadows. Dark first, light second.</p>
+    </div>
+    <div class="grid">
+      <div class="card span-6"><div class="meta muted" style="margin-bottom:14px">Buttons</div><div class="ui-row"><button class="btn primary">Open the demo</button><button class="btn secondary">See the proof</button><button class="btn clay">Approve payment</button><button class="btn invert">Invert</button></div><p>Pills for status. The primary inverts on hover. Clay is the one attention color.</p></div>
+      <div class="card span-6"><div class="meta muted" style="margin-bottom:14px">Status</div><div class="ui-row"><span class="pill sage"><span class="dot"></span>Ready</span><span class="pill honey"><span class="dot"></span>Review</span><span class="pill clay"><span class="dot"></span>Blocked</span><span class="pill blue"><span class="dot"></span>Reconciled</span></div><p>Color is a status, not decoration. Always pair it with a word.</p></div>
+      <div class="card span-12"><div class="meta muted" style="margin-bottom:10px">Surfaces</div><div class="grid" style="gap:10px"><div class="card span-4" style="background:var(--panel2);border-radius:16px"><div class="mono muted">panel-2 · #1B1C21</div><div style="margin-top:8px;font-size:13px">Nested card</div></div><div class="card span-4" style="background:var(--panel);border-radius:16px"><div class="mono muted">panel · #15161A</div><div style="margin-top:8px;font-size:13px">Card</div></div><div class="card span-4" style="background:var(--ground);border-radius:16px"><div class="mono muted">ground · #0D0E11</div><div style="margin-top:8px;font-size:13px">Ground</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="usage">
+  <div class="wrap">
+    <div class="section-head">
+      <div><div class="section-num">08 / USAGE</div><h2>Keep the paper intact.</h2></div>
+      <p class="section-lede">The mark is a face. Do not rotate it, recolor the paper, add a mouth, or put the seal anywhere but the lower right.</p>
+    </div>
+    <div class="usage">
+      <div class="usage-card"><div class="dont"><img src="logo/vawch-mark.svg" alt="" style="transform:rotate(-18deg)"></div><h4>Don't rotate</h4><p>The eyes level with the desk. The mark stays upright.</p></div>
+      <div class="usage-card"><div class="dont"><img src="logo/vawch-mark.svg" alt="" style="filter:hue-rotate(120deg)"></div><h4>Don't recolor the paper</h4><p>Cream paper, ink eyes, clay seal. No gradients inside the mark.</p></div>
+      <div class="usage-card"><div class="dont"><img src="logo/vawch-mark.svg" alt="" style="filter:drop-shadow(0 0 18px #5468ff)"></div><h4>Don't add effects</h4><p>No glow, no bevel, no outline. The shadow is for the app icon only.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="note">
+  <div class="wrap">
+    <div class="section-head">
+      <div><div class="section-num">09 / DESIGN NOTE</div><h2>What the mark diagrams.</h2></div>
+      <p class="section-lede">The paper is the invoice. The fold is the extraction. The two eyes are the 4-eyes approval. The seal is the close. The blue square is the vault.</p>
+    </div>
+    <div class="note-grid">
+      <img src="logo/vawch-construction.svg" alt="Annotated Vawch mark">
+      <div class="note">
+        <h3>An invoice is a claim. Vawch makes it proof.</h3>
+        <p>Most AP marks draw money, a card or a check. Vawch starts with the document, because the document is where the lie enters. The paper face makes the invoice the main character. The folded corner is the extraction receipt: the first proof that the document was read.</p>
+        <p>The two eyes are the 4-eyes approval. They are wide and low, so the face reads at 24px and still feels like a small crew, not a corporate shield. The wax seal sits at the lower right, the same place a signature lands. It is the close, the Merkle root, the thing an auditor can verify.</p>
+        <p>The blue square is the vault. It is the only place the blue appears in the mark, so the brand's blue always means custody, never decoration. The wordmark is Georama 600, set wide and calm. It should feel like a desk with the work already done.</p>
+        <div class="smallest">The smallest true thing: the paper can prove itself.</div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <img class="footer-lockup" src="logo/vawch-lockup.svg" alt="Vawch lockup">
+    <div class="footer-word">Vawch</div>
+    <div class="footer-bottom">
+      <span>Brand system · 2026 · Georama / Geist</span>
+      <span><a href="logo/vawch-lockup.svg" download>Lockup SVG ↓</a> · <a href="logo/vawch-app-icon.svg" download>App icon ↓</a> · <a href="favicon/favicon.svg" download>Favicon ↓</a></span>
+      <span class="mono">SMALL CREW / BIG PROOF</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

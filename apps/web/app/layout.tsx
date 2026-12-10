@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Georama } from "next/font/google";
 import { cookies } from "next/headers";
 import { MascotDefs } from "@/components/Mascot";
@@ -24,9 +24,40 @@ const georama = Georama({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://tryvawch.vercel.app"),
   title: "Vawch · Audit-grade accounts payable",
   description:
     "Vawch reads invoices, checks policy, pays on Aevum, and closes the month with proof you can verify on-chain.",
+  openGraph: {
+    title: "Vawch · Small crew. Big proof.",
+    description:
+      "Audit-grade accounts payable. Real tUSD8 on QDay Aevum. A close proof an auditor can verify.",
+    url: "/",
+    siteName: "Vawch",
+    images: [
+      {
+        url: "/brand/og.png",
+        width: 1200,
+        height: 630,
+        alt: "Vawch · Small crew. Big proof.",
+      },
+    ],
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Vawch · Small crew. Big proof.",
+    description:
+      "Audit-grade accounts payable. Real tUSD8 on QDay Aevum. A close proof an auditor can verify.",
+    images: ["/brand/og.png"],
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#0d0e11" },
+    { media: "(prefers-color-scheme: light)", color: "#f6f4ef" },
+  ],
 };
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

@@ -1,54 +1,11 @@
 import { prisma } from "@vawch/db";
-import { hashLeaf } from "../services/merkle.js";
-import { publish } from "./events.js";
+import { emit, resetStepCounter } from "./steps.js";
 import {
   closePeriod,
   createIntentForInvoice,
   explainInvoice,
   reconcile,
 } from "./tools.js";
-
-const stepCounters = new Map<string, number>();
-
-async function emit(input: {
-  runId: string;
-  agent: string;
-  type: string;
-  payload: Record<string, unknown>;
-  toolName?: string;
-}) {
-  const stepIndex = stepCounters.get(input.runId) ?? 0;
-  stepCounters.set(input.runId, stepIndex + 1);
-  const timestamp = new Date().toISOString();
-  const hash = hashLeaf({
-    runId: input.runId,
-    agent: input.agent,
-    type: input.type,
-    payload: input.payload,
-    timestamp,
-  });
-
-  await prisma.agentStep.create({
-    data: {
-      runId: input.runId,
-      agent: input.agent,
-      stepIndex,
-      status: input.type,
-      toolName: input.toolName,
-      input: input.payload as object,
-      hash,
-    },
-  });
-
-  publish({
-    runId: input.runId,
-    agent: input.agent,
-    type: input.type as never,
-    payload: input.payload,
-    hash,
-    timestamp,
-  });
-}
 
 export async function createRun(input: {
   workspaceId: string;
@@ -69,7 +26,7 @@ export async function runTask(runId: string): Promise<void> {
   const run = await prisma.agentRun.findUnique({ where: { id: runId } });
   if (!run) return;
 
-  stepCounters.set(runId, 0);
+  resetStepCounter(runId);
   await prisma.agentRun.update({
     where: { id: runId },
     data: { status: "RUNNING", startedAt: new Date() },
@@ -93,15 +50,29 @@ export async function runTask(runId: string): Promise<void> {
       case "prepare_close":
         output = await runClose(runId, run.workspaceId, String(input.periodId ?? ""));
         break;
+      case "full_loop":
+        output = await runFullLoop(
+          runId,
+          run.workspaceId,
+          String(input.invoiceId ?? ""),
+          input.periodId ? String(input.periodId) : undefined,
+        );
+        break;
       default:
         throw new Error(`Unknown task: ${run.task}`);
     }
 
-    const waiting = output.waitingForApproval === true;
+    const waitingForReview = output.waitingForReview === true;
+    const waitingForApproval = output.waitingForApproval === true;
+    const status = waitingForReview
+      ? "WAITING_FOR_REVIEW"
+      : waitingForApproval
+        ? "WAITING_FOR_APPROVAL"
+        : "COMPLETED";
     await prisma.agentRun.update({
       where: { id: runId },
       data: {
-        status: waiting ? "WAITING_FOR_APPROVAL" : "COMPLETED",
+        status,
         output: output as object,
         finishedAt: new Date(),
       },
@@ -109,7 +80,11 @@ export async function runTask(runId: string): Promise<void> {
     await emit({
       runId,
       agent: "orchestrator",
-      type: waiting ? "run.waiting_for_approval" : "run.completed",
+      type: waitingForReview
+        ? "run.waiting_for_review"
+        : waitingForApproval
+          ? "run.waiting_for_approval"
+          : "run.completed",
       payload: output,
     });
   } catch (error) {
@@ -195,8 +170,28 @@ async function runIngest(runId: string, workspaceId: string, invoiceId: string) 
     payload: policy,
   });
 
-  if (policy.decision === "block") {
-    return { decision: policy.decision, reasons: policy.reasons };
+  if (policy.decision === "block" || duplicate.duplicate) {
+    const reason = duplicate.duplicate
+      ? (duplicate.reason ?? "A duplicate invoice was found.")
+      : policy.reasons.join(" ");
+    await emit({
+      runId,
+      agent: "chaser",
+      type: "chaser.loop",
+      toolName: "route_exception",
+      payload: {
+        loop: 1,
+        reason,
+        status: "waiting_for_person",
+        existingInvoiceId: duplicate.existingInvoiceId ?? null,
+      },
+    });
+    return {
+      decision: policy.decision,
+      reasons: policy.reasons,
+      loop: 1,
+      waitingForReview: true,
+    };
   }
 
   await emit({ runId, agent: "treasurer", type: "agent.spawned", payload: { task: "prepare payment" } });
@@ -236,6 +231,27 @@ async function runExplain(runId: string, workspaceId: string, invoiceId: string)
       payability: explanation.payability,
     },
   });
+  if (explanation.policy.decision === "block" || explanation.duplicate.duplicate) {
+    await emit({
+      runId,
+      agent: "chaser",
+      type: "chaser.loop",
+      toolName: "route_exception",
+      payload: {
+        loop: 1,
+        reason:
+          explanation.duplicate.reason ??
+          explanation.policy.reasons.join(" "),
+        status: "waiting_for_person",
+        existingInvoiceId: explanation.duplicate.existingInvoiceId ?? null,
+      },
+    });
+    return {
+      explanation: explanation.policy.reasons,
+      loop: 1,
+      waitingForReview: true,
+    };
+  }
   return { explanation: explanation.policy.reasons };
 }
 
@@ -263,4 +279,132 @@ async function runClose(runId: string, workspaceId: string, periodId: string) {
     payload: result,
   });
   return result;
+}
+
+async function waitForPayment(intentId: string, timeoutMs: number) {
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline) {
+    const payment = await prisma.payment.findFirst({
+      where: { intentId, status: "CONFIRMED" },
+    });
+    if (payment) return payment;
+    await new Promise((resolve) => setTimeout(resolve, 500));
+  }
+  return null;
+}
+
+async function runInspectClose(
+  runId: string,
+  workspaceId: string,
+  periodId: string,
+) {
+  await emit({
+    runId,
+    agent: "closer",
+    type: "agent.spawned",
+    payload: { task: "assemble close" },
+  });
+  const close = await prisma.closePeriod.findFirst({
+    where: { workspaceId, periodId },
+  });
+  if (!close) {
+    const payload = {
+      periodId,
+      status: "not_prepared",
+      reason: "No anchored close for this period.",
+    };
+    await emit({
+      runId,
+      agent: "closer",
+      type: "step.completed",
+      toolName: "inspect_close",
+      payload,
+    });
+    return { closer: "not_prepared", periodId };
+  }
+  const payload = {
+    periodId,
+    status: close.status,
+    root: close.root,
+    leafCount: close.leafCount,
+    anchorTx: close.anchorTx,
+  };
+  await emit({
+    runId,
+    agent: "closer",
+    type: "step.completed",
+    toolName: "inspect_close",
+    payload,
+  });
+  return {
+    closer: "anchored",
+    periodId,
+    closeRoot: close.root,
+    closeLeafCount: close.leafCount,
+    closeAnchorTx: close.anchorTx,
+  };
+}
+
+async function runFullLoop(
+  runId: string,
+  workspaceId: string,
+  invoiceId: string,
+  periodId?: string,
+) {
+  const ingest = await runIngest(runId, workspaceId, invoiceId);
+  if (ingest.waitingForReview) return ingest;
+
+  if (ingest.waitingForApproval) {
+    await emit({
+      runId,
+      agent: "reconciler",
+      type: "agent.waiting",
+      payload: {
+        task: "match payment",
+        reason: "Waiting for the payment to execute.",
+      },
+    });
+    await emit({
+      runId,
+      agent: "closer",
+      type: "agent.waiting",
+      payload: {
+        task: "assemble close",
+        reason: "Waiting for reconciliation.",
+      },
+    });
+    return { ...ingest, reconciler: "waiting", closer: "waiting" };
+  }
+
+  const intentId = String(ingest.intentId ?? "");
+  const payment = intentId ? await waitForPayment(intentId, 10_000) : null;
+  if (!payment) {
+    await emit({
+      runId,
+      agent: "reconciler",
+      type: "agent.waiting",
+      payload: {
+        task: "match payment",
+        reason: "Payment submitted, waiting for confirmation.",
+      },
+    });
+    await emit({
+      runId,
+      agent: "closer",
+      type: "agent.waiting",
+      payload: {
+        task: "assemble close",
+        reason: "Waiting for reconciliation.",
+      },
+    });
+    return { ...ingest, reconciler: "waiting", closer: "waiting" };
+  }
+
+  const reconciliation = await runReconcile(runId, workspaceId);
+  const close = await runInspectClose(
+    runId,
+    workspaceId,
+    periodId ?? new Date().toISOString().slice(0, 7),
+  );
+  return { ...ingest, ...reconciliation, ...close };
 }
