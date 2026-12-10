@@ -12,6 +12,7 @@ import type {
   VerifyResult,
   Workspace,
   RegistryAgent,
+  InvoiceExplanation,
 } from "./types";
 import { getSession } from "./session";
 
@@ -73,6 +74,7 @@ export const api = {
 
   invoices: () => request<{ invoices: Invoice[] }>("/invoices"),
   invoice: (id: string) => request<{ invoice: Invoice }>(`/invoices/${id}`),
+  invoiceExplain: (id: string) => request<InvoiceExplanation>(`/invoices/${id}/explain`),
 
   intents: () => request<{ intents: PaymentIntent[] }>("/payment-intents"),
   intentFull: (id: string) => request<{ intent: PaymentIntent }>(`/payment-intents/${id}/full`),

@@ -36,11 +36,11 @@ Show: the demo path, the stat row, the invoice table, the Proof of Close card, t
 
 ## 1:00 Workspace
 
-Open **/workspace**. Select the current **INV-DEMO-** invoice, attach an invoice with the paperclip, or upload the sample from `/invoices/new`.
+Open **/workspace**. Click **Review the inbox** first. The batch plan stages the clean invoice and holds the duplicates. Then select the current demo invoice, attach an invoice with the paperclip, or upload the sample from `/invoices/new`.
 
 Say: "This is the split workspace. Ask on the left, watch the crew on the right. Clerk extracts, Scout checks the vendor and duplicates, Auditor applies policy, Treasurer stages the intent."
 
-Show: the chat, the agent timeline, the stickers, the tool calls, the latency, the trace hashes.
+Show: the batch plan, the chat tool label, the agent timeline, the stickers, the tool calls, the latency, the trace hashes, and the Why card on the invoice.
 
 Say: "If the Auditor finds a duplicate, the run loops to the Chaser. The stop button cancels the run. If the invoice needs two people, the graph pauses at the human approval node."
 

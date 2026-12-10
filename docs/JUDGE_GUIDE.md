@@ -18,41 +18,44 @@ You land on the desk. Look at four things:
 
 - The greeting and the workspace name.
 - The stat row: awaiting review, scheduled, paid this month, proof leaves.
-- The invoice inbox. The current `INV-DEMO-` invoice is the one to follow.
+- The invoice inbox. The current demo invoice is the one to follow.
 - The Proof of Close card and the eight-agent crew.
 
 Why it matters: the desk is the AP inbox. The stat row is the month. The proof card is the close. The crew shows which agents have worked and which are waiting.
 
 ## 3. Open the invoice
 
-Click the current `INV-DEMO-` invoice.
+Click the current demo invoice.
 
 Look at:
 
+- The **Why** card: the agent's plain-language explanation, the next action, and the vendor history. It is generated from the policy, duplicate, payability and history facts, with a deterministic fallback.
 - The document itself, including the vendor, invoice number, PO, and total.
 - The extraction receipt: model, prompt version, document hash, response hash, confidence, corrections.
 - The policy checks: vendor verified, PO match, extraction confidence, payout address, duplicate scan.
 - The payment route: a 2-of-2 EIP-712 intent, already staged.
 
-Why it matters: the document is the claim. The extraction receipt is the proof that Vawch read the document and what it read. The policy checks are the controls. The payment route is the authorization object, not a payment yet. The payee comes from the vendor record, never from the invoice text, so a fake payout address inside the document cannot change where the money goes.
+Why it matters: the document is the claim. The extraction receipt is the proof that Vawch read the document and what it read. The policy checks are the controls. The Why card shows the agent's reasoning and the vendor's history, so a reviewer does not have to reconstruct it. The payment route is the authorization object, not a payment yet. The payee comes from the vendor record, never from the invoice text, so a fake payout address inside the document cannot change where the money goes.
 
 ## 4. Run the crew
 
 Open **Workspace** from the left rail or the demo path.
 
-Select the current `INV-DEMO-` invoice under “Run on” and click **Run the crew**.
+First click **Review the inbox**. The agent reviews the recent invoices, produces a batch plan, stages the clean ones, and holds the exceptions with a reason. The plan shows the staged, held and already-staged invoices in Mission Control. The current demo plan stages the clean `INV-BATCH-CLEAN-1` and holds the duplicate Acme invoices.
+
+Then select the current demo invoice under “Run on” and click **Run the crew**.
 
 Watch the graph:
 
 - Orchestrator starts the bounded sequence.
 - Clerk extracts the invoice and keeps the receipt.
-- Scout checks the vendor identity, address history, and duplicates.
+- Scout checks the vendor identity, address history, and duplicates, and shows the vendor history.
 - Auditor matches the PO and applies policy.
 - Treasurer prepares the EIP-712 intent.
 - Reconciler and Closer wait for the payment.
 - The graph pauses at the human approval node.
 
-Why it matters: the AI can read, explain, and stage. It cannot execute a payment. The pause is the control that makes the rest auditable.
+Why it matters: the AI can review a batch, read, explain, and stage. It cannot execute a payment. The batch plan and the pause are the controls that make the rest auditable.
 
 ## 5. Approve the payment
 
@@ -83,8 +86,10 @@ Why it matters: the close is a cryptographic commitment to the whole period. A c
 The workspace chat is not read-only.
 
 - Click the paperclip in the composer and attach an invoice. Vawch sends it through the same ingestion pipeline, writes the extraction receipt, and starts the full loop in Mission Control.
+- Type `Review the inbox`, or click the prompt. The agent stages the clean invoices, holds the exceptions, and shows the batch plan in Mission Control.
 - Type `Record a goods receipt for PO-1043`, or click the prompt. The Auditor logs the goods receipt and the run appears in Mission Control.
 - The chat can list invoices, explain a block, stage a payment intent, reconcile, and prepare a close.
+- The chat uses a bounded LLM tool router. The message shows the tool it used. The invoice Why card uses the same vendor history and policy facts.
 
 The chat cannot approve or execute a payment. That stays on the approval page, with the 4-eyes signatures.
 

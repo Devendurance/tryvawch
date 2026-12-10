@@ -54,6 +54,12 @@
 - The current demo cycle is `INV-DEMO-CYCLE-MXHOLDH7` at 1.25 tUSD8. The demo path invoice and approval links are stable redirects at `/demo/invoice` and `/demo/approval`.
 - The demo cycle uses the shared on-chain policy hash and a fresh PO per cycle. The treasury needs tQDAY for the return transfer, not tUSD8.
 - Chat actions: the paperclip uploads an invoice through the same ingestion pipeline and starts the full loop. `goods_receipt` records a goods receipt for a PO and shows an Auditor run. Chat cannot approve or execute.
+- The chat uses a bounded LLM tool router (`chat-router.ts`). It chooses from list, explain, stage, review inbox, goods receipt, reconcile, close and answer. The DeepSeek key is active through `OPENAI_API_KEY`; no new key is needed.
+- `review_inbox` is the batch task. It stages clean invoices, holds duplicates, unverified/low-confidence/PO-mismatch invoices with a reason, and writes a plan to Mission Control. The plan card shows staged, already staged and held rows.
+- The invoice Why card (`InvoiceWhy.tsx`) calls `/invoices/:id/explain`, which uses policy, duplicate, payability and `getVendorHistory`. The LLM writes the summary; the deterministic fallback always works.
+- The payee comes from the vendor record, never the invoice text. The Why card and the failure section make that explicit.
+- A late chat response must not overwrite a newer run. `runIntentRef` in the workspace guards this. The run load also checks `runIdRef` before setting state.
+- Current demo state: batch plan run `cmxi42je0000oeap29wrlnxyp` is latest, 1 staged, 5 held, 1 already. Batch clean `INV-BATCH-CLEAN-1` 1.10 pending intent `cmxi42k6j000seap2lk20yoz1`. Cycle `INV-DEMO-CYCLE-MXHOLDH7` 1.25 pending. Vault 3.00.
 - Shared ERC-8004 IdentityRegistry at `0xF45E7f39Caba1d2055f613970575a7e7069636Be`, version 2.0.0, name AgentIdentity, symbol AGENT. `/registry` reads `ownerOf`, `getAgentWallet` and `tokenURI`; the web route is `/api/vawch/registry/agents/:id`.
 - Vawch is registered as ERC-8004 agent #1878 on the shared registry, owner `0x63Ba...`, registration tx `0x49cd4dd2d497e977eff460ff821d5f2f3368abcf3941f92c99139996308c36d8`, agent URI `https://tryvawch.vercel.app/agent.json`. Reputation and validation are roadmap.
 - Business model: the demo treasury is a testnet faucet, not revenue. Production customers fund their own vault; Vawch earns from SaaS subscription or per-payment fees.

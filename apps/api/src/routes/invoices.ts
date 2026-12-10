@@ -7,6 +7,7 @@ import { documentText } from "../services/storage.js";
 import { extractInvoice } from "../services/extraction.js";
 import { buildExtractionReceipt } from "../services/receipts.js";
 import { ingestInvoice } from "../services/invoice-ingest.js";
+import { explainInvoiceWithContext } from "../services/invoice-explanation.js";
 
 function parseDate(value: string, field: string): Date {
   const date = new Date(value);
@@ -80,6 +81,12 @@ export async function invoiceRoutes(app: FastifyInstance): Promise<void> {
     });
     if (!invoice) throw new VawchError(ErrorCodes.NOT_FOUND, "Invoice not found", 404);
     return { invoice };
+  });
+
+  app.get("/invoices/:id/explain", async (request) => {
+    const workspace = await authenticate(request);
+    const { id } = request.params as { id: string };
+    return explainInvoiceWithContext(workspace.id, id);
   });
 
   app.post("/invoices/:id/extract", async (request) => {

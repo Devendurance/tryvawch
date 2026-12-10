@@ -7,6 +7,7 @@ import { hasLlm, llmText } from "../services/llm.js";
 import { createRun, runTask } from "../agents/orchestrator.js";
 import { subscribe } from "../agents/events.js";
 import { listInvoices } from "../agents/tools.js";
+import { routeChat } from "../services/chat-router.js";
 
 const TASKS = new Set([
   "ingest_invoice",
@@ -15,6 +16,7 @@ const TASKS = new Set([
   "prepare_close",
   "full_loop",
   "goods_receipt",
+  "review_inbox",
 ]);
 
 function stepToEvent(step: {
@@ -166,6 +168,138 @@ export async function agentRoutes(app: FastifyInstance): Promise<void> {
       return {
         reply: `Recording a goods receipt for ${poNumber}. The Auditor is logging it now.`,
         runId: run.id,
+        tool: "record_goods_receipt",
+      };
+    }
+
+    const routed = await routeChat({ workspaceId: workspace.id, message });
+    if (routed) {
+      if (routed.action === "list_invoices") {
+        const invoices = await listInvoices(workspace.id);
+        return {
+          reply: routed.reply ?? `You have ${invoices.length} recent invoices.`,
+          tool: "list_invoices",
+          invoices: invoices.map((invoice) => ({
+            id: invoice.id,
+            number: invoice.invoiceNumber,
+            vendor: invoice.vendor?.name ?? null,
+            total: invoice.total,
+            status: invoice.status,
+          })),
+        };
+      }
+      if (routed.action === "answer") {
+        return { reply: routed.reply, tool: "answer" };
+      }
+      if (routed.action === "review_inbox") {
+        const run = await createRun({
+          workspaceId: workspace.id,
+          task: "review_inbox",
+          input: {},
+        });
+        void runTask(run.id);
+        return {
+          reply:
+            "Reviewing the inbox now. I will stage the clean invoices and hold the exceptions.",
+          runId: run.id,
+          tool: "review_inbox",
+        };
+      }
+      if (routed.action === "explain_invoice") {
+        const run = await createRun({
+          workspaceId: workspace.id,
+          task: "explain_invoice",
+          input: { invoiceId: routed.invoiceId },
+        });
+        void runTask(run.id);
+        return {
+          reply: routed.reply ?? "Pulling the policy, vendor history and duplicate record.",
+          runId: run.id,
+          tool: "explain_invoice",
+        };
+      }
+      if (routed.action === "stage_payment") {
+        const run = await createRun({
+          workspaceId: workspace.id,
+          task: "ingest_invoice",
+          input: { invoiceId: routed.invoiceId },
+        });
+        void runTask(run.id);
+        return {
+          reply: routed.reply ?? "Preparing a payment intent. I will pause if it needs approval.",
+          runId: run.id,
+          tool: "stage_payment",
+        };
+      }
+      if (routed.action === "reconcile") {
+        const run = await createRun({
+          workspaceId: workspace.id,
+          task: "reconcile",
+          input: {},
+        });
+        void runTask(run.id);
+        return {
+          reply: routed.reply ?? "Reconciling confirmed payments now.",
+          runId: run.id,
+          tool: "reconcile",
+        };
+      }
+      if (routed.action === "prepare_close") {
+        const run = await createRun({
+          workspaceId: workspace.id,
+          task: "prepare_close",
+          input: { periodId: routed.periodId },
+        });
+        void runTask(run.id);
+        return {
+          reply: routed.reply ?? `Closing ${routed.periodId}. Building the Merkle tree now.`,
+          runId: run.id,
+          tool: "prepare_close",
+        };
+      }
+      if (routed.action === "record_goods_receipt") {
+        const po = await prisma.purchaseOrder.findUnique({
+          where: {
+            workspaceId_poNumber: {
+              workspaceId: workspace.id,
+              poNumber: routed.poNumber,
+            },
+          },
+        });
+        if (!po) {
+          return {
+            reply: `I could not find ${routed.poNumber} in this workspace.`,
+            tool: "record_goods_receipt",
+          };
+        }
+        const amount = routed.amount
+          ? parseUsd8(routed.amount.replace(/,/g, "")).toString()
+          : undefined;
+        const run = await createRun({
+          workspaceId: workspace.id,
+          task: "goods_receipt",
+          input: { poNumber: routed.poNumber, amount },
+        });
+        void runTask(run.id);
+        return {
+          reply: routed.reply ?? `Recording a goods receipt for ${routed.poNumber}.`,
+          runId: run.id,
+          tool: "record_goods_receipt",
+        };
+      }
+    }
+
+    if (lower.includes("review") && (lower.includes("inbox") || lower.includes("batch"))) {
+      const run = await createRun({
+        workspaceId: workspace.id,
+        task: "review_inbox",
+        input: {},
+      });
+      void runTask(run.id);
+      return {
+        reply: "Reviewing the inbox now. I will stage the clean invoices and hold the exceptions.",
+        runId: run.id,
+        tool: "review_inbox",
       };
     }
 
@@ -179,6 +313,7 @@ export async function agentRoutes(app: FastifyInstance): Promise<void> {
       return {
         reply: `Closing ${periodId}. I’m building the Merkle tree and anchoring it on Aevum now.`,
         runId: run.id,
+        tool: "prepare_close",
       };
     }
 
@@ -189,7 +324,7 @@ export async function agentRoutes(app: FastifyInstance): Promise<void> {
         input: {},
       });
       void runTask(run.id);
-      return { reply: "Reconciling confirmed payments now.", runId: run.id };
+      return { reply: "Reconciling confirmed payments now.", runId: run.id, tool: "reconcile" };
     }
 
     if (lower.includes("explain") && invoiceId) {
@@ -199,7 +334,11 @@ export async function agentRoutes(app: FastifyInstance): Promise<void> {
         input: { invoiceId },
       });
       void runTask(run.id);
-      return { reply: "Pulling the policy and vendor checks for that invoice.", runId: run.id };
+      return {
+        reply: "Pulling the policy and vendor checks for that invoice.",
+        runId: run.id,
+        tool: "explain_invoice",
+      };
     }
 
     if ((lower.includes("pay") || lower.includes("stage")) && invoiceId) {
@@ -212,6 +351,7 @@ export async function agentRoutes(app: FastifyInstance): Promise<void> {
       return {
         reply: "Preparing a payment intent. I’ll pause if it needs approval.",
         runId: run.id,
+        tool: "stage_payment",
       };
     }
 
@@ -219,6 +359,7 @@ export async function agentRoutes(app: FastifyInstance): Promise<void> {
       const invoices = await listInvoices(workspace.id);
       return {
         reply: `You have ${invoices.length} recent invoices.`,
+        tool: "list_invoices",
         invoices: invoices.map((invoice) => ({
           id: invoice.id,
           number: invoice.invoiceNumber,
@@ -244,7 +385,7 @@ export async function agentRoutes(app: FastifyInstance): Promise<void> {
             "You are Vawch, an accounts-payable assistant. Be concise and concrete. Never claim a payment was sent unless the context says it was.",
           user: `Recent invoices:\n${context}\n\nUser: ${message}`,
         });
-        return { reply: text };
+        return { reply: text, tool: "answer" };
       } catch {
         // Fall through to the deterministic help text.
       }
@@ -252,7 +393,8 @@ export async function agentRoutes(app: FastifyInstance): Promise<void> {
 
     return {
       reply:
-        "I can list invoices, explain why one is blocked, stage a payment, reconcile, or close a period. Try “explain <invoiceId>” or “close 2026-12”.",
+        "I can list invoices, explain why one is blocked, stage a payment, review the inbox, reconcile, or close a period. Try “review the inbox” or “explain INV-EMAIL-002”.",
+      tool: "answer",
     };
   });
 }

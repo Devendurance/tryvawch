@@ -20,6 +20,27 @@ type InvoiceOption = {
 type Message = {
   role: "user" | "agent" | "system" | "error";
   text: string;
+  tool?: string;
+};
+
+type BatchPlanEntry = {
+  invoiceId: string;
+  invoiceNumber: string;
+  vendor: string | null;
+  amount: string;
+  intentId?: string;
+  status?: string;
+  requiredApprovals?: number;
+  reason?: string;
+};
+
+type BatchPlan = {
+  summary: string;
+  reviewed: number;
+  staged: BatchPlanEntry[];
+  held: BatchPlanEntry[];
+  alreadyStaged: BatchPlanEntry[];
+  totalStaged: string;
 };
 
 const AGENTS: Array<{
@@ -67,6 +88,7 @@ const AGENTS: Array<{
 ];
 
 const QUICK = [
+  "Review the inbox",
   "Explain INV-EMAIL-002",
   "What is waiting for approval?",
   "Reconcile the confirmed payments",
@@ -151,27 +173,32 @@ export function Workspace({
   const startedRef = useRef(false);
   const messagesRef = useRef<HTMLDivElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
+  const runIdRef = useRef(runId);
+  const runIntentRef = useRef(0);
+  runIdRef.current = runId;
 
   useEffect(() => {
     if (!runId) return;
+    const requested = runId;
     let alive = true;
     let timer: number | undefined;
 
     const load = async () => {
       try {
-        const response = await fetch(`/api/vawch/agent-runs/${runId}`);
-        if (!alive) return;
+        const response = await fetch(`/api/vawch/agent-runs/${requested}`);
+        if (!alive || runIdRef.current !== requested) return;
         if (!response.ok) {
           setError("The run could not be loaded.");
           return;
         }
         const data = (await response.json()) as { run: AgentRun };
+        if (!alive || runIdRef.current !== requested) return;
         setRun(data.run);
         if (["QUEUED", "RUNNING"].includes(data.run.status)) {
           timer = window.setTimeout(load, 1500);
         }
       } catch {
-        if (alive) setError("The run could not be loaded.");
+        if (alive && runIdRef.current === requested) setError("The run could not be loaded.");
       }
     };
 
@@ -205,6 +232,7 @@ export function Workspace({
   }, [messages]);
 
   async function startRun(task: string, invoiceId?: string) {
+    runIntentRef.current += 1;
     setStarting(true);
     setError(null);
     try {
@@ -239,6 +267,7 @@ export function Workspace({
         {
           role: "system",
           text: `Started ${task.replaceAll("_", " ")}. The crew is working on the right.`,
+          tool: task,
         },
       ]);
     } catch (caught) {
@@ -272,6 +301,7 @@ export function Workspace({
         {
           role: "agent",
           text: `Ingested ${invoice.invoiceNumber}. The extraction receipt is written. I'm running the crew now.`,
+          tool: "ingest_invoice",
         },
       ]);
       router.refresh();
@@ -306,6 +336,7 @@ export function Workspace({
   async function sendText(text: string) {
     const trimmed = text.trim();
     if (!trimmed || sending) return;
+    const intent = runIntentRef.current;
     setMessages((current) => [...current, { role: "user", text: trimmed }]);
     setInput("");
     setSending(true);
@@ -319,6 +350,7 @@ export function Workspace({
       const data = (await response.json()) as {
         reply?: string;
         runId?: string;
+        tool?: string;
         error?: { message?: string };
       };
       if (!response.ok) {
@@ -329,9 +361,10 @@ export function Workspace({
         {
           role: "agent",
           text: data.reply ?? "I staged the next step. Check the run on the right.",
+          tool: data.tool,
         },
       ]);
-      if (data.runId) {
+      if (data.runId && runIntentRef.current === intent) {
         setRunId(data.runId);
         setTab("agents");
       }
@@ -374,6 +407,14 @@ export function Workspace({
   }
 
   const steps = run?.steps ?? [];
+  const batchPlan = run?.task === "review_inbox" ? (run.output as BatchPlan | null) : null;
+  const batchRows = batchPlan
+    ? [
+        ...batchPlan.staged.map((item) => ({ ...item, kind: "staged" as const })),
+        ...batchPlan.alreadyStaged.map((item) => ({ ...item, kind: "already" as const })),
+        ...batchPlan.held.map((item) => ({ ...item, kind: "held" as const })),
+      ].slice(0, 5)
+    : [];
   const output = run?.output as {
     decision?: string;
     executionMode?: string;
@@ -429,6 +470,11 @@ export function Workspace({
     if (step?.status.includes("waiting")) {
       return (payload.reason as string | undefined) ?? "Waiting";
     }
+    if (key === "orchestrator") {
+      if (run?.task === "review_inbox" && batchPlan?.summary) return batchPlan.summary;
+      const summary = payload.summary as string | undefined;
+      if (summary) return summary;
+    }
     if (key === "scout") {
       const payability = payload.payability as
         | {
@@ -439,13 +485,21 @@ export function Workspace({
             };
           }
         | undefined;
+      const history = payload.history as
+        { invoiceCount?: number; paidCount?: number; addressChanges?: number } | undefined;
+      const dup = payload.duplicate as { duplicate?: boolean } | undefined;
+      let base = "Vendor and duplicate checked";
       if (payability?.identity) {
-        return payability.identity.verified
+        base = payability.identity.verified
           ? `Identity ${payability.identity.source} · verified`
           : `Identity ${payability.identity.source} · ${payability.identity.reason}`;
+      } else if (dup?.duplicate) {
+        base = "Duplicate found";
       }
-      const dup = payload.duplicate as { duplicate?: boolean } | undefined;
-      return dup?.duplicate ? "Duplicate found" : "Vendor and duplicate checked";
+      if (history?.invoiceCount !== undefined) {
+        return `${base} · ${history.invoiceCount} invoices · ${history.paidCount ?? 0} paid`;
+      }
+      return base;
     }
     if (key === "auditor") {
       const decision = payload.decision as string | undefined;
@@ -464,6 +518,12 @@ export function Workspace({
     if (key === "treasurer") {
       const status = payload.status as string | undefined;
       return status ? `Intent: ${status}` : null;
+    }
+    if (key === "chaser") {
+      const reason = payload.reason as string | undefined;
+      const held = payload.held as number | undefined;
+      if (held !== undefined) return `${held} held for review`;
+      return reason ?? "Exception queue";
     }
     if (key === "reconciler") {
       const matched = payload.matched as number | undefined;
@@ -572,7 +632,12 @@ export function Workspace({
           <div className="workspace-messages" ref={messagesRef} data-lenis-prevent>
             {messages.map((message, index) => (
               <div className={`workspace-message ${message.role}`} key={`${message.role}-${index}`}>
-                {message.text}
+                <div>{message.text}</div>
+                {message.tool ? (
+                  <div className="workspace-message-tool">
+                    Tool: {message.tool.replaceAll("_", " ")}
+                  </div>
+                ) : null}
               </div>
             ))}
             {sending ? <div className="workspace-message system">The crew is thinking…</div> : null}
@@ -718,6 +783,53 @@ export function Workspace({
               {starting ? "Starting…" : "Run the crew"}
             </button>
           </div>
+
+          {batchPlan ? (
+            <div className="batch-plan">
+              <div className="batch-plan-head">
+                <div>
+                  <div className="meta muted">Batch plan</div>
+                  <div className="batch-plan-summary">{batchPlan.summary}</div>
+                </div>
+                <span className={`pill ${batchPlan.staged.length ? "sage" : "neutral"}`}>
+                  {batchPlan.staged.length} staged
+                </span>
+              </div>
+              <div className="batch-plan-list">
+                {batchRows.map((row) => (
+                  <div className="batch-plan-row" key={`${row.kind}-${row.invoiceId}`}>
+                    <span
+                      className={`pill ${
+                        row.kind === "staged" ? "sage" : row.kind === "held" ? "honey" : "neutral"
+                      }`}
+                    >
+                      {row.kind === "staged" ? "Staged" : row.kind === "held" ? "Held" : "Already"}
+                    </span>
+                    <span className="grow">
+                      {row.invoiceNumber}
+                      {row.vendor ? ` · ${row.vendor}` : ""}
+                    </span>
+                    <span className="mono">
+                      {row.kind === "held" ? row.reason : amount(row.amount)}
+                    </span>
+                  </div>
+                ))}
+                {batchPlan.staged.length + batchPlan.held.length + batchPlan.alreadyStaged.length >
+                batchRows.length ? (
+                  <div className="batch-plan-row">
+                    <span className="mono" style={{ color: "var(--muted)" }}>
+                      +
+                      {batchPlan.staged.length +
+                        batchPlan.held.length +
+                        batchPlan.alreadyStaged.length -
+                        batchRows.length}{" "}
+                      more
+                    </span>
+                  </div>
+                ) : null}
+              </div>
+            </div>
+          ) : null}
 
           <div className="agent-timeline" data-lenis-prevent>
             <div className="agent-row">

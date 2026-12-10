@@ -2,6 +2,7 @@ import { prisma } from "@vawch/db";
 import { emit, resetStepCounter } from "./steps.js";
 import { closePeriod, createIntentForInvoice, explainInvoice, reconcile } from "./tools.js";
 import { recordGoodsReceipt } from "../services/goods-receipts.js";
+import { getVendorHistory } from "../services/vendor-memory.js";
 
 export async function createRun(input: {
   workspaceId: string;
@@ -62,6 +63,9 @@ export async function runTask(runId: string): Promise<void> {
           input.amount ? String(input.amount) : undefined,
         );
         break;
+      case "review_inbox":
+        output = await runReviewInbox(runId, run.workspaceId);
+        break;
       default:
         throw new Error(`Unknown task: ${run.task}`);
     }
@@ -116,6 +120,145 @@ export async function runTask(runId: string): Promise<void> {
       payload: { error: message },
     });
   }
+}
+
+type BatchEntry = {
+  invoiceId: string;
+  invoiceNumber: string;
+  vendor: string | null;
+  amount: string;
+  intentId?: string;
+  status?: string;
+  requiredApprovals?: number;
+  reason?: string;
+};
+
+async function runReviewInbox(runId: string, workspaceId: string) {
+  const candidates = await prisma.invoice.findMany({
+    where: { workspaceId, status: { in: ["READY", "NEEDS_REVIEW"] } },
+    orderBy: { createdAt: "desc" },
+    take: 10,
+    include: {
+      vendor: true,
+      paymentIntents: { orderBy: { createdAt: "desc" } },
+    },
+  });
+
+  const staged: BatchEntry[] = [];
+  const held: BatchEntry[] = [];
+  const alreadyStaged: BatchEntry[] = [];
+
+  for (const invoice of candidates) {
+    const active = invoice.paymentIntents.find((intent) =>
+      ["PENDING_APPROVAL", "APPROVED", "SUBMITTED"].includes(intent.status),
+    );
+    if (active) {
+      alreadyStaged.push({
+        invoiceId: invoice.id,
+        invoiceNumber: invoice.invoiceNumber,
+        vendor: invoice.vendor?.name ?? null,
+        amount: invoice.total,
+        intentId: active.id,
+        status: active.status,
+        reason: "An intent already exists.",
+      });
+      continue;
+    }
+
+    const data = await explainInvoice(workspaceId, invoice.id);
+    const poMismatch = data.policy.reasons.some((reason) =>
+      reason.toLowerCase().includes("purchase order"),
+    );
+    const reason = data.duplicate.duplicate
+      ? (data.duplicate.reason ?? "Duplicate invoice.")
+      : data.policy.decision === "block"
+        ? data.policy.reasons.join(" ") || "Policy blocked the invoice."
+        : !data.payability.payable
+          ? (data.payability.reason ?? "Vendor is not payable.")
+          : (invoice.confidence ?? 0) < 0.8
+            ? "Extraction confidence is below 80%."
+            : poMismatch
+              ? "Invoice does not match the referenced purchase order."
+              : null;
+
+    if (reason) {
+      held.push({
+        invoiceId: invoice.id,
+        invoiceNumber: invoice.invoiceNumber,
+        vendor: invoice.vendor?.name ?? null,
+        amount: invoice.total,
+        reason,
+      });
+      await emit({
+        runId,
+        agent: "chaser",
+        type: "step.completed",
+        toolName: "batch_hold",
+        payload: { invoiceNumber: invoice.invoiceNumber, reason },
+      });
+      continue;
+    }
+
+    try {
+      const result = await createIntentForInvoice(workspaceId, invoice.id);
+      staged.push({
+        invoiceId: invoice.id,
+        invoiceNumber: invoice.invoiceNumber,
+        vendor: invoice.vendor?.name ?? null,
+        amount: invoice.total,
+        intentId: result.intent.id,
+        status: result.intent.status,
+        requiredApprovals: result.intent.requiredApprovals,
+      });
+      await emit({
+        runId,
+        agent: "treasurer",
+        type: "step.completed",
+        toolName: "batch_stage",
+        payload: {
+          invoiceNumber: invoice.invoiceNumber,
+          intentId: result.intent.id,
+          status: result.intent.status,
+          amount: invoice.total,
+        },
+      });
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "Could not stage the invoice.";
+      held.push({
+        invoiceId: invoice.id,
+        invoiceNumber: invoice.invoiceNumber,
+        vendor: invoice.vendor?.name ?? null,
+        amount: invoice.total,
+        reason: message,
+      });
+      await emit({
+        runId,
+        agent: "chaser",
+        type: "step.completed",
+        toolName: "batch_hold",
+        payload: { invoiceNumber: invoice.invoiceNumber, reason: message },
+      });
+    }
+  }
+
+  const summary = `Reviewed ${candidates.length} invoices. ${staged.length} staged, ${held.length} held, ${alreadyStaged.length} already staged.`;
+  const totalStaged = staged.reduce((sum, item) => sum + BigInt(item.amount), 0n).toString();
+  const plan = {
+    summary,
+    reviewed: candidates.length,
+    staged,
+    held,
+    alreadyStaged,
+    totalStaged,
+  };
+  await emit({
+    runId,
+    agent: "orchestrator",
+    type: "step.completed",
+    toolName: "review_inbox",
+    payload: plan,
+  });
+  return { decision: "batch", ...plan };
 }
 
 async function runGoodsReceipt(
@@ -199,12 +342,13 @@ async function runIngest(runId: string, workspaceId: string, invoiceId: string) 
       issueDate: invoice.issueDate,
     }),
   );
+  const history = invoice.vendorId ? await getVendorHistory(workspaceId, invoice.vendorId) : null;
   await emit({
     runId,
     agent: "scout",
     type: "step.completed",
     toolName: "check_vendor",
-    payload: { payability, duplicate },
+    payload: { payability, duplicate, history },
   });
 
   await emit({

@@ -240,3 +240,40 @@ export interface RegistryAgent {
   uri: string;
   chainId: number;
 }
+
+export interface InvoiceExplanation {
+  invoiceId: string;
+  invoiceNumber: string;
+  summary: string;
+  nextAction: string;
+  source: "llm" | "deterministic";
+  policy: {
+    decision: string;
+    reasons: string[];
+    requiredApprovals: number;
+    policyVersion: string;
+  };
+  duplicate: {
+    duplicate: boolean;
+    reason?: string;
+    existingInvoiceId?: string;
+  };
+  payability: {
+    payable: boolean;
+    reason?: string;
+    identity?: unknown;
+  };
+  history: {
+    invoiceCount: number;
+    paidCount: number;
+    totalPaid: string;
+    firstSeen: string | null;
+    lastSeen: string | null;
+    addressChanges: number;
+    lastAddressChange: string | null;
+    pendingAddressChange: {
+      newAddress: string;
+      activateAfter: string;
+    } | null;
+  } | null;
+}

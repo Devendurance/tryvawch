@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { StatusPill } from "@/components/StatusPill";
 import { Sticker } from "@/components/Sticker";
 import { StagePaymentButton } from "@/components/StagePaymentButton";
+import { InvoiceWhy } from "@/components/InvoiceWhy";
 import { api } from "@/lib/api";
 import { amount, dateLabel, shortHash, timeLabel } from "@/lib/format";
 import type { Invoice } from "@/lib/types";
@@ -393,6 +394,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ id: st
             minWidth: 0,
           }}
         >
+          <InvoiceWhy invoiceId={invoice.id} />
           <div className="card" style={{ padding: "16px 18px" }}>
             <div
               style={{

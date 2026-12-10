@@ -7,6 +7,7 @@ async function selectInvoice(page: Page, invoiceNumber: string) {
   const value = await option.getAttribute("value");
   if (!value) throw new Error(`No option found for ${invoiceNumber}`);
   await select.selectOption(value);
+  await expect(select).toHaveValue(value);
 }
 
 async function selectDemoInvoice(page: Page) {
@@ -20,6 +21,7 @@ async function selectDemoInvoice(page: Page) {
       const value = await option.getAttribute("value");
       if (value) {
         await select.selectOption(value);
+        await expect(select).toHaveValue(value);
         return;
       }
     }
@@ -91,11 +93,12 @@ test("workspace runs the crew, pauses, loops, scrolls and chats", async ({ page 
   expect(await timeline.evaluate((el) => el.scrollTop)).toBeGreaterThan(0);
 
   // Chat starts an explanation and returns a reply.
+  const agentCount = await page.locator(".workspace-message.agent").count();
   await page.getByRole("button", { name: "Explain INV-EMAIL-002" }).click();
   await expect(
     page.locator(".workspace-message.user", { hasText: "Explain INV-EMAIL-002" }),
   ).toBeVisible();
-  await expect(page.locator(".workspace-message.agent").last()).toBeVisible({
+  await expect(page.locator(".workspace-message.agent")).toHaveCount(agentCount + 1, {
     timeout: 20_000,
   });
 

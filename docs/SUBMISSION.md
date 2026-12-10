@@ -44,7 +44,10 @@ One loop, five proof points:
 - Every step is a real tool call, persisted in Postgres and streamed over SSE. Mission Control also keeps the full hashed trace.
 - The agent has no `execute_payment` tool. It can query, explain, stage, reconcile and prepare a close. The human or the on-chain policy approves.
 - Extraction is LLM-first with a deterministic fallback. The extraction receipt makes the model output auditable.
-- The chat bar can start a run, explain a decision, attach an invoice, record a goods receipt, reconcile, or prepare a close. The actions land in Mission Control.
+- The chat bar uses a bounded LLM tool router. It can list invoices, explain a block, stage a payment, review the inbox, record a goods receipt, reconcile, or prepare a close. It chooses only from the allowed tools and never approves or executes.
+- **Review the inbox** runs a batch review. The agent stages the clean invoices, holds duplicates, unverified vendors, low-confidence extractions and PO mismatches with a reason, and writes the full batch plan into Mission Control.
+- The invoice **Why** card uses persistent vendor memory: invoice count, paid count, address changes and the pending address change, plus the policy, duplicate and payability facts. The model writes the plain-language reason and next action; a deterministic fallback covers model failure.
+- The chat shows the tool it used under each agent reply, so the tool choice is visible.
 
 ## On-chain proof
 
@@ -77,6 +80,7 @@ The live app verifies a record locally and on-chain. The tamper test flips one b
 - Real extraction receipts, policy decisions, approvals, reconciliation and ledger rows.
 - Real Merkle root, anchor transaction, verification and tamper test.
 - Real agent runs with persisted, hashed steps and SSE.
+- Real bounded LLM tool routing, a batch inbox review, and persistent vendor memory in the invoice Why card.
 - Read-only integration with the shared ERC-8004 IdentityRegistry at `0xF45E7f39Caba1d2055f613970575a7e7069636Be`. `/registry` reads an agent's owner, payout wallet and URI on-chain.
 - Vawch is registered as ERC-8004 agent #1878 on the shared IdentityRegistry, with a live registration file at `/agent.json`.
 - The split workspace, the agent timeline, the Chaser loop and the approval pause all read real run state.
@@ -150,11 +154,11 @@ The full script is in `docs/demo-frontend.md`.
 
 | Check                    | Result                                                 |
 | ------------------------ | ------------------------------------------------------ |
-| API/shared tests         | 30 passed                                              |
+| API/shared tests         | 33 passed                                              |
 | Foundry tests            | 21 passed                                              |
 | Web typecheck            | Green                                                  |
 | Web production build     | Green                                                  |
-| Playwright judge path    | 2 passed (desktop + 390px)                             |
+| Playwright E2E           | 7 passed (desktop + 390px)                             |
 | Lighthouse accessibility | 1.0 on landing, desk, close, mission control, approval |
 
 ## How to run
@@ -172,12 +176,13 @@ The frontend and the backend now meet the rubric: one run covers all eight agent
 
 1. **One run across all eight agents. Done.** `full_loop` runs Clerk, Scout, Auditor and Treasurer, then resumes Reconciler and Closer after payment execution.
 2. **A real Chaser loop. Done.** Duplicates and exceptions persist `chaser.loop` with a loop count and `waiting_for_person`.
-3. **Vendor identity. Done.** The deterministic identity hash is compared in Scout and shown in the workspace. ERC-8004 registration is still roadmap.
-4. **A complete no-wallet 2-of-2. Done.** Both demo approver keys are on Vercel, the vault holds 2.00 tUSD8, and the current pending cycle `INV-DEMO-CYCLE-MXHOLDH7` is 1.25 so a judge can execute it.
+3. **Vendor identity. Done.** The deterministic identity hash is compared in Scout and shown in the workspace. Vawch is also registered as ERC-8004 agent #1878 on the shared registry; reputation and validation are roadmap.
+4. **A complete no-wallet 2-of-2. Done.** Both demo approver keys are on Vercel, the vault holds 3.00 tUSD8, and the batch clean invoice at 1.10 plus the cycle at 1.25 are pending.
 5. **A first-visit name gate and timezone greeting. Done.** The desk opens with the person's name and the time of day in their timezone.
 6. **Wallet mode. Done.** An injected wallet signs in, gets a fresh workspace keyed to its address, and signs the 2-of-2. The judge demo data is never shared with the wallet workspace.
 7. **A repeatable demo. Done.** The demo vendor pays a controlled treasury. The worker returns each payment to the vault, and the settled approval page offers **Run the demo again**, which stages a new cycle.
 8. **Chat actions. Done.** Attach an invoice from the workspace chat to ingest it and start the full loop, or record a goods receipt. Both create runs in Mission Control.
-9. **A production money model. Done.** The demo treasury is a testnet faucet, not revenue. Production customers fund their own vault, and Vawch earns from a workspace subscription or a per-payment fee.
-10. **Clean demo data. Done.** The two unknown-vendor test invoices were removed.
-11. **The video and the submission.** Record the 90-second cut and submit before 11 December, 08:00 UTC.
+9. **Agentic depth. Done.** The chat is a bounded LLM tool router. **Review the inbox** stages clean invoices, holds exceptions with a reason, and writes the plan into Mission Control. The invoice Why card uses persistent vendor memory and a grounded LLM explanation with a deterministic fallback.
+10. **A production money model. Done.** The demo treasury is a testnet faucet, not revenue. Production customers fund their own vault, and Vawch earns from a workspace subscription or a per-payment fee.
+11. **Clean demo data. Done.** The two unknown-vendor test invoices were removed.
+12. **The video and the submission.** Record the 90-second cut and submit before 11 December, 08:00 UTC.

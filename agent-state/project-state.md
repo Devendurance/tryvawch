@@ -62,6 +62,7 @@
 - Close and desk proof cards are workspace-scoped through `/close/latest`; no hardcoded demo records in wallet workspaces.
 - Demo recycling: the Northwind payout is a controlled treasury, the worker returns each demo payment to the vault, and the settled approval page stages a new cycle with **Run the demo again**.
 - Chat actions: the workspace paperclip ingests an invoice and starts the full loop, and the goods receipt command records a PO receipt in Mission Control.
+- Agentic depth: bounded LLM tool router, batch **Review the inbox** plan, persistent vendor memory, and the invoice Why card. The chat shows the tool used. The agent still cannot approve or execute.
 - Shared ERC-8004 registry read at `/registry`: owner, agent wallet and URI from `0xF45E…636Be`.
 - Vawch is registered as ERC-8004 agent #1878. The registry page defaults to it, and `/agent.json` is the live registration file.
 - Business model: the demo treasury is a testnet faucet. Production customers fund their own vault, and Vawch earns from a workspace subscription or a per-payment fee.
