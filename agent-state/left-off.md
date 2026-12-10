@@ -7,7 +7,7 @@
 - Sticker sets are done: paper trail wired in, agent crew alternate.
 - Lighthouse accessibility is 1.0 on landing, desk, close, mission control, and approval.
 - Playwright judge-path and mobile tests pass.
-- Next is the demo video and the DoraHacks submission.
+- Submission copy is in `docs/SUBMISSION.md`. Next is the demo video and the DoraHacks form.
 
 ## Done
 
@@ -25,10 +25,9 @@
 
 ## Next
 
-1. Record the demo video from `docs/demo-frontend.md`.
-2. Write the DoraHacks submission copy.
-3. Verify the submission package and repo are public and clean.
-4. Submit before 11 Dec 08:00 UTC.
+1. Record the demo video from `docs/demo-frontend.md` (90-second cut in `docs/SUBMISSION.md`).
+2. Verify the submission package and repo are public and clean.
+3. Submit before 11 Dec 08:00 UTC.
 
 ## Known issues
 
