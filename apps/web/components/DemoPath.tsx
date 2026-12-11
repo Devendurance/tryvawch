@@ -64,7 +64,16 @@ export function DemoPath({
           </Link>
         </span>
       ))}
-      <span className="demo-path-note">No wallet</span>
+      <Link
+        href="/judge"
+        className={`demo-step${pathname.startsWith("/judge") ? " on" : ""}`}
+        style={{ marginLeft: "auto" }}
+      >
+        Judge guide
+      </Link>
+      <span className="demo-path-note" style={{ marginLeft: 8 }}>
+        No wallet
+      </span>
     </nav>
   );
 }

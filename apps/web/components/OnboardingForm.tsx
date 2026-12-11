@@ -103,6 +103,10 @@ export function OnboardingForm({ next }: { next: string }) {
           <span>Testnet 44005</span>
           <span className="sep" />
           <span>No wallet needed</span>
+          <span className="sep" />
+          <Link href="/judge" style={{ color: "var(--clay)" }}>
+            Judge guide
+          </Link>
         </div>
       </div>
     </main>

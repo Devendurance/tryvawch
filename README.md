@@ -10,7 +10,8 @@ Vawch reads invoices, finds what doesn't match, gets human approval, pays in tUS
 
 - App: **https://tryvawch.vercel.app**
 - Start the judge path: **https://tryvawch.vercel.app/demo**
-- Judge guide: [docs/JUDGE_GUIDE.md](docs/JUDGE_GUIDE.md)
+- In-app judge guide: **https://tryvawch.vercel.app/judge**
+- Written judge guide: [docs/JUDGE_GUIDE.md](docs/JUDGE_GUIDE.md)
 - Split workspace: **https://tryvawch.vercel.app/workspace**
 - Proof of Close: **https://tryvawch.vercel.app/close**
 - Sticker review: **https://tryvawch.vercel.app/stickers/preview.html**

@@ -28,6 +28,7 @@ export function SiteFooter() {
             <Link href="/workspace">Workspace</Link>
             <Link href="/approvals">Approvals</Link>
             <Link href="/close">Proof of Close</Link>
+            <Link href="/judge">Judge guide</Link>
           </div>
           <div className="footer-col">
             <h3>Company</h3>

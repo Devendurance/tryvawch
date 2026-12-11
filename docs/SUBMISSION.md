@@ -14,6 +14,7 @@ Vawch is the exception-first AP desk for stablecoin-native businesses. It reads 
 | -------------- | --------------------------------------------------- |
 | Live app       | https://tryvawch.vercel.app                         |
 | Judge path     | https://tryvawch.vercel.app/demo                    |
+| In-app guide   | https://tryvawch.vercel.app/judge                   |
 | Judge guide    | docs/JUDGE_GUIDE.md                                 |
 | Proof of Close | https://tryvawch.vercel.app/close                   |
 | GitHub         | https://github.com/Devendurance/tryvawch            |

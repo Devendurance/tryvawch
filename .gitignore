@@ -14,3 +14,14 @@ broadcast/
 .vercel
 .env.local
 .env.*.local
+videos/**/*.mp4
+videos/**/*.webm
+videos/**/*.wav
+videos/**/*.mp3
+videos/**/frames/
+videos/**/hi_res/
+videos/**/sheets/
+videos/**/capture/
+videos/**/renders/
+videos/**/remotion/node_modules/
+videos/**/remotion/out/
