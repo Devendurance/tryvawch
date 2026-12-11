@@ -1,0 +1,302 @@
+[
+  {
+    "start": 0.0,
+    "end": 1.22,
+    "text": "Look at this crew."
+  },
+  {
+    "start": 1.463,
+    "end": 4.389,
+    "text": "Five little bots watching\nan accounts payable desk."
+  },
+  {
+    "start": 4.853,
+    "end": 6.177,
+    "text": "Seems quiet, right?"
+  },
+  {
+    "start": 6.478,
+    "end": 9.335,
+    "text": "Until a clean-looking\nPDF hits the inbox."
+  },
+  {
+    "start": 9.545,
+    "end": 15.85,
+    "text": "Between 2013 and 2015, Google and\nFacebook wired over 120 million dollars"
+  },
+  {
+    "start": 15.919,
+    "end": 17.173,
+    "text": "to a fake vendor."
+  },
+  {
+    "start": 17.417,
+    "end": 19.89,
+    "text": "Forged invoices, fake stamps."
+  },
+  {
+    "start": 20.133,
+    "end": 24.168,
+    "text": "And this November, a billion dollars\nin fake-invoice allegations hit"
+  },
+  {
+    "start": 24.174,
+    "end": 25.719,
+    "text": "a Jefferies-managed fund."
+  },
+  {
+    "start": 25.962,
+    "end": 28.389,
+    "text": "Different decade, exact same gap."
+  },
+  {
+    "start": 28.632,
+    "end": 30.421,
+    "text": "The invoices looked spotless."
+  },
+  {
+    "start": 30.722,
+    "end": 33.788,
+    "text": "Nobody could prove what was\nactually checked or approved."
+  },
+  {
+    "start": 34.097,
+    "end": 35.955,
+    "text": "An invoice is just a claim."
+  },
+  {
+    "start": 36.198,
+    "end": 37.639,
+    "text": "Vawch makes it proof."
+  },
+  {
+    "start": 37.882,
+    "end": 38.869,
+    "text": "Meet the crew:"
+  },
+  {
+    "start": 39.113,
+    "end": 43.328,
+    "text": "Clerk reads the file, Scout checks\nvendor identity and duplicates,"
+  },
+  {
+    "start": 43.431,
+    "end": 46.056,
+    "text": "Auditor checks the\npurchase order and policy,"
+  },
+  {
+    "start": 46.195,
+    "end": 49.342,
+    "text": "Treasurer stages the payment,\nand if anything looks off,"
+  },
+  {
+    "start": 49.48,
+    "end": 51.791,
+    "text": "Chaser loops it right back to a person."
+  },
+  {
+    "start": 52.102,
+    "end": 54.123,
+    "text": "Here is the rule that keeps it safe."
+  },
+  {
+    "start": 54.587,
+    "end": 57.223,
+    "text": "The agents read, verify, and stage."
+  },
+  {
+    "start": 57.361,
+    "end": 58.732,
+    "text": "They never hold a key."
+  },
+  {
+    "start": 59.103,
+    "end": 63.903,
+    "text": "Only two human signatures inside\non-chain policy can move tUSD8 from"
+  },
+  {
+    "start": 63.909,
+    "end": 64.781,
+    "text": "the vault."
+  },
+  {
+    "start": 65.041,
+    "end": 68.478,
+    "text": "This is Vawch running live\non QDay Aevum testnet."
+  },
+  {
+    "start": 69.035,
+    "end": 71.265,
+    "text": "First visit asks only for your name,"
+  },
+  {
+    "start": 71.299,
+    "end": 74.724,
+    "text": "greets you in your timezone, and\ndrops you straight onto the desk."
+  },
+  {
+    "start": 75.188,
+    "end": 78.509,
+    "text": "No wallet, no faucet, no network switch."
+  },
+  {
+    "start": 78.819,
+    "end": 82.024,
+    "text": "Open any invoice and\nyou get more than a PDF."
+  },
+  {
+    "start": 82.395,
+    "end": 85.855,
+    "text": "There is the extraction receipt\nwith document and prompt hashes,"
+  },
+  {
+    "start": 85.889,
+    "end": 88.366,
+    "text": "the policy checks, and the Why card,"
+  },
+  {
+    "start": 88.386,
+    "end": 92.113,
+    "text": "combining vendor history and\npolicy into a plain-language call."
+  },
+  {
+    "start": 92.576,
+    "end": 95.677,
+    "text": "And notice the payee comes from\nthe verified vendor record,"
+  },
+  {
+    "start": 95.862,
+    "end": 98.417,
+    "text": "never from text inside the PDF."
+  },
+  {
+    "start": 98.727,
+    "end": 102.942,
+    "text": "In the split workspace, Ask\nVawch uses a bounded tool router."
+  },
+  {
+    "start": 103.127,
+    "end": 106.855,
+    "text": "Click Review the inbox, and the\nagent builds a real batch plan:"
+  },
+  {
+    "start": 107.098,
+    "end": 111.185,
+    "text": "clean invoices staged, five\nduplicates held with reasons."
+  },
+  {
+    "start": 111.556,
+    "end": 114.865,
+    "text": "Run the crew on a duplicate\nand it loops to the Chaser."
+  },
+  {
+    "start": 115.538,
+    "end": 119.514,
+    "text": "Run it on a clean invoice above the\ncap and Mission Control pauses at"
+  },
+  {
+    "start": 119.509,
+    "end": 120.972,
+    "text": "the locked approval node."
+  },
+  {
+    "start": 121.283,
+    "end": 122.921,
+    "text": "Click Review and approve."
+  },
+  {
+    "start": 123.477,
+    "end": 128.124,
+    "text": "Two EIP-712 signatures land,\nthe relayer submits to Aevum,"
+  },
+  {
+    "start": 128.144,
+    "end": 131.559,
+    "text": "and real tUSD8 settles\non-chain from the vault."
+  },
+  {
+    "start": 132.022,
+    "end": 136.052,
+    "text": "Once it confirms, the demo treasury\nautomatically returns the funds,"
+  },
+  {
+    "start": 136.086,
+    "end": 138.931,
+    "text": "so the next judge can\nclick Run the demo again."
+  },
+  {
+    "start": 139.24,
+    "end": 142.991,
+    "text": "Every settled payment reconciles\nstraight into the period close:"
+  },
+  {
+    "start": 143.292,
+    "end": 147.147,
+    "text": "thirty-five leaves hashed into\na Merkle root anchored on Aevum."
+  },
+  {
+    "start": 147.611,
+    "end": 151.57,
+    "text": "Click Verify record and both\nlocal and on-chain checks match."
+  },
+  {
+    "start": 151.872,
+    "end": 156.017,
+    "text": "Flip one bit with Tamper test and\nthe proof fails closed immediately."
+  },
+  {
+    "start": 156.318,
+    "end": 160.304,
+    "text": "Even Vawch's own agent\nidentity, number 1878,"
+  },
+  {
+    "start": 160.324,
+    "end": 164.504,
+    "text": "is live on QDay's shared\nERC-8004 registry."
+  },
+  {
+    "start": 164.814,
+    "end": 168.402,
+    "text": "Thirty-three API tests,\ntwenty-one Foundry tests,"
+  },
+  {
+    "start": 168.506,
+    "end": 172.644,
+    "text": "seven end-to-end browser checks,\nand a real on-chain over-cap revert"
+  },
+  {
+    "start": 172.662,
+    "end": 174.149,
+    "text": "you can inspect yourself."
+  },
+  {
+    "start": 174.961,
+    "end": 178.201,
+    "text": "Vawch is live on QDay\nAevum testnet today."
+  },
+  {
+    "start": 178.502,
+    "end": 183.128,
+    "text": "Demo auth uses a signed cookie, image\nOCR and full account abstraction"
+  },
+  {
+    "start": 183.134,
+    "end": 185.334,
+    "text": "are on the roadmap, and every contract,"
+  },
+  {
+    "start": 185.34,
+    "end": 187.094,
+    "text": "hash, and test is public."
+  },
+  {
+    "start": 187.465,
+    "end": 188.986,
+    "text": "An invoice is a claim."
+  },
+  {
+    "start": 189.357,
+    "end": 191.285,
+    "text": "Vawch makes it proof."
+  }
+]

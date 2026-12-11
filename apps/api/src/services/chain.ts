@@ -56,3 +56,22 @@ export function walletFor(account: Account): WalletClient {
     transport: http(env.RPC_URL),
   });
 }
+
+const DEFAULT_AEVUM_GAS_PRICE = 1_200_000_000n;
+
+/**
+ * Queries chain gas price with a short timeout, falling back to Aevum's
+ * standard 1.2 gwei legacy price if the RPC gas oracle stalls.
+ */
+export async function safeGasPrice(): Promise<bigint> {
+  try {
+    return await Promise.race([
+      publicClient.getGasPrice(),
+      new Promise<bigint>((_, reject) =>
+        setTimeout(() => reject(new Error("getGasPrice timeout")), 2500),
+      ),
+    ]);
+  } catch {
+    return DEFAULT_AEVUM_GAS_PRICE;
+  }
+}

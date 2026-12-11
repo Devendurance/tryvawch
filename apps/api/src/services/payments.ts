@@ -3,7 +3,7 @@ import { prisma } from "@vawch/db";
 import { ErrorCodes, VawchError, type PaymentIntentTypedData } from "@vawch/shared";
 import { env } from "../env.js";
 import { resumeFullLoop } from "../agents/resume.js";
-import { agentAccount, aevum, publicClient, relayerAccount, walletFor } from "./chain.js";
+import { agentAccount, aevum, publicClient, relayerAccount, safeGasPrice, walletFor } from "./chain.js";
 import { enqueueJob } from "./jobs.js";
 import { vaultAddress } from "./intents.js";
 
@@ -115,6 +115,7 @@ export async function executeIntent(intentId: string) {
   }
   const relayer = relayerAccount();
   const wallet = walletFor(relayer);
+  const gasPrice = await safeGasPrice();
 
   let hash: Hex;
   try {
@@ -141,6 +142,7 @@ export async function executeIntent(intentId: string) {
         account: relayer,
         chain: aevum,
         type: "legacy",
+        gasPrice,
       });
     } else {
       const signatures = intent.approvals
@@ -157,6 +159,7 @@ export async function executeIntent(intentId: string) {
         account: relayer,
         chain: aevum,
         type: "legacy",
+        gasPrice,
       });
     }
   } catch (error) {

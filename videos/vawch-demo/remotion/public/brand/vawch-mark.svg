@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="vawch-mark-title">
+<title id="vawch-mark-title">Vawch mark</title>
+<defs>
+  <filter id="vawch-mark-shadow" x="-40%" y="-40%" width="180%" height="180%">
+    <feDropShadow dx="0" dy="7" stdDeviation="7" flood-color="#0A1030" flood-opacity=".18"/>
+  </filter>
+</defs>
+<g filter="url(#vawch-mark-shadow)">
+  <path d="M 62 38 C 96 32 150 32 178 38 L 204 64 L 204 198 C 204 214 192 224 176 224 L 74 224 C 58 224 46 214 46 198 L 46 64 C 46 48 52 41 62 38 Z" fill="#F4E9D6"/>
+  <path d="M 178 38 L 204 64 L 178 64 Z" fill="#E4D5BC"/>
+</g>
+<ellipse cx="98" cy="138" rx="12" ry="15" fill="#16171A"/>
+<ellipse cx="158" cy="138" rx="12" ry="15" fill="#16171A"/>
+<ellipse cx="102" cy="133" rx="3.4" ry="3.4" fill="#FFF8EA"/>
+<ellipse cx="162" cy="133" rx="3.4" ry="3.4" fill="#FFF8EA"/>
+<circle cx="186" cy="190" r="22" fill="#D98A63"/>
+<circle cx="186" cy="190" r="14" fill="none" stroke="#8E4426" stroke-opacity=".45" stroke-width="2"/>
+<path d="M 176 190 L 183 197 L 196 182" fill="none" stroke="#8E4426" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

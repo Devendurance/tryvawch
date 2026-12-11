@@ -2,7 +2,7 @@ import { createHash, randomBytes } from "node:crypto";
 import { parseAbi } from "viem";
 import { prisma } from "@vawch/db";
 import { env } from "../env.js";
-import { aevum, publicClient, vaultOwnerAccount, walletFor } from "./chain.js";
+import { aevum, publicClient, safeGasPrice, vaultOwnerAccount, walletFor } from "./chain.js";
 
 const vaultAbi = parseAbi([
   "function setApprover(address approver, bool allowed)",
@@ -41,6 +41,7 @@ export async function ensureVaultApprover(address: `0x${string}`): Promise<Vault
       account: owner,
       chain: aevum,
       type: "legacy",
+      gasPrice: await safeGasPrice(),
     });
     // Do not block the login on the receipt. The transaction confirms in the
     // background while the person sets up their workspace.
@@ -76,6 +77,7 @@ export async function ensureVaultPayee(payee: `0x${string}`): Promise<VaultWrite
       account: owner,
       chain: aevum,
       type: "legacy",
+      gasPrice: await safeGasPrice(),
     });
     return { ok: true, already: false, txHash: hash };
   } catch (error) {

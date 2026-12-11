@@ -1,0 +1,2400 @@
+{
+  "total_duration": 191.596,
+  "scenes": [
+    {
+      "slug": "01_hook",
+      "start": 0.0,
+      "speech_end": 9.195,
+      "scene_end": 9.545,
+      "duration": 9.195,
+      "pause_after": 0.35,
+      "text": "Look at this crew. Five little bots watching an accounts payable desk. Seems quiet, right? Until a clean-looking PDF hits the inbox.",
+      "words": [
+        {
+          "word": "Look",
+          "start": 0.0,
+          "end": 0.209
+        },
+        {
+          "word": "at",
+          "start": 0.244,
+          "end": 0.29
+        },
+        {
+          "word": "this",
+          "start": 0.325,
+          "end": 0.453
+        },
+        {
+          "word": "crew.",
+          "start": 0.522,
+          "end": 1.08
+        },
+        {
+          "word": "Five",
+          "start": 1.463,
+          "end": 1.8
+        },
+        {
+          "word": "little",
+          "start": 1.834,
+          "end": 2.043
+        },
+        {
+          "word": "bots",
+          "start": 2.09,
+          "end": 2.38
+        },
+        {
+          "word": "watching",
+          "start": 2.426,
+          "end": 2.705
+        },
+        {
+          "word": "an",
+          "start": 2.752,
+          "end": 2.81
+        },
+        {
+          "word": "accounts",
+          "start": 2.844,
+          "end": 3.262
+        },
+        {
+          "word": "payable",
+          "start": 3.309,
+          "end": 3.704
+        },
+        {
+          "word": "desk.",
+          "start": 3.75,
+          "end": 4.249
+        },
+        {
+          "word": "Seems",
+          "start": 4.853,
+          "end": 5.166
+        },
+        {
+          "word": "quiet,",
+          "start": 5.224,
+          "end": 5.619
+        },
+        {
+          "word": "right?",
+          "start": 5.654,
+          "end": 6.037
+        },
+        {
+          "word": "Until",
+          "start": 6.478,
+          "end": 6.769
+        },
+        {
+          "word": "a",
+          "start": 6.815,
+          "end": 6.838
+        },
+        {
+          "word": "clean-looking",
+          "start": 6.896,
+          "end": 7.442
+        },
+        {
+          "word": "PDF",
+          "start": 7.512,
+          "end": 8.057
+        },
+        {
+          "word": "hits",
+          "start": 8.139,
+          "end": 8.336
+        },
+        {
+          "word": "the",
+          "start": 8.382,
+          "end": 8.452
+        },
+        {
+          "word": "inbox.",
+          "start": 8.51,
+          "end": 9.195
+        }
+      ]
+    },
+    {
+      "slug": "02_pas",
+      "start": 9.545,
+      "speech_end": 33.647,
+      "scene_end": 34.097,
+      "duration": 24.102,
+      "pause_after": 0.45,
+      "text": "Between 2013 and 2015, Google and Facebook wired over 120 million dollars to a fake vendor. Forged invoices, fake stamps. And this November, a billion dollars in fake-invoice allegations hit a Jefferies-managed fund. Different decade, exact same gap. The invoices looked spotless. Nobody could prove what was actually checked or approved.",
+      "words": [
+        {
+          "word": "Between",
+          "start": 9.545,
+          "end": 9.87
+        },
+        {
+          "word": "2013",
+          "start": 9.917,
+          "end": 10.799
+        },
+        {
+          "word": "and",
+          "start": 10.857,
+          "end": 10.927
+        },
+        {
+          "word": "2015,",
+          "start": 10.985,
+          "end": 12.192
+        },
+        {
+          "word": "Google",
+          "start": 12.401,
+          "end": 12.749
+        },
+        {
+          "word": "and",
+          "start": 12.773,
+          "end": 12.842
+        },
+        {
+          "word": "Facebook",
+          "start": 12.912,
+          "end": 13.365
+        },
+        {
+          "word": "wired",
+          "start": 13.574,
+          "end": 13.922
+        },
+        {
+          "word": "over",
+          "start": 13.98,
+          "end": 14.177
+        },
+        {
+          "word": "120",
+          "start": 14.259,
+          "end": 14.886
+        },
+        {
+          "word": "million",
+          "start": 14.967,
+          "end": 15.234
+        },
+        {
+          "word": "dollars",
+          "start": 15.292,
+          "end": 15.71
+        },
+        {
+          "word": "to",
+          "start": 15.919,
+          "end": 16.035
+        },
+        {
+          "word": "a",
+          "start": 16.105,
+          "end": 16.128
+        },
+        {
+          "word": "fake",
+          "start": 16.198,
+          "end": 16.453
+        },
+        {
+          "word": "vendor.",
+          "start": 16.488,
+          "end": 17.033
+        },
+        {
+          "word": "Forged",
+          "start": 17.417,
+          "end": 17.8
+        },
+        {
+          "word": "invoices,",
+          "start": 17.858,
+          "end": 18.578
+        },
+        {
+          "word": "fake",
+          "start": 18.856,
+          "end": 19.146
+        },
+        {
+          "word": "stamps.",
+          "start": 19.17,
+          "end": 19.75
+        },
+        {
+          "word": "And",
+          "start": 20.133,
+          "end": 20.273
+        },
+        {
+          "word": "this",
+          "start": 20.331,
+          "end": 20.47
+        },
+        {
+          "word": "November,",
+          "start": 20.54,
+          "end": 21.12
+        },
+        {
+          "word": "a",
+          "start": 21.178,
+          "end": 21.236
+        },
+        {
+          "word": "billion",
+          "start": 21.352,
+          "end": 21.689
+        },
+        {
+          "word": "dollars",
+          "start": 21.747,
+          "end": 22.072
+        },
+        {
+          "word": "in",
+          "start": 22.119,
+          "end": 22.188
+        },
+        {
+          "word": "fake-invoice",
+          "start": 22.27,
+          "end": 23.013
+        },
+        {
+          "word": "allegations",
+          "start": 23.059,
+          "end": 23.733
+        },
+        {
+          "word": "hit",
+          "start": 23.977,
+          "end": 24.128
+        },
+        {
+          "word": "a",
+          "start": 24.174,
+          "end": 24.197
+        },
+        {
+          "word": "Jefferies-managed",
+          "start": 24.267,
+          "end": 25.091
+        },
+        {
+          "word": "fund.",
+          "start": 25.149,
+          "end": 25.579
+        },
+        {
+          "word": "Different",
+          "start": 25.962,
+          "end": 26.299
+        },
+        {
+          "word": "decade,",
+          "start": 26.345,
+          "end": 26.902
+        },
+        {
+          "word": "exact",
+          "start": 27.018,
+          "end": 27.46
+        },
+        {
+          "word": "same",
+          "start": 27.518,
+          "end": 27.761
+        },
+        {
+          "word": "gap.",
+          "start": 27.82,
+          "end": 28.249
+        },
+        {
+          "word": "The",
+          "start": 28.632,
+          "end": 28.76
+        },
+        {
+          "word": "invoices",
+          "start": 28.83,
+          "end": 29.34
+        },
+        {
+          "word": "looked",
+          "start": 29.375,
+          "end": 29.561
+        },
+        {
+          "word": "spotless.",
+          "start": 29.596,
+          "end": 30.281
+        },
+        {
+          "word": "Nobody",
+          "start": 30.722,
+          "end": 31.07
+        },
+        {
+          "word": "could",
+          "start": 31.105,
+          "end": 31.244
+        },
+        {
+          "word": "prove",
+          "start": 31.291,
+          "end": 31.604
+        },
+        {
+          "word": "what",
+          "start": 31.639,
+          "end": 31.744
+        },
+        {
+          "word": "was",
+          "start": 31.779,
+          "end": 31.86
+        },
+        {
+          "word": "actually",
+          "start": 31.918,
+          "end": 32.255
+        },
+        {
+          "word": "checked",
+          "start": 32.313,
+          "end": 32.661
+        },
+        {
+          "word": "or",
+          "start": 32.696,
+          "end": 32.8
+        },
+        {
+          "word": "approved.",
+          "start": 32.858,
+          "end": 33.648
+        }
+      ]
+    },
+    {
+      "slug": "03_crew",
+      "start": 34.097,
+      "speech_end": 51.652,
+      "scene_end": 52.102,
+      "duration": 17.554,
+      "pause_after": 0.45,
+      "text": "An invoice is just a claim. Vawch makes it proof. Meet the crew: Clerk reads the file, Scout checks vendor identity and duplicates, Auditor checks the purchase order and policy, Treasurer stages the payment, and if anything looks off, Chaser loops it right back to a person.",
+      "words": [
+        {
+          "word": "An",
+          "start": 34.097,
+          "end": 34.236
+        },
+        {
+          "word": "invoice",
+          "start": 34.294,
+          "end": 34.77
+        },
+        {
+          "word": "is",
+          "start": 34.817,
+          "end": 34.898
+        },
+        {
+          "word": "just",
+          "start": 34.956,
+          "end": 35.165
+        },
+        {
+          "word": "a",
+          "start": 35.212,
+          "end": 35.235
+        },
+        {
+          "word": "claim.",
+          "start": 35.281,
+          "end": 35.815
+        },
+        {
+          "word": "Vawch",
+          "start": 36.198,
+          "end": 36.558
+        },
+        {
+          "word": "makes",
+          "start": 36.616,
+          "end": 36.837
+        },
+        {
+          "word": "it",
+          "start": 36.883,
+          "end": 36.953
+        },
+        {
+          "word": "proof.",
+          "start": 36.999,
+          "end": 37.499
+        },
+        {
+          "word": "Meet",
+          "start": 37.882,
+          "end": 38.091
+        },
+        {
+          "word": "the",
+          "start": 38.126,
+          "end": 38.195
+        },
+        {
+          "word": "crew:",
+          "start": 38.242,
+          "end": 38.729
+        },
+        {
+          "word": "Clerk",
+          "start": 39.113,
+          "end": 39.438
+        },
+        {
+          "word": "reads",
+          "start": 39.507,
+          "end": 39.728
+        },
+        {
+          "word": "the",
+          "start": 39.763,
+          "end": 39.832
+        },
+        {
+          "word": "file,",
+          "start": 39.89,
+          "end": 40.355
+        },
+        {
+          "word": "Scout",
+          "start": 40.564,
+          "end": 40.947
+        },
+        {
+          "word": "checks",
+          "start": 41.005,
+          "end": 41.284
+        },
+        {
+          "word": "vendor",
+          "start": 41.342,
+          "end": 41.609
+        },
+        {
+          "word": "identity",
+          "start": 41.667,
+          "end": 42.166
+        },
+        {
+          "word": "and",
+          "start": 42.201,
+          "end": 42.27
+        },
+        {
+          "word": "duplicates,",
+          "start": 42.328,
+          "end": 43.188
+        },
+        {
+          "word": "Auditor",
+          "start": 43.431,
+          "end": 43.919
+        },
+        {
+          "word": "checks",
+          "start": 43.977,
+          "end": 44.256
+        },
+        {
+          "word": "the",
+          "start": 44.291,
+          "end": 44.36
+        },
+        {
+          "word": "purchase",
+          "start": 44.407,
+          "end": 44.79
+        },
+        {
+          "word": "order",
+          "start": 44.836,
+          "end": 45.092
+        },
+        {
+          "word": "and",
+          "start": 45.138,
+          "end": 45.208
+        },
+        {
+          "word": "policy,",
+          "start": 45.266,
+          "end": 45.916
+        },
+        {
+          "word": "Treasurer",
+          "start": 46.195,
+          "end": 46.659
+        },
+        {
+          "word": "stages",
+          "start": 46.694,
+          "end": 47.135
+        },
+        {
+          "word": "the",
+          "start": 47.181,
+          "end": 47.251
+        },
+        {
+          "word": "payment,",
+          "start": 47.298,
+          "end": 47.82
+        },
+        {
+          "word": "and",
+          "start": 47.89,
+          "end": 48.029
+        },
+        {
+          "word": "if",
+          "start": 48.087,
+          "end": 48.145
+        },
+        {
+          "word": "anything",
+          "start": 48.191,
+          "end": 48.493
+        },
+        {
+          "word": "looks",
+          "start": 48.551,
+          "end": 48.772
+        },
+        {
+          "word": "off,",
+          "start": 48.842,
+          "end": 49.202
+        },
+        {
+          "word": "Chaser",
+          "start": 49.48,
+          "end": 49.863
+        },
+        {
+          "word": "loops",
+          "start": 49.91,
+          "end": 50.119
+        },
+        {
+          "word": "it",
+          "start": 50.154,
+          "end": 50.223
+        },
+        {
+          "word": "right",
+          "start": 50.293,
+          "end": 50.479
+        },
+        {
+          "word": "back",
+          "start": 50.525,
+          "end": 50.688
+        },
+        {
+          "word": "to",
+          "start": 50.734,
+          "end": 50.804
+        },
+        {
+          "word": "a",
+          "start": 50.862,
+          "end": 50.885
+        },
+        {
+          "word": "person.",
+          "start": 50.943,
+          "end": 51.651
+        }
+      ]
+    },
+    {
+      "slug": "04_boundary",
+      "start": 52.102,
+      "speech_end": 64.641,
+      "scene_end": 65.041,
+      "duration": 12.539,
+      "pause_after": 0.4,
+      "text": "Here is the rule that keeps it safe. The agents read, verify, and stage. They never hold a key. Only two human signatures inside on-chain policy can move tUSD8 from the vault.",
+      "words": [
+        {
+          "word": "Here",
+          "start": 52.102,
+          "end": 52.299
+        },
+        {
+          "word": "is",
+          "start": 52.346,
+          "end": 52.415
+        },
+        {
+          "word": "the",
+          "start": 52.462,
+          "end": 52.532
+        },
+        {
+          "word": "rule",
+          "start": 52.59,
+          "end": 52.857
+        },
+        {
+          "word": "that",
+          "start": 52.891,
+          "end": 53.008
+        },
+        {
+          "word": "keeps",
+          "start": 53.054,
+          "end": 53.309
+        },
+        {
+          "word": "it",
+          "start": 53.367,
+          "end": 53.437
+        },
+        {
+          "word": "safe.",
+          "start": 53.495,
+          "end": 53.983
+        },
+        {
+          "word": "The",
+          "start": 54.587,
+          "end": 54.703
+        },
+        {
+          "word": "agents",
+          "start": 54.772,
+          "end": 55.155
+        },
+        {
+          "word": "read,",
+          "start": 55.248,
+          "end": 55.631
+        },
+        {
+          "word": "verify,",
+          "start": 55.701,
+          "end": 56.316
+        },
+        {
+          "word": "and",
+          "start": 56.351,
+          "end": 56.433
+        },
+        {
+          "word": "stage.",
+          "start": 56.491,
+          "end": 57.083
+        },
+        {
+          "word": "They",
+          "start": 57.361,
+          "end": 57.524
+        },
+        {
+          "word": "never",
+          "start": 57.605,
+          "end": 57.803
+        },
+        {
+          "word": "hold",
+          "start": 57.849,
+          "end": 58.011
+        },
+        {
+          "word": "a",
+          "start": 58.046,
+          "end": 58.081
+        },
+        {
+          "word": "key.",
+          "start": 58.139,
+          "end": 58.592
+        },
+        {
+          "word": "Only",
+          "start": 59.103,
+          "end": 59.358
+        },
+        {
+          "word": "two",
+          "start": 59.405,
+          "end": 59.602
+        },
+        {
+          "word": "human",
+          "start": 59.683,
+          "end": 59.985
+        },
+        {
+          "word": "signatures",
+          "start": 60.055,
+          "end": 60.601
+        },
+        {
+          "word": "inside",
+          "start": 60.67,
+          "end": 61.181
+        },
+        {
+          "word": "on-chain",
+          "start": 61.239,
+          "end": 61.715
+        },
+        {
+          "word": "policy",
+          "start": 61.785,
+          "end": 62.272
+        },
+        {
+          "word": "can",
+          "start": 62.423,
+          "end": 62.597
+        },
+        {
+          "word": "move",
+          "start": 62.655,
+          "end": 62.899
+        },
+        {
+          "word": "tUSD8",
+          "start": 62.934,
+          "end": 63.666
+        },
+        {
+          "word": "from",
+          "start": 63.724,
+          "end": 63.863
+        },
+        {
+          "word": "the",
+          "start": 63.909,
+          "end": 63.979
+        },
+        {
+          "word": "vault.",
+          "start": 64.025,
+          "end": 64.641
+        }
+      ]
+    },
+    {
+      "slug": "05_desk",
+      "start": 65.041,
+      "speech_end": 78.369,
+      "scene_end": 78.819,
+      "duration": 13.328,
+      "pause_after": 0.45,
+      "text": "This is Vawch running live on QDay Aevum testnet. First visit asks only for your name, greets you in your timezone, and drops you straight onto the desk. No wallet, no faucet, no network switch.",
+      "words": [
+        {
+          "word": "This",
+          "start": 65.041,
+          "end": 65.227
+        },
+        {
+          "word": "is",
+          "start": 65.285,
+          "end": 65.366
+        },
+        {
+          "word": "Vawch",
+          "start": 65.436,
+          "end": 65.761
+        },
+        {
+          "word": "running",
+          "start": 65.819,
+          "end": 66.063
+        },
+        {
+          "word": "live",
+          "start": 66.144,
+          "end": 66.469
+        },
+        {
+          "word": "on",
+          "start": 66.515,
+          "end": 66.608
+        },
+        {
+          "word": "QDay",
+          "start": 66.69,
+          "end": 67.096
+        },
+        {
+          "word": "Aevum",
+          "start": 67.166,
+          "end": 67.537
+        },
+        {
+          "word": "testnet.",
+          "start": 67.607,
+          "end": 68.338
+        },
+        {
+          "word": "First",
+          "start": 69.035,
+          "end": 69.313
+        },
+        {
+          "word": "visit",
+          "start": 69.372,
+          "end": 69.708
+        },
+        {
+          "word": "asks",
+          "start": 69.778,
+          "end": 70.138
+        },
+        {
+          "word": "only",
+          "start": 70.196,
+          "end": 70.382
+        },
+        {
+          "word": "for",
+          "start": 70.428,
+          "end": 70.521
+        },
+        {
+          "word": "your",
+          "start": 70.556,
+          "end": 70.683
+        },
+        {
+          "word": "name,",
+          "start": 70.741,
+          "end": 71.125
+        },
+        {
+          "word": "greets",
+          "start": 71.299,
+          "end": 71.577
+        },
+        {
+          "word": "you",
+          "start": 71.612,
+          "end": 71.694
+        },
+        {
+          "word": "in",
+          "start": 71.74,
+          "end": 71.798
+        },
+        {
+          "word": "your",
+          "start": 71.833,
+          "end": 71.949
+        },
+        {
+          "word": "timezone,",
+          "start": 71.995,
+          "end": 72.68
+        },
+        {
+          "word": "and",
+          "start": 72.796,
+          "end": 72.936
+        },
+        {
+          "word": "drops",
+          "start": 72.971,
+          "end": 73.214
+        },
+        {
+          "word": "you",
+          "start": 73.249,
+          "end": 73.331
+        },
+        {
+          "word": "straight",
+          "start": 73.4,
+          "end": 73.702
+        },
+        {
+          "word": "onto",
+          "start": 73.737,
+          "end": 73.888
+        },
+        {
+          "word": "the",
+          "start": 73.934,
+          "end": 74.004
+        },
+        {
+          "word": "desk.",
+          "start": 74.05,
+          "end": 74.584
+        },
+        {
+          "word": "No",
+          "start": 75.188,
+          "end": 75.362
+        },
+        {
+          "word": "wallet,",
+          "start": 75.444,
+          "end": 75.931
+        },
+        {
+          "word": "no",
+          "start": 76.047,
+          "end": 76.21
+        },
+        {
+          "word": "faucet,",
+          "start": 76.303,
+          "end": 76.906
+        },
+        {
+          "word": "no",
+          "start": 77.081,
+          "end": 77.231
+        },
+        {
+          "word": "network",
+          "start": 77.313,
+          "end": 77.707
+        },
+        {
+          "word": "switch.",
+          "start": 77.766,
+          "end": 78.369
+        }
+      ]
+    },
+    {
+      "slug": "06_invoice_why",
+      "start": 78.819,
+      "speech_end": 98.277,
+      "scene_end": 98.727,
+      "duration": 19.458,
+      "pause_after": 0.45,
+      "text": "Open any invoice and you get more than a PDF. There is the extraction receipt with document and prompt hashes, the policy checks, and the Why card, combining vendor history and policy into a plain-language call. And notice the payee comes from the verified vendor record, never from text inside the PDF.",
+      "words": [
+        {
+          "word": "Open",
+          "start": 78.819,
+          "end": 79.202
+        },
+        {
+          "word": "any",
+          "start": 79.272,
+          "end": 79.458
+        },
+        {
+          "word": "invoice",
+          "start": 79.516,
+          "end": 80.096
+        },
+        {
+          "word": "and",
+          "start": 80.131,
+          "end": 80.305
+        },
+        {
+          "word": "you",
+          "start": 80.352,
+          "end": 80.421
+        },
+        {
+          "word": "get",
+          "start": 80.479,
+          "end": 80.619
+        },
+        {
+          "word": "more",
+          "start": 80.677,
+          "end": 80.862
+        },
+        {
+          "word": "than",
+          "start": 80.897,
+          "end": 81.013
+        },
+        {
+          "word": "a",
+          "start": 81.06,
+          "end": 81.083
+        },
+        {
+          "word": "PDF.",
+          "start": 81.141,
+          "end": 81.884
+        },
+        {
+          "word": "There",
+          "start": 82.395,
+          "end": 82.627
+        },
+        {
+          "word": "is",
+          "start": 82.662,
+          "end": 82.755
+        },
+        {
+          "word": "the",
+          "start": 82.801,
+          "end": 82.871
+        },
+        {
+          "word": "extraction",
+          "start": 82.917,
+          "end": 83.463
+        },
+        {
+          "word": "receipt",
+          "start": 83.521,
+          "end": 83.893
+        },
+        {
+          "word": "with",
+          "start": 83.962,
+          "end": 84.136
+        },
+        {
+          "word": "document",
+          "start": 84.194,
+          "end": 84.659
+        },
+        {
+          "word": "and",
+          "start": 84.705,
+          "end": 84.787
+        },
+        {
+          "word": "prompt",
+          "start": 84.845,
+          "end": 85.123
+        },
+        {
+          "word": "hashes,",
+          "start": 85.158,
+          "end": 85.715
+        },
+        {
+          "word": "the",
+          "start": 85.889,
+          "end": 85.971
+        },
+        {
+          "word": "policy",
+          "start": 86.029,
+          "end": 86.389
+        },
+        {
+          "word": "checks,",
+          "start": 86.447,
+          "end": 86.969
+        },
+        {
+          "word": "and",
+          "start": 87.085,
+          "end": 87.329
+        },
+        {
+          "word": "the",
+          "start": 87.376,
+          "end": 87.445
+        },
+        {
+          "word": "Why",
+          "start": 87.503,
+          "end": 87.712
+        },
+        {
+          "word": "card,",
+          "start": 87.794,
+          "end": 88.258
+        },
+        {
+          "word": "combining",
+          "start": 88.386,
+          "end": 88.85
+        },
+        {
+          "word": "vendor",
+          "start": 88.931,
+          "end": 89.21
+        },
+        {
+          "word": "history",
+          "start": 89.268,
+          "end": 89.605
+        },
+        {
+          "word": "and",
+          "start": 89.651,
+          "end": 89.732
+        },
+        {
+          "word": "policy",
+          "start": 89.79,
+          "end": 90.266
+        },
+        {
+          "word": "into",
+          "start": 90.347,
+          "end": 90.556
+        },
+        {
+          "word": "a",
+          "start": 90.637,
+          "end": 90.661
+        },
+        {
+          "word": "plain-language",
+          "start": 90.719,
+          "end": 91.439
+        },
+        {
+          "word": "call.",
+          "start": 91.485,
+          "end": 91.973
+        },
+        {
+          "word": "And",
+          "start": 92.576,
+          "end": 92.774
+        },
+        {
+          "word": "notice",
+          "start": 92.843,
+          "end": 93.168
+        },
+        {
+          "word": "the",
+          "start": 93.203,
+          "end": 93.273
+        },
+        {
+          "word": "payee",
+          "start": 93.331,
+          "end": 93.598
+        },
+        {
+          "word": "comes",
+          "start": 93.656,
+          "end": 93.888
+        },
+        {
+          "word": "from",
+          "start": 93.923,
+          "end": 94.051
+        },
+        {
+          "word": "the",
+          "start": 94.086,
+          "end": 94.155
+        },
+        {
+          "word": "verified",
+          "start": 94.202,
+          "end": 94.678
+        },
+        {
+          "word": "vendor",
+          "start": 94.736,
+          "end": 95.003
+        },
+        {
+          "word": "record,",
+          "start": 95.049,
+          "end": 95.537
+        },
+        {
+          "word": "never",
+          "start": 95.862,
+          "end": 96.083
+        },
+        {
+          "word": "from",
+          "start": 96.129,
+          "end": 96.268
+        },
+        {
+          "word": "text",
+          "start": 96.338,
+          "end": 96.698
+        },
+        {
+          "word": "inside",
+          "start": 96.756,
+          "end": 97.244
+        },
+        {
+          "word": "the",
+          "start": 97.278,
+          "end": 97.348
+        },
+        {
+          "word": "PDF.",
+          "start": 97.394,
+          "end": 98.277
+        }
+      ]
+    },
+    {
+      "slug": "07_workspace",
+      "start": 98.727,
+      "speech_end": 120.833,
+      "scene_end": 121.283,
+      "duration": 22.105,
+      "pause_after": 0.45,
+      "text": "In the split workspace, Ask Vawch uses a bounded tool router. Click Review the inbox, and the agent builds a real batch plan: clean invoices staged, five duplicates held with reasons. Run the crew on a duplicate and it loops to the Chaser. Run it on a clean invoice above the cap and Mission Control pauses at the locked approval node.",
+      "words": [
+        {
+          "word": "In",
+          "start": 98.727,
+          "end": 98.855
+        },
+        {
+          "word": "the",
+          "start": 98.89,
+          "end": 98.959
+        },
+        {
+          "word": "split",
+          "start": 98.994,
+          "end": 99.284
+        },
+        {
+          "word": "workspace,",
+          "start": 99.342,
+          "end": 100.12
+        },
+        {
+          "word": "Ask",
+          "start": 100.329,
+          "end": 100.654
+        },
+        {
+          "word": "Vawch",
+          "start": 100.747,
+          "end": 101.084
+        },
+        {
+          "word": "uses",
+          "start": 101.177,
+          "end": 101.49
+        },
+        {
+          "word": "a",
+          "start": 101.537,
+          "end": 101.56
+        },
+        {
+          "word": "bounded",
+          "start": 101.618,
+          "end": 101.978
+        },
+        {
+          "word": "tool",
+          "start": 102.024,
+          "end": 102.256
+        },
+        {
+          "word": "router.",
+          "start": 102.326,
+          "end": 102.802
+        },
+        {
+          "word": "Click",
+          "start": 103.127,
+          "end": 103.394
+        },
+        {
+          "word": "Review",
+          "start": 103.464,
+          "end": 103.754
+        },
+        {
+          "word": "the",
+          "start": 103.812,
+          "end": 103.882
+        },
+        {
+          "word": "inbox,",
+          "start": 103.951,
+          "end": 104.509
+        },
+        {
+          "word": "and",
+          "start": 104.544,
+          "end": 104.671
+        },
+        {
+          "word": "the",
+          "start": 104.718,
+          "end": 104.787
+        },
+        {
+          "word": "agent",
+          "start": 104.857,
+          "end": 105.182
+        },
+        {
+          "word": "builds",
+          "start": 105.229,
+          "end": 105.519
+        },
+        {
+          "word": "a",
+          "start": 105.554,
+          "end": 105.577
+        },
+        {
+          "word": "real",
+          "start": 105.647,
+          "end": 105.856
+        },
+        {
+          "word": "batch",
+          "start": 105.925,
+          "end": 106.181
+        },
+        {
+          "word": "plan:",
+          "start": 106.215,
+          "end": 106.715
+        },
+        {
+          "word": "clean",
+          "start": 107.098,
+          "end": 107.365
+        },
+        {
+          "word": "invoices",
+          "start": 107.446,
+          "end": 108.003
+        },
+        {
+          "word": "staged,",
+          "start": 108.061,
+          "end": 108.712
+        },
+        {
+          "word": "five",
+          "start": 108.921,
+          "end": 109.234
+        },
+        {
+          "word": "duplicates",
+          "start": 109.28,
+          "end": 109.826
+        },
+        {
+          "word": "held",
+          "start": 109.884,
+          "end": 110.14
+        },
+        {
+          "word": "with",
+          "start": 110.186,
+          "end": 110.314
+        },
+        {
+          "word": "reasons.",
+          "start": 110.372,
+          "end": 111.045
+        },
+        {
+          "word": "Run",
+          "start": 111.556,
+          "end": 111.753
+        },
+        {
+          "word": "the",
+          "start": 111.8,
+          "end": 111.869
+        },
+        {
+          "word": "crew",
+          "start": 111.916,
+          "end": 112.136
+        },
+        {
+          "word": "on",
+          "start": 112.194,
+          "end": 112.299
+        },
+        {
+          "word": "a",
+          "start": 112.345,
+          "end": 112.368
+        },
+        {
+          "word": "duplicate",
+          "start": 112.415,
+          "end": 113.042
+        },
+        {
+          "word": "and",
+          "start": 113.216,
+          "end": 113.39
+        },
+        {
+          "word": "it",
+          "start": 113.448,
+          "end": 113.506
+        },
+        {
+          "word": "loops",
+          "start": 113.564,
+          "end": 113.843
+        },
+        {
+          "word": "to",
+          "start": 113.878,
+          "end": 113.947
+        },
+        {
+          "word": "the",
+          "start": 114.005,
+          "end": 114.075
+        },
+        {
+          "word": "Chaser.",
+          "start": 114.11,
+          "end": 114.725
+        },
+        {
+          "word": "Run",
+          "start": 115.538,
+          "end": 115.701
+        },
+        {
+          "word": "it",
+          "start": 115.747,
+          "end": 115.828
+        },
+        {
+          "word": "on",
+          "start": 115.886,
+          "end": 115.956
+        },
+        {
+          "word": "a",
+          "start": 116.002,
+          "end": 116.026
+        },
+        {
+          "word": "clean",
+          "start": 116.072,
+          "end": 116.327
+        },
+        {
+          "word": "invoice",
+          "start": 116.409,
+          "end": 116.885
+        },
+        {
+          "word": "above",
+          "start": 116.931,
+          "end": 117.198
+        },
+        {
+          "word": "the",
+          "start": 117.233,
+          "end": 117.303
+        },
+        {
+          "word": "cap",
+          "start": 117.349,
+          "end": 117.639
+        },
+        {
+          "word": "and",
+          "start": 117.79,
+          "end": 117.988
+        },
+        {
+          "word": "Mission",
+          "start": 118.057,
+          "end": 118.324
+        },
+        {
+          "word": "Control",
+          "start": 118.382,
+          "end": 118.766
+        },
+        {
+          "word": "pauses",
+          "start": 118.835,
+          "end": 119.311
+        },
+        {
+          "word": "at",
+          "start": 119.369,
+          "end": 119.474
+        },
+        {
+          "word": "the",
+          "start": 119.509,
+          "end": 119.578
+        },
+        {
+          "word": "locked",
+          "start": 119.636,
+          "end": 119.845
+        },
+        {
+          "word": "approval",
+          "start": 119.88,
+          "end": 120.252
+        },
+        {
+          "word": "node.",
+          "start": 120.321,
+          "end": 120.832
+        }
+      ]
+    },
+    {
+      "slug": "08_approve",
+      "start": 121.283,
+      "speech_end": 138.79,
+      "scene_end": 139.24,
+      "duration": 17.508,
+      "pause_after": 0.45,
+      "text": "Click Review and approve. Two EIP-712 signatures land, the relayer submits to Aevum, and real tUSD8 settles on-chain from the vault. Once it confirms, the demo treasury automatically returns the funds, so the next judge can click Run the demo again.",
+      "words": [
+        {
+          "word": "Click",
+          "start": 121.283,
+          "end": 121.504
+        },
+        {
+          "word": "Review",
+          "start": 121.573,
+          "end": 121.933
+        },
+        {
+          "word": "and",
+          "start": 122.014,
+          "end": 122.131
+        },
+        {
+          "word": "approve.",
+          "start": 122.177,
+          "end": 122.781
+        },
+        {
+          "word": "Two",
+          "start": 123.477,
+          "end": 123.744
+        },
+        {
+          "word": "EIP-712",
+          "start": 123.86,
+          "end": 125.114
+        },
+        {
+          "word": "signatures",
+          "start": 125.172,
+          "end": 125.637
+        },
+        {
+          "word": "land,",
+          "start": 125.706,
+          "end": 126.113
+        },
+        {
+          "word": "the",
+          "start": 126.287,
+          "end": 126.391
+        },
+        {
+          "word": "relayer",
+          "start": 126.449,
+          "end": 126.844
+        },
+        {
+          "word": "submits",
+          "start": 126.902,
+          "end": 127.297
+        },
+        {
+          "word": "to",
+          "start": 127.343,
+          "end": 127.401
+        },
+        {
+          "word": "Aevum,",
+          "start": 127.483,
+          "end": 127.994
+        },
+        {
+          "word": "and",
+          "start": 128.144,
+          "end": 128.295
+        },
+        {
+          "word": "real",
+          "start": 128.377,
+          "end": 128.597
+        },
+        {
+          "word": "tUSD8",
+          "start": 128.667,
+          "end": 129.607
+        },
+        {
+          "word": "settles",
+          "start": 129.677,
+          "end": 130.049
+        },
+        {
+          "word": "on-chain",
+          "start": 130.118,
+          "end": 130.629
+        },
+        {
+          "word": "from",
+          "start": 130.699,
+          "end": 130.838
+        },
+        {
+          "word": "the",
+          "start": 130.873,
+          "end": 130.943
+        },
+        {
+          "word": "vault.",
+          "start": 130.989,
+          "end": 131.419
+        },
+        {
+          "word": "Once",
+          "start": 132.022,
+          "end": 132.266
+        },
+        {
+          "word": "it",
+          "start": 132.301,
+          "end": 132.371
+        },
+        {
+          "word": "confirms,",
+          "start": 132.417,
+          "end": 133.079
+        },
+        {
+          "word": "the",
+          "start": 133.125,
+          "end": 133.206
+        },
+        {
+          "word": "demo",
+          "start": 133.276,
+          "end": 133.555
+        },
+        {
+          "word": "treasury",
+          "start": 133.613,
+          "end": 134.042
+        },
+        {
+          "word": "automatically",
+          "start": 134.112,
+          "end": 134.739
+        },
+        {
+          "word": "returns",
+          "start": 134.797,
+          "end": 135.203
+        },
+        {
+          "word": "the",
+          "start": 135.25,
+          "end": 135.319
+        },
+        {
+          "word": "funds,",
+          "start": 135.378,
+          "end": 135.912
+        },
+        {
+          "word": "so",
+          "start": 136.086,
+          "end": 136.213
+        },
+        {
+          "word": "the",
+          "start": 136.271,
+          "end": 136.341
+        },
+        {
+          "word": "next",
+          "start": 136.399,
+          "end": 136.608
+        },
+        {
+          "word": "judge",
+          "start": 136.655,
+          "end": 136.933
+        },
+        {
+          "word": "can",
+          "start": 136.968,
+          "end": 137.084
+        },
+        {
+          "word": "click",
+          "start": 137.142,
+          "end": 137.374
+        },
+        {
+          "word": "Run",
+          "start": 137.444,
+          "end": 137.63
+        },
+        {
+          "word": "the",
+          "start": 137.676,
+          "end": 137.746
+        },
+        {
+          "word": "demo",
+          "start": 137.792,
+          "end": 138.071
+        },
+        {
+          "word": "again.",
+          "start": 138.141,
+          "end": 138.791
+        }
+      ]
+    },
+    {
+      "slug": "09_close_8004",
+      "start": 139.24,
+      "speech_end": 164.364,
+      "scene_end": 164.814,
+      "duration": 25.124,
+      "pause_after": 0.45,
+      "text": "Every settled payment reconciles straight into the period close: thirty-five leaves hashed into a Merkle root anchored on Aevum. Click Verify record and both local and on-chain checks match. Flip one bit with Tamper test and the proof fails closed immediately. Even Vawch's own agent identity, number 1878, is live on QDay's shared ERC-8004 registry.",
+      "words": [
+        {
+          "word": "Every",
+          "start": 139.24,
+          "end": 139.565
+        },
+        {
+          "word": "settled",
+          "start": 139.623,
+          "end": 139.96
+        },
+        {
+          "word": "payment",
+          "start": 139.995,
+          "end": 140.366
+        },
+        {
+          "word": "reconciles",
+          "start": 140.447,
+          "end": 141.109
+        },
+        {
+          "word": "straight",
+          "start": 141.156,
+          "end": 141.469
+        },
+        {
+          "word": "into",
+          "start": 141.516,
+          "end": 141.666
+        },
+        {
+          "word": "the",
+          "start": 141.725,
+          "end": 141.794
+        },
+        {
+          "word": "period",
+          "start": 141.841,
+          "end": 142.212
+        },
+        {
+          "word": "close:",
+          "start": 142.259,
+          "end": 142.851
+        },
+        {
+          "word": "thirty-five",
+          "start": 143.292,
+          "end": 143.954
+        },
+        {
+          "word": "leaves",
+          "start": 144.012,
+          "end": 144.348
+        },
+        {
+          "word": "hashed",
+          "start": 144.418,
+          "end": 144.755
+        },
+        {
+          "word": "into",
+          "start": 144.79,
+          "end": 144.952
+        },
+        {
+          "word": "a",
+          "start": 145.033,
+          "end": 145.057
+        },
+        {
+          "word": "Merkle",
+          "start": 145.138,
+          "end": 145.486
+        },
+        {
+          "word": "root",
+          "start": 145.533,
+          "end": 145.8
+        },
+        {
+          "word": "anchored",
+          "start": 145.916,
+          "end": 146.276
+        },
+        {
+          "word": "on",
+          "start": 146.31,
+          "end": 146.38
+        },
+        {
+          "word": "Aevum.",
+          "start": 146.461,
+          "end": 147.007
+        },
+        {
+          "word": "Click",
+          "start": 147.611,
+          "end": 147.878
+        },
+        {
+          "word": "Verify",
+          "start": 147.947,
+          "end": 148.389
+        },
+        {
+          "word": "record",
+          "start": 148.482,
+          "end": 148.946
+        },
+        {
+          "word": "and",
+          "start": 148.992,
+          "end": 149.143
+        },
+        {
+          "word": "both",
+          "start": 149.201,
+          "end": 149.41
+        },
+        {
+          "word": "local",
+          "start": 149.48,
+          "end": 149.782
+        },
+        {
+          "word": "and",
+          "start": 149.863,
+          "end": 150.002
+        },
+        {
+          "word": "on-chain",
+          "start": 150.095,
+          "end": 150.513
+        },
+        {
+          "word": "checks",
+          "start": 150.571,
+          "end": 150.908
+        },
+        {
+          "word": "match.",
+          "start": 150.978,
+          "end": 151.43
+        },
+        {
+          "word": "Flip",
+          "start": 151.872,
+          "end": 152.127
+        },
+        {
+          "word": "one",
+          "start": 152.22,
+          "end": 152.394
+        },
+        {
+          "word": "bit",
+          "start": 152.441,
+          "end": 152.615
+        },
+        {
+          "word": "with",
+          "start": 152.661,
+          "end": 152.8
+        },
+        {
+          "word": "Tamper",
+          "start": 152.847,
+          "end": 153.16
+        },
+        {
+          "word": "test",
+          "start": 153.195,
+          "end": 153.555
+        },
+        {
+          "word": "and",
+          "start": 153.764,
+          "end": 153.892
+        },
+        {
+          "word": "the",
+          "start": 153.938,
+          "end": 154.008
+        },
+        {
+          "word": "proof",
+          "start": 154.054,
+          "end": 154.321
+        },
+        {
+          "word": "fails",
+          "start": 154.391,
+          "end": 154.705
+        },
+        {
+          "word": "closed",
+          "start": 154.763,
+          "end": 155.146
+        },
+        {
+          "word": "immediately.",
+          "start": 155.181,
+          "end": 155.877
+        },
+        {
+          "word": "Even",
+          "start": 156.318,
+          "end": 156.609
+        },
+        {
+          "word": "Vawch's",
+          "start": 156.678,
+          "end": 157.154
+        },
+        {
+          "word": "own",
+          "start": 157.235,
+          "end": 157.479
+        },
+        {
+          "word": "agent",
+          "start": 157.549,
+          "end": 157.886
+        },
+        {
+          "word": "identity,",
+          "start": 157.944,
+          "end": 158.617
+        },
+        {
+          "word": "number",
+          "start": 158.768,
+          "end": 159.012
+        },
+        {
+          "word": "1878,",
+          "start": 159.07,
+          "end": 160.173
+        },
+        {
+          "word": "is",
+          "start": 160.324,
+          "end": 160.475
+        },
+        {
+          "word": "live",
+          "start": 160.556,
+          "end": 160.835
+        },
+        {
+          "word": "on",
+          "start": 160.869,
+          "end": 160.939
+        },
+        {
+          "word": "QDay's",
+          "start": 161.009,
+          "end": 161.531
+        },
+        {
+          "word": "shared",
+          "start": 161.589,
+          "end": 161.972
+        },
+        {
+          "word": "ERC-8004",
+          "start": 162.054,
+          "end": 163.505
+        },
+        {
+          "word": "registry.",
+          "start": 163.575,
+          "end": 164.364
+        }
+      ]
+    },
+    {
+      "slug": "10_proof_end",
+      "start": 164.814,
+      "speech_end": 191.146,
+      "scene_end": 191.596,
+      "duration": 26.331,
+      "pause_after": 0.45,
+      "text": "Thirty-three API tests, twenty-one Foundry tests, seven end-to-end browser checks, and a real on-chain over-cap revert you can inspect yourself. Vawch is live on QDay Aevum testnet today. Demo auth uses a signed cookie, image OCR and full account abstraction are on the roadmap, and every contract, hash, and test is public. An invoice is a claim. Vawch makes it proof.",
+      "words": [
+        {
+          "word": "Thirty-three",
+          "start": 164.814,
+          "end": 165.429
+        },
+        {
+          "word": "API",
+          "start": 165.487,
+          "end": 165.905
+        },
+        {
+          "word": "tests,",
+          "start": 165.975,
+          "end": 166.544
+        },
+        {
+          "word": "twenty-one",
+          "start": 166.718,
+          "end": 167.252
+        },
+        {
+          "word": "Foundry",
+          "start": 167.31,
+          "end": 167.647
+        },
+        {
+          "word": "tests,",
+          "start": 167.693,
+          "end": 168.262
+        },
+        {
+          "word": "seven",
+          "start": 168.506,
+          "end": 168.831
+        },
+        {
+          "word": "end-to-end",
+          "start": 168.912,
+          "end": 169.435
+        },
+        {
+          "word": "browser",
+          "start": 169.504,
+          "end": 169.841
+        },
+        {
+          "word": "checks,",
+          "start": 169.876,
+          "end": 170.364
+        },
+        {
+          "word": "and",
+          "start": 170.48,
+          "end": 170.619
+        },
+        {
+          "word": "a",
+          "start": 170.665,
+          "end": 170.689
+        },
+        {
+          "word": "real",
+          "start": 170.77,
+          "end": 171.002
+        },
+        {
+          "word": "on-chain",
+          "start": 171.083,
+          "end": 171.594
+        },
+        {
+          "word": "over-cap",
+          "start": 171.687,
+          "end": 172.128
+        },
+        {
+          "word": "revert",
+          "start": 172.186,
+          "end": 172.604
+        },
+        {
+          "word": "you",
+          "start": 172.662,
+          "end": 172.732
+        },
+        {
+          "word": "can",
+          "start": 172.778,
+          "end": 172.895
+        },
+        {
+          "word": "inspect",
+          "start": 172.941,
+          "end": 173.313
+        },
+        {
+          "word": "yourself.",
+          "start": 173.359,
+          "end": 174.009
+        },
+        {
+          "word": "Vawch",
+          "start": 174.961,
+          "end": 175.333
+        },
+        {
+          "word": "is",
+          "start": 175.379,
+          "end": 175.46
+        },
+        {
+          "word": "live",
+          "start": 175.53,
+          "end": 175.855
+        },
+        {
+          "word": "on",
+          "start": 175.89,
+          "end": 175.96
+        },
+        {
+          "word": "QDay",
+          "start": 176.029,
+          "end": 176.447
+        },
+        {
+          "word": "Aevum",
+          "start": 176.528,
+          "end": 176.9
+        },
+        {
+          "word": "testnet",
+          "start": 176.981,
+          "end": 177.457
+        },
+        {
+          "word": "today.",
+          "start": 177.504,
+          "end": 178.061
+        },
+        {
+          "word": "Demo",
+          "start": 178.502,
+          "end": 178.885
+        },
+        {
+          "word": "auth",
+          "start": 179.001,
+          "end": 179.245
+        },
+        {
+          "word": "uses",
+          "start": 179.315,
+          "end": 179.617
+        },
+        {
+          "word": "a",
+          "start": 179.663,
+          "end": 179.686
+        },
+        {
+          "word": "signed",
+          "start": 179.756,
+          "end": 180.046
+        },
+        {
+          "word": "cookie,",
+          "start": 180.093,
+          "end": 180.604
+        },
+        {
+          "word": "image",
+          "start": 180.778,
+          "end": 181.102
+        },
+        {
+          "word": "OCR",
+          "start": 181.16,
+          "end": 181.753
+        },
+        {
+          "word": "and",
+          "start": 181.822,
+          "end": 181.938
+        },
+        {
+          "word": "full",
+          "start": 182.02,
+          "end": 182.182
+        },
+        {
+          "word": "account",
+          "start": 182.217,
+          "end": 182.519
+        },
+        {
+          "word": "abstraction",
+          "start": 182.577,
+          "end": 183.088
+        },
+        {
+          "word": "are",
+          "start": 183.134,
+          "end": 183.262
+        },
+        {
+          "word": "on",
+          "start": 183.297,
+          "end": 183.343
+        },
+        {
+          "word": "the",
+          "start": 183.378,
+          "end": 183.448
+        },
+        {
+          "word": "roadmap,",
+          "start": 183.494,
+          "end": 184.098
+        },
+        {
+          "word": "and",
+          "start": 184.307,
+          "end": 184.458
+        },
+        {
+          "word": "every",
+          "start": 184.516,
+          "end": 184.69
+        },
+        {
+          "word": "contract,",
+          "start": 184.748,
+          "end": 185.294
+        },
+        {
+          "word": "hash,",
+          "start": 185.34,
+          "end": 185.665
+        },
+        {
+          "word": "and",
+          "start": 185.688,
+          "end": 185.781
+        },
+        {
+          "word": "test",
+          "start": 185.839,
+          "end": 186.211
+        },
+        {
+          "word": "is",
+          "start": 186.269,
+          "end": 186.362
+        },
+        {
+          "word": "public.",
+          "start": 186.42,
+          "end": 186.954
+        },
+        {
+          "word": "An",
+          "start": 187.465,
+          "end": 187.616
+        },
+        {
+          "word": "invoice",
+          "start": 187.685,
+          "end": 188.138
+        },
+        {
+          "word": "is",
+          "start": 188.173,
+          "end": 188.243
+        },
+        {
+          "word": "a",
+          "start": 188.277,
+          "end": 188.301
+        },
+        {
+          "word": "claim.",
+          "start": 188.347,
+          "end": 188.846
+        },
+        {
+          "word": "Vawch",
+          "start": 189.357,
+          "end": 189.729
+        },
+        {
+          "word": "makes",
+          "start": 189.787,
+          "end": 189.984
+        },
+        {
+          "word": "it",
+          "start": 190.031,
+          "end": 190.1
+        },
+        {
+          "word": "proof.",
+          "start": 190.158,
+          "end": 191.145
+        }
+      ]
+    }
+  ]
+}

@@ -23,5 +23,6 @@ videos/**/hi_res/
 videos/**/sheets/
 videos/**/capture/
 videos/**/renders/
-videos/**/remotion/node_modules/
+videos/**/remotion/node_modules
 videos/**/remotion/out/
+videos/**/audio/scenes/

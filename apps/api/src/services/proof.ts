@@ -1,7 +1,7 @@
 import { prisma } from "@vawch/db";
 import { encodePacked, keccak256, parseAbi, toHex, type Hex } from "viem";
 import { env } from "../env.js";
-import { aevum, publicClient, relayerAccount, walletFor } from "./chain.js";
+import { aevum, publicClient, relayerAccount, safeGasPrice, walletFor } from "./chain.js";
 import { buildMerkle, hashLeaf, verifyProof } from "./merkle.js";
 
 const closeAbi = parseAbi([
@@ -208,6 +208,7 @@ export async function buildAndAnchorClose(input: { workspaceId: string; periodId
       account,
       chain: aevum,
       type: "legacy",
+      gasPrice: await safeGasPrice(),
     });
     await publicClient.waitForTransactionReceipt({ hash });
     anchorTx = hash;

@@ -1,0 +1,74 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter DemoHack,34,&H00EAF1F4,&H000000FF,&H33110E0D,&H80000000,0,0,0,0,100,100,0,0,1,2.8,2.2,2,340,340,48,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+
+Dialogue: 0,0:00:00.00,0:00:01.22,Cap,,0,0,0,,Look at this crew.
+Dialogue: 0,0:00:01.46,0:00:04.39,Cap,,0,0,0,,Five little bots watching\Nan accounts payable desk.
+Dialogue: 0,0:00:04.85,0:00:06.18,Cap,,0,0,0,,Seems quiet, right?
+Dialogue: 0,0:00:06.48,0:00:09.34,Cap,,0,0,0,,Until a clean-looking\NPDF hits the inbox.
+Dialogue: 0,0:00:09.54,0:00:15.85,Cap,,0,0,0,,Between 2013 and 2015, Google and\NFacebook wired over 120 million dollars
+Dialogue: 0,0:00:15.92,0:00:17.17,Cap,,0,0,0,,to a fake vendor.
+Dialogue: 0,0:00:17.42,0:00:19.89,Cap,,0,0,0,,Forged invoices, fake stamps.
+Dialogue: 0,0:00:20.13,0:00:24.17,Cap,,0,0,0,,And this November, a billion dollars\Nin fake-invoice allegations hit
+Dialogue: 0,0:00:24.17,0:00:25.72,Cap,,0,0,0,,a Jefferies-managed fund.
+Dialogue: 0,0:00:25.96,0:00:28.39,Cap,,0,0,0,,Different decade, exact same gap.
+Dialogue: 0,0:00:28.63,0:00:30.42,Cap,,0,0,0,,The invoices looked spotless.
+Dialogue: 0,0:00:30.72,0:00:33.79,Cap,,0,0,0,,Nobody could prove what was\Nactually checked or approved.
+Dialogue: 0,0:00:34.10,0:00:35.96,Cap,,0,0,0,,An invoice is just a claim.
+Dialogue: 0,0:00:36.20,0:00:37.64,Cap,,0,0,0,,Vawch makes it proof.
+Dialogue: 0,0:00:37.88,0:00:38.87,Cap,,0,0,0,,Meet the crew:
+Dialogue: 0,0:00:39.11,0:00:43.33,Cap,,0,0,0,,Clerk reads the file, Scout checks\Nvendor identity and duplicates,
+Dialogue: 0,0:00:43.43,0:00:46.06,Cap,,0,0,0,,Auditor checks the\Npurchase order and policy,
+Dialogue: 0,0:00:46.20,0:00:49.34,Cap,,0,0,0,,Treasurer stages the payment,\Nand if anything looks off,
+Dialogue: 0,0:00:49.48,0:00:51.79,Cap,,0,0,0,,Chaser loops it right back to a person.
+Dialogue: 0,0:00:52.10,0:00:54.12,Cap,,0,0,0,,Here is the rule that keeps it safe.
+Dialogue: 0,0:00:54.59,0:00:57.22,Cap,,0,0,0,,The agents read, verify, and stage.
+Dialogue: 0,0:00:57.36,0:00:58.73,Cap,,0,0,0,,They never hold a key.
+Dialogue: 0,0:00:59.10,0:01:03.90,Cap,,0,0,0,,Only two human signatures inside\Non-chain policy can move tUSD8 from
+Dialogue: 0,0:01:03.91,0:01:04.78,Cap,,0,0,0,,the vault.
+Dialogue: 0,0:01:05.04,0:01:08.48,Cap,,0,0,0,,This is Vawch running live\Non QDay Aevum testnet.
+Dialogue: 0,0:01:09.04,0:01:11.26,Cap,,0,0,0,,First visit asks only for your name,
+Dialogue: 0,0:01:11.30,0:01:14.72,Cap,,0,0,0,,greets you in your timezone, and\Ndrops you straight onto the desk.
+Dialogue: 0,0:01:15.19,0:01:18.51,Cap,,0,0,0,,No wallet, no faucet, no network switch.
+Dialogue: 0,0:01:18.82,0:01:22.02,Cap,,0,0,0,,Open any invoice and\Nyou get more than a PDF.
+Dialogue: 0,0:01:22.40,0:01:25.86,Cap,,0,0,0,,There is the extraction receipt\Nwith document and prompt hashes,
+Dialogue: 0,0:01:25.89,0:01:28.37,Cap,,0,0,0,,the policy checks, and the Why card,
+Dialogue: 0,0:01:28.39,0:01:32.11,Cap,,0,0,0,,combining vendor history and\Npolicy into a plain-language call.
+Dialogue: 0,0:01:32.58,0:01:35.68,Cap,,0,0,0,,And notice the payee comes from\Nthe verified vendor record,
+Dialogue: 0,0:01:35.86,0:01:38.42,Cap,,0,0,0,,never from text inside the PDF.
+Dialogue: 0,0:01:38.73,0:01:42.94,Cap,,0,0,0,,In the split workspace, Ask\NVawch uses a bounded tool router.
+Dialogue: 0,0:01:43.13,0:01:46.86,Cap,,0,0,0,,Click Review the inbox, and the\Nagent builds a real batch plan:
+Dialogue: 0,0:01:47.10,0:01:51.18,Cap,,0,0,0,,clean invoices staged, five\Nduplicates held with reasons.
+Dialogue: 0,0:01:51.56,0:01:54.86,Cap,,0,0,0,,Run the crew on a duplicate\Nand it loops to the Chaser.
+Dialogue: 0,0:01:55.54,0:01:59.51,Cap,,0,0,0,,Run it on a clean invoice above the\Ncap and Mission Control pauses at
+Dialogue: 0,0:01:59.51,0:02:00.97,Cap,,0,0,0,,the locked approval node.
+Dialogue: 0,0:02:01.28,0:02:02.92,Cap,,0,0,0,,Click Review and approve.
+Dialogue: 0,0:02:03.48,0:02:08.12,Cap,,0,0,0,,Two EIP-712 signatures land,\Nthe relayer submits to Aevum,
+Dialogue: 0,0:02:08.14,0:02:11.56,Cap,,0,0,0,,and real tUSD8 settles\Non-chain from the vault.
+Dialogue: 0,0:02:12.02,0:02:16.05,Cap,,0,0,0,,Once it confirms, the demo treasury\Nautomatically returns the funds,
+Dialogue: 0,0:02:16.09,0:02:18.93,Cap,,0,0,0,,so the next judge can\Nclick Run the demo again.
+Dialogue: 0,0:02:19.24,0:02:22.99,Cap,,0,0,0,,Every settled payment reconciles\Nstraight into the period close:
+Dialogue: 0,0:02:23.29,0:02:27.15,Cap,,0,0,0,,thirty-five leaves hashed into\Na Merkle root anchored on Aevum.
+Dialogue: 0,0:02:27.61,0:02:31.57,Cap,,0,0,0,,Click Verify record and both\Nlocal and on-chain checks match.
+Dialogue: 0,0:02:31.87,0:02:36.02,Cap,,0,0,0,,Flip one bit with Tamper test and\Nthe proof fails closed immediately.
+Dialogue: 0,0:02:36.32,0:02:40.30,Cap,,0,0,0,,Even Vawch's own agent\Nidentity, number 1878,
+Dialogue: 0,0:02:40.32,0:02:44.50,Cap,,0,0,0,,is live on QDay's shared\NERC-8004 registry.
+Dialogue: 0,0:02:44.81,0:02:48.40,Cap,,0,0,0,,Thirty-three API tests,\Ntwenty-one Foundry tests,
+Dialogue: 0,0:02:48.51,0:02:52.64,Cap,,0,0,0,,seven end-to-end browser checks,\Nand a real on-chain over-cap revert
+Dialogue: 0,0:02:52.66,0:02:54.15,Cap,,0,0,0,,you can inspect yourself.
+Dialogue: 0,0:02:54.96,0:02:58.20,Cap,,0,0,0,,Vawch is live on QDay\NAevum testnet today.
+Dialogue: 0,0:02:58.50,0:03:03.13,Cap,,0,0,0,,Demo auth uses a signed cookie, image\NOCR and full account abstraction
+Dialogue: 0,0:03:03.13,0:03:05.33,Cap,,0,0,0,,are on the roadmap, and every contract,
+Dialogue: 0,0:03:05.34,0:03:07.09,Cap,,0,0,0,,hash, and test is public.
+Dialogue: 0,0:03:07.46,0:03:08.99,Cap,,0,0,0,,An invoice is a claim.
+Dialogue: 0,0:03:09.36,0:03:11.28,Cap,,0,0,0,,Vawch makes it proof.

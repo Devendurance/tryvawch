@@ -3,7 +3,7 @@ import { parseAbi } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
 import { prisma } from "@vawch/db";
 import { env } from "../env.js";
-import { aevum, publicClient, walletFor } from "./chain.js";
+import { aevum, publicClient, safeGasPrice, walletFor } from "./chain.js";
 
 const erc20 = parseAbi(["function transfer(address to, uint256 amount) returns (bool)"]);
 
@@ -44,6 +44,7 @@ export async function recycleDemoPayment(paymentId: string): Promise<RecycleResu
 
   const treasury = privateKeyToAccount(env.TREASURY_PRIVATE_KEY as `0x${string}`);
   const wallet = walletFor(treasury);
+  const gasPrice = await safeGasPrice();
   const hash = await wallet.writeContract({
     address: env.TUSD8_ADDRESS as `0x${string}`,
     abi: erc20,
@@ -52,6 +53,7 @@ export async function recycleDemoPayment(paymentId: string): Promise<RecycleResu
     account: treasury,
     chain: aevum,
     type: "legacy",
+    gasPrice,
   });
   const receipt = await publicClient.waitForTransactionReceipt({
     hash,

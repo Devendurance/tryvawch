@@ -66,3 +66,5 @@
 - Shared ERC-8004 registry read at `/registry`: owner, agent wallet and URI from `0xF45E…636Be`.
 - Vawch is registered as ERC-8004 agent #1878. The registry page defaults to it, and `/agent.json` is the live registration file.
 - Business model: the demo treasury is a testnet faucet. Production customers fund their own vault, and Vawch earns from a workspace subscription or a per-payment fee.
+- Judge guide route at `/judge` gives step-by-step live verification directions; `safeGasPrice()` timeout guard in `apps/api` avoids RPC `eth_gasPrice` hangs on Aevum testnet.
+- Demo film rendered (`videos/vawch-demo/demohacked/renders/final.mp4`, 194.0s 1080p30) combining PAS spec ad + real browser captures + Remotion motion callouts + ElevenLabs narration + burned captions.

@@ -67,4 +67,6 @@
 - Funding: send tUSD8 to the vault `0xCE3E9A05aD5344a961198e9878E2EfBaD17ec4AC`, tQDAY to the relayer `0x9Dc2405EEeeF9C0d7dF44C44171F7F5571bAB7e5` or the deployer `0x63Ba2757bBe1849C7042912A2b1A038E5C064F32`. See `docs/FUNDING.md`.
 - There is no official tUSD8 swap on Aevum testnet. QDay Swap is mainnet. The official testnet faucet is `https://faucet.qday.info/en`; the on-chain faucet was paused on 10 December 2026.
 - Chat can list invoices, explain one, stage a payment intent, reconcile, and prepare a close. It cannot upload an invoice, add a receipt, approve, or execute. Those stay on the desk and approval pages.
-- Judge guide: `docs/JUDGE_GUIDE.md`. Demo link: `https://tryvawch.vercel.app/demo`.
+- Judge guide: `docs/JUDGE_GUIDE.md` and `https://tryvawch.vercel.app/judge`. Demo link: `https://tryvawch.vercel.app/demo`.
+- Aevum `rpc-test.qday.info` can intermittently stall `eth_gasPrice`; `safeGasPrice()` in `apps/api/src/services/chain.ts` bounds gasPrice lookup to 2.5s and falls back to `1_200_000_000n`.
+- Remotion `<OffthreadVideo>` deadlocks seeking 1080p MP4s in Chromium 4.0; composite transparent ProRes 4444 overlays onto base captures in `ffmpeg` with `-video_track_timescale 90000`. Static `~/.local/bin/ffmpeg` lacks `drawtext` so captions burn with `libass` (`ass=`).
